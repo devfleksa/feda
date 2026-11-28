@@ -134,3 +134,29 @@ def test_fake_llm():
     f = FakeLLM(replies=['{"x": 1}'])
     assert run(f.complete_json("s", "u", json_schema={})) == {"x": 1}
     assert f.calls == [("s", "u")]
+
+
+REQ_SCHEMA = {"type": "object", "properties": {"a": {}}, "required": ["a"]}
+
+
+def test_empty_json_answer_steps_down_ladder_same_model():
+    seen = []
+
+    def h(req):
+        b = body(req)
+        seen.append((b["model"], b.get("response_format", {}).get("type")))
+        return completion("") if "response_format" in b else completion('{"a": 1}')
+
+    c, _ = make(h, fallback_models=["backup:free"])
+    assert run(c.complete_json("s", "u", json_schema=REQ_SCHEMA)) == {"a": 1}
+    assert seen == [("main:free", "json_schema"), ("main:free", "json_object"), ("main:free", None)]
+
+
+def test_missing_required_fields_rejected():
+    def h(req):
+        if body(req)["model"] == "main:free":
+            return completion('{"something_else": 1}')
+        return completion('{"a": 2}')
+
+    c, _ = make(h, fallback_models=["backup:free"])
+    assert run(c.complete_json("s", "u", json_schema=REQ_SCHEMA)) == {"a": 2}

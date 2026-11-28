@@ -34,6 +34,17 @@ class LLMError(Exception):
     """Every model we tried failed (or returned nothing usable)."""
 
 
+class BadOutput(ValueError):
+    """The model answered, but unusably (empty, not JSON, missing required fields).
+    Try the next JSON mode on the same model, then the next model."""
+
+
+def check_required(obj: dict, schema: dict) -> None:
+    missing = [k for k in schema.get("required", []) if k not in obj]
+    if missing:
+        raise BadOutput(f"missing required fields {missing}")
+
+
 class LLMClient(Protocol):
     async def complete(self, system: str, user: str, *, json_schema: dict | None = None) -> str:
         """Return the model's text (or a JSON string when ``json_schema`` is given)."""
@@ -155,7 +166,7 @@ class OpenAIClient:
                 try:
                     text = await self._call(model, mode, system, user, schema)
                     if schema is not None:
-                        parse_json_object(text)  # bad JSON → next mode/model
+                        check_required(parse_json_object(text), schema)  # else next mode
                         self._modes[model] = mode
                     return text
                 except openai.BadRequestError as exc:
@@ -164,8 +175,8 @@ class OpenAIClient:
                     errors.append(f"{model}/{mode}: {exc}")
                     break
                 except (ValueError, json.JSONDecodeError) as exc:
-                    errors.append(f"{model}/{mode}: bad JSON: {exc}")
-                    continue
+                    errors.append(f"{model}/{mode}: bad output: {exc}")
+                    continue  # next JSON mode; after the last one, next model
                 except (
                     TimeoutError,
                     openai.RateLimitError,
@@ -174,7 +185,6 @@ class OpenAIClient:
                     openai.InternalServerError,
                     openai.NotFoundError,
                     openai.PermissionDeniedError,
-                    LLMError,
                 ) as exc:
                     errors.append(f"{model}/{mode}: {type(exc).__name__}: {exc}")
                     break  # next model
@@ -220,7 +230,7 @@ class OpenAIClient:
             usage = resp.usage
             output = (resp.choices[0].message.content or "").strip() if resp.choices else ""
             if not output:
-                raise LLMError("empty completion")
+                raise BadOutput("empty completion")
             await self._log(model, mode, sys_text, user, output, t0, usage, None)
             return output
         except Exception as exc:
