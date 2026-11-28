@@ -67,8 +67,14 @@ def test_normalize_objection(raw, key):
 
 @pytest.mark.parametrize(
     "raw,key",
-    [("Kurucu", "founder"), ("Yatırımcı", "investor"), ("Operatör", "operator"),
-     ("Öğrenci", "student"), ("founder", "founder"), (None, None)],
+    [
+        ("Kurucu", "founder"),
+        ("Yatırımcı", "investor"),
+        ("Operatör", "operator"),
+        ("Öğrenci", "student"),
+        ("founder", "founder"),
+        (None, None),
+    ],
 )
 def test_normalize_segment(raw, key):
     assert normalize_segment(raw) == key
@@ -83,16 +89,23 @@ def test_select_cards_order_and_cap(cards):
     ids = [
         c.id
         for c in select_cards(
-            cards, segment="Kurucu", objection="Seyahat gerekçesi",
-            personality="analytical", market="US",
+            cards,
+            segment="Kurucu",
+            objection="Seyahat gerekçesi",
+            personality="analytical",
+            market="US",
         )
     ]
     assert ids == ["objection.travel_cost", "segment.founder", "style.analytical", "market.us"]
 
 
 def test_guarantee_question_forces_investor_card_first(cards):
-    ids = [c.id for c in select_cards(cards, segment="founder", objection="travel_cost",
-                                      asks_guarantee=True)]
+    ids = [
+        c.id
+        for c in select_cards(
+            cards, segment="founder", objection="travel_cost", asks_guarantee=True
+        )
+    ]
     assert ids[0] == "objection.investor_matching"
     assert len(ids) <= 4
 
@@ -102,8 +115,15 @@ def test_unknown_persona_gets_no_style_or_market(cards):
     assert ids == ["segment.student"]
 
 
-@pytest.mark.parametrize("market,card", [("EU_AND_UK", "market.eu_uk"), ("EU+UK", "market.eu_uk"),
-                                          ("OTHER", "market.other"), ("Diğer", "market.other")])
+@pytest.mark.parametrize(
+    "market,card",
+    [
+        ("EU_AND_UK", "market.eu_uk"),
+        ("EU+UK", "market.eu_uk"),
+        ("OTHER", "market.other"),
+        ("Diğer", "market.other"),
+    ],
+)
 def test_market_mapping(cards, market, card):
     assert [c.id for c in select_cards(cards, market=market)] == [card]
 

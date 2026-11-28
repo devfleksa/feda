@@ -28,7 +28,10 @@ CARDS_DIR = Path(__file__).resolve().parents[3] / "prompts" / "cards"
 MAX_CARDS = 4
 
 _OBJECTION_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
-    ("investor_matching", ("yatirimci", "investor", "eslesme", "matchmaking", "garanti", "guarantee")),
+    (
+        "investor_matching",
+        ("yatirimci", "investor", "eslesme", "matchmaking", "garanti", "guarantee"),
+    ),
     ("online_vs_inperson", ("online", "cevrimici", "remote", "uzaktan")),
     ("travel_cost", ("seyahat", "travel", "ucus", "flight", "otel", "hotel", "vize", "visa")),
     ("ticket_fit", ("uygunlu", "ticket fit", "hangi bilet", "which ticket", "which pass")),
