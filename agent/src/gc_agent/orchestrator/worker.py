@@ -33,6 +33,7 @@ from gc_agent.policy.actions import (
 )
 from gc_agent.policy.context import VoiceSession
 from gc_agent.policy.guard import PolicyGuard
+from gc_agent.policy.templates import render
 from gc_agent.store.db import Turn
 
 log = logging.getLogger(__name__)
@@ -283,7 +284,13 @@ class LeadWorker:
         for _ in range(3):
             async with d.llm_slots:
                 composed = await d.composer.compose(moves, self.state, talk, feedback)
+            tid = None
+            if not composed.text.strip():  # LLM down: a safe template beats silence
+                tid = "voice_wrap_up" if channel == "voice" else "generic_followup"
+                composed = Composed(render(tid, talk.language), composed.subject)
             action = self._action(channel, composed, purpose, moves)
+            if tid:
+                action = replace(action, template_id=tid)
             v = await d.executor.check(action, self.state, voice=self.voice, recent=talk.recent)
             if v.allowed or v.decision == "deny":
                 break
@@ -414,25 +421,32 @@ class LeadWorker:
             await self._recap()
 
     async def _recap(self) -> None:
-        """sc_13: follow up on WhatsApp after the call, with the same context."""
-        ch = next((c for c in ("whatsapp", "email") if c in self.allowed_channels()), None)
-        if ch is None:
-            return
+        """After a call, follow up in writing with the same context: WhatsApp first
+        (sc_13), then e-mail (sc_04: voice → WhatsApp → e-mail), each if consented."""
         r = self.last
         c = self.state.commerce
+        q = c.presented()
         args = {
             "phase": r.phase.value,
-            "tier_id": r.rec.tier_id,
-            "quote_id": c.presented_quote_id,
+            "offer": {
+                "tier_name": self.d.knowledge.catalog.tiers[q.tier_id].name,
+                "final_price_usd": str(q.final_price) if q.final_price is not None else None,
+                "campaign_code": q.campaign_code,
+            }
+            if q and not c.order
+            else None,
             "order": c.order.model_dump(mode="json") if c.order else None,
             "open_questions": r.rec.need,
         }
-        moves = [Move("call_recap", args)]
         purpose = "service" if r.phase == Phase.DONE else "sales"
-        sent = await self._say(moves, ch, purpose)
-        if sent is not None:
-            cat = self.d.knowledge.catalog
-            self.state = step(self.state, sent, cat, self.d.tuning, self.d.clock.now()).state
+        for ch in ("whatsapp", "email"):
+            if ch not in self.allowed_channels():
+                continue
+            moves = [Move("call_recap", {**args, "channel": ch})]
+            sent = await self._say(moves, ch, purpose)
+            if sent is not None:
+                cat = self.d.knowledge.catalog
+                self.state = step(self.state, sent, cat, self.d.tuning, self.d.clock.now()).state
 
     # ---------------------------------------------------------------- misc
 

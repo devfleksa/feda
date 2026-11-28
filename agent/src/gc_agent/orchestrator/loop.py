@@ -42,6 +42,7 @@ class Orchestrator:
         max_calls: int = 3,
         max_llm: int = 4,
         outreach: bool = True,
+        outreach_leads: set[str] | None = None,  # only these get openers (None = all)
         tick_s: float = 2.0,
     ) -> None:
         self.api, self.store, self.guard = api, store, guard
@@ -65,6 +66,7 @@ class Orchestrator:
         self.lead_slots = asyncio.Semaphore(max_parallel_leads)
         self.workers: dict[str, LeadWorker] = {}
         self.outreach, self.tick_s = outreach, tick_s
+        self.outreach_leads = outreach_leads
         self._poll_wait = 1.0
 
     # ---------------------------------------------------------------- start
@@ -85,7 +87,10 @@ class Orchestrator:
         new.sort(key=lambda w: (STAGE_PRIORITY.get(w.state.deal_stage, 9), w.lead_id))
         for rank, w in enumerate(new):  # leads_due() orders by time: 1 ms apart = by rank
             s = w.state
-            if not (s.convo.opted_out_all or s.deal_stage in ("booked", "not_interested")):
+            wanted = self.outreach_leads is None or w.lead_id in self.outreach_leads
+            if wanted and not (
+                s.convo.opted_out_all or s.deal_stage in ("booked", "not_interested")
+            ):
                 w.follow_up_at = self.clock.iso(now + timedelta(milliseconds=rank))
             w.save()
 
