@@ -21,7 +21,7 @@ import hashlib
 import logging
 import random
 from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Literal
 
 import httpx
@@ -112,7 +112,6 @@ class ApiError(Exception):
     method: str = ""
     path: str = ""
     attempts: int = 1
-    extra: dict = field(default_factory=dict)
 
     def __str__(self) -> str:
         return (
@@ -173,7 +172,7 @@ class SandboxClient:
         self.backoff_base = backoff_base
         self.backoff_cap = backoff_cap
         self._sleep = sleep
-        self._on_response = on_response
+        self.on_response = on_response  # (method, path, ApiResponse|ApiError, seconds)
         self.last_rate_limit: dict[str, str] = {}
         self.last_business_version: str | None = None
 
@@ -357,10 +356,10 @@ class SandboxClient:
     async def _notify(
         self, method: str, path: str, result: ApiResponse | ApiError, elapsed: float
     ) -> None:
-        if self._on_response is None:
+        if self.on_response is None:
             return
         try:
-            r = self._on_response(method, path, result, elapsed)
+            r = self.on_response(method, path, result, elapsed)
             if asyncio.iscoroutine(r):
                 await r
         except Exception:  # a logging hook must never break an API call

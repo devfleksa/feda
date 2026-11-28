@@ -36,7 +36,7 @@ async def main() -> None:
     api = SandboxClient.from_settings(s)
     run_id = (await api.me())["run_id"]
     store = Store.open(s.gc_db_path, run_id)
-    api._on_response = store.log_api_call  # log every call below
+    api.on_response = store.log_api_call  # log every call below
     try:
         if args.pull:
             await pull(store, api)

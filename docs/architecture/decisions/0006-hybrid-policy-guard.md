@@ -1,6 +1,6 @@
 # ADR-0006: Hybrid policy guard (deterministic rules + Jev, lexical fallback)
 
-- **Status:** Accepted (implemented 2026-11-28, `agent/src/gc_agent/policy/`)
+- **Status:** Proposed (implemented 2026-11-28 in `agent/src/gc_agent/policy/`; teammate to accept)
 - **Date:** 2026-11-28
 
 ## Context

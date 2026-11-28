@@ -1,0 +1,19 @@
+# Worklog: fleksa
+
+## 2026-11-28 22:30
+
+**Did:**
+- `api/client.py`: async `SandboxClient` for all 49 team endpoints. Bearer auth, retries with Retry-After (429/503/`IDEMPOTENCY_IN_PROGRESS`), deterministic `idem_key()`, pagination, local enum/limit validation, `-gzip` ETag fix. Checked against `openapi.json` (all aligned) and live (all 25 read endpoints, one lead PATCH test).
+- `brain/llm.py`: OpenAI-compatible client (OpenRouter) with model fallback, JSON ladder, timeouts. `scripts/llm_check.py` benchmarks models. Picked `nemotron-3-ultra-550b:free` + 3 backups.
+- `store/db.py`: SQLite store (ADR-0004): events dedupe + cursor, outbox, lead memory, transcript, api/llm/guard logs. `scripts/dump_state.py`.
+- `policy/`: hybrid guard (ADR-0006). Code rules (consent, commerce, limits, prices in digits) + Jev classifier (`jev-1.14.0`, ~200–300 ms) + lexical fallback. Inbound = opt-out and manipulation only. A 21-message TR/EN sanity run through Jev caught every risky message, with extra labels on 7.
+- 143 tests.
+
+**Next:** orchestrator (events → memory → brain → guard → API); decide who detects the customer's "yes" (brain LLM or Jev).
+
+**Blocked / need from teammate:**
+- Accept or comment on ADR-0004 and ADR-0006 (both `Proposed`).
+- OpenRouter free tier hit its **account-wide daily cap** (`429 free-models-per-day`). $10 credit raises it to 1,000/day. Needed before the brain can run.
+- The dev run is shared: tell each other before a reset or evaluation.
+
+**Learned about the API:** see `docs/challenge/api-notes.md` → Discovered behaviour (ETag `-gzip`, rate-limit bucket 60 refilling ~10/s, `event_type` field, our own PATCHes come back as `lead.updated` events, `/campaigns?at=`, campaign bounds in UTC).

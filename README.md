@@ -11,8 +11,10 @@ Our entry for the **Global Connect · Diaspora AI Sales Challenge** (Girişimcil
 
 ```bash
 uv sync
-cp .env.example .env        # add SANDBOX_API_KEY (Developer Workspace → Agent anahtarları) and OPENAI_API_KEY
-uv run python scripts/smoke.py   # prints team, run and run clock
+cp .env.example .env        # add SANDBOX_API_KEY, OPENAI_API_KEY (OpenRouter) and JEV_API_KEY
+uv run python scripts/smoke.py       # sandbox key, run, run clock, leads (read-only)
+uv run python scripts/llm_check.py   # LLM key + model latency
+uv run python scripts/dump_state.py --pull   # local SQLite store contents
 uv run pytest
 ```
 

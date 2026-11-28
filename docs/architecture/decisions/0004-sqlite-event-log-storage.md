@@ -1,6 +1,6 @@
 # ADR-0004: SQLite with an append-only event and action log
 
-- **Status:** Accepted (implemented 2026-11-28, `agent/src/gc_agent/store/db.py`)
+- **Status:** Proposed (implemented 2026-11-28 in `agent/src/gc_agent/store/db.py`; teammate to accept)
 - **Date:** 2026-11-28
 
 ## Context

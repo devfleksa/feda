@@ -33,7 +33,7 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 | `agent/src/gc_agent/store/` | SQLite: event log, lead memory, outbox, LLM call log |
 | `agent/src/gc_agent/orchestrator/` | Event loop, dedupe, per-lead queue, scheduler on the run clock |
 | `agent/src/gc_agent/brain/` | LLM client wrapper + extract / decide / compose |
-| `agent/src/gc_agent/policy/` | Hard rule checks on every outbound action |
+| `agent/src/gc_agent/policy/` | Safety guard on every action: code rules + Jev classifier, lexical fallback (ADR-0006) |
 | `agent/src/gc_agent/channels/` | voice / whatsapp / email adapters |
 | `agent/prompts/` | Versioned prompt files |
 | `agent/tests/` | Unit tests |
@@ -46,6 +46,8 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 ```bash
 uv sync                          # install
 uv run python scripts/smoke.py   # check key + run clock against the sandbox
+uv run python scripts/llm_check.py   # check LLM key + model latency
+uv run python scripts/dump_state.py  # inspect the local SQLite store
 uv run pytest                    # tests
 uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
