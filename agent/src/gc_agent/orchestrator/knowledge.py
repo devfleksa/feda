@@ -21,6 +21,27 @@ def _rows(x: Any) -> list[dict]:
     return list(x or [])
 
 
+def agenda_lines(agenda: list[dict], slots: list[dict]) -> str:
+    """Sessions and meeting slots as grounded facts (Jev flagged real seat counts as
+    ungrounded when the fact sheet lacked them, run v0.1). Times Europe/Istanbul."""
+    out = []
+    for a in agenda:
+        tag = " (application only)" if a.get("status") == "application_required" else ""
+        out.append(
+            f"Session {a.get('id')}: {a.get('title')} | {a.get('date')} {a.get('start')}-"
+            f"{a.get('end')} Istanbul | {a.get('track')} | access: "
+            f"{', '.join(a.get('access') or [])} | registered {a.get('registered')} of "
+            f"{a.get('capacity')}{tag}"
+        )
+    for s in slots:
+        out.append(
+            f"Meeting slot {s.get('id')}: {s.get('type')} | {s.get('date')} "
+            f"{s.get('start_time')} Istanbul | {s.get('available')} of {s.get('capacity')} "
+            "places free | request only, organiser approval required"
+        )
+    return "\n".join(out)
+
+
 class Knowledge:
     def __init__(self) -> None:
         self.run_id: str | None = None
@@ -51,6 +72,7 @@ class Knowledge:
             for s in _rows(slots)
         }
         self.fact_sheet = build_fact_sheet(event, _rows(tickets), _rows(campaigns), policies)
+        self.fact_sheet += "\n" + agenda_lines(_rows(agenda), _rows(slots))
         self.leads = {lead["id"]: lead for lead in await api.list_leads()}
         await self.refresh_run_state(api, clock, max_age_s=0)
 

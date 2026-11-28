@@ -55,6 +55,7 @@ class FakeSandbox:
         self.sims: dict[str, dict] = {}
         self.patches: list[tuple[str, dict]] = []
         self.confirm_timeout_once = False
+        self.activities: list[dict] = []
         self.n = 0
 
     # --------------------------------------------------------------- reads
@@ -211,6 +212,7 @@ class FakeSandbox:
         return {"id": lead_id, "version": rl["version"]}
 
     async def create_activity(self, lead_id, type, summary, *, key, due_at=None):
+        self.activities.append({"lead_id": lead_id, "type": type, "summary": summary})
         return {"id": self._id("act_")}
 
     async def send_message(
@@ -405,6 +407,9 @@ async def test_voice_call_closes_in_call_then_whatsapp_recap(tmp_path):
     assert len(api.orders) == 1
     recap = [s for s in api.sent if s["channel"] == "whatsapp"]
     assert recap  # sc_13 hand-off: a WhatsApp follow-up after the call
+    (summary,) = [a for a in api.activities if a["type"] == "call_summary"]
+    assert "completed" in summary["summary"] and "Budget: 300" in summary["summary"]
+    assert [s["channel"] for s in api.sent if s["channel"] != "voice"] == ["whatsapp", "email"]
     assert (["call_recap"], "whatsapp") in comp.calls
     assert api.blocked == []
 

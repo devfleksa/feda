@@ -80,8 +80,6 @@ class LLMExtractor:
             log.warning("extract failed for %s: %s", state.lead_id, e)
             return Observation(intent="other")
         out = {k: v for k, v in out.items() if v is not None}
-        if out.get("language") == "mixed":
-            out["language"] = None  # keep the language we already answer in
         try:
             return Observation.model_validate(out)
         except ValidationError as e:

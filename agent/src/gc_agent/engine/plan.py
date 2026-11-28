@@ -34,6 +34,8 @@ PHASE_STAGE = {
     Phase.LOST: "not_interested",
 }
 FUNDRAISING_GOALS = {"raise_funding", "deal_flow"}
+# Asked as an open menu: stating a CRM role back is profile inference (Jev 0.92, run v0.1).
+ROLE_OPTIONS = ["founder", "investor", "professional", "student"]
 
 
 @dataclass
@@ -130,7 +132,7 @@ def _next_question(state: LeadState, rec: Recommendation, cat: Catalog, t: Tunin
     if "role" in rec.need:
         return Move("ask", {"slot": "role"})
     if "role_confirm" in rec.need:
-        return Move("confirm_role", {"crm_role": p.role_set(t)})
+        return Move("confirm_role", {"options": ROLE_OPTIONS})
     if not p.goals_known and not cv.hook_delivered:
         return Move("ask", {"slot": "goals", "hook": _hook_items(state, rec, cat, t)})
     if not p.goals_stated and not cv.hook_delivered:
@@ -308,7 +310,7 @@ def build_plan(
     if phase == Phase.ENGAGE:
         if cv.touches == 0:
             ask = (
-                Move("confirm_role", {"crm_role": p.role_set(t)})
+                Move("confirm_role", {"options": ROLE_OPTIONS})
                 if p.role_set(t)
                 else Move("ask", {"slot": "role"})
             )

@@ -21,8 +21,10 @@ CHANNELS = ("voice", "whatsapp", "email")
 
 
 def language_of(state: LeadState) -> str:
-    lang = state.profile.language.value if state.profile.language else "tr"
-    return "en" if str(lang).lower().startswith("en") else "tr"
+    lang = str(state.profile.language.value if state.profile.language else "tr").lower()
+    if lang == "mixed":
+        return "mixed"
+    return "en" if lang.startswith("en") else "tr"
 
 
 def guard_context(

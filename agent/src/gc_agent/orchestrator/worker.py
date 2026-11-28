@@ -25,6 +25,7 @@ from gc_agent.orchestrator.knowledge import Knowledge
 from gc_agent.orchestrator.ports import Composed, Composer, Extractor, TalkContext
 from gc_agent.policy.actions import (
     EndCall,
+    LogActivity,
     PatchLead,
     RequestMatchmaking,
     SendMessage,
@@ -417,8 +418,44 @@ class LeadWorker:
                 await d.executor.execute(a, self.state)
         finally:
             d.call_slots.release()
+        await self._log_call_summary(v, disposition)
         if recap and self.last and self.last.phase not in (Phase.STOP, Phase.LOST):
             await self._recap()
+
+    def call_summary(self, v: VoiceSession, disposition: str) -> str:
+        """Deterministic CRM call summary from engine state (sc_13: call_summary activity)."""
+        p, c = self.state.profile, self.state.commerce
+        r = self.last
+        parts = [
+            f"AI voice call {v.simulation_id}: {v.turns} agent turns, disposition {disposition}."
+        ]
+        if p.roles and p.role_confirmed:
+            parts.append(f"Role: {', '.join(p.roles.value)}.")
+        goals = p.goal_list() + p.goals_other
+        if goals:
+            parts.append(f"Goals: {', '.join(goals)}.")
+        if p.budget and p.budget.source == "customer":
+            parts.append(f"Budget: {p.budget.value} USD (stated).")
+        if p.objections:
+            parts.append(
+                "Objections: "
+                + ", ".join(f"{k} ({st})" for k, st in sorted(p.objections.items()))
+                + "."
+            )
+        q = c.presented()
+        if c.order:
+            parts.append(f"Order {c.order.order_id} ({c.order.state}) for {c.order.tier_id}.")
+        elif q:
+            parts.append(f"Offered {q.tier_id} at {q.final_price} USD (quote {q.quote_id}).")
+        if r:
+            parts.append(f"Next: {r.phase.value}; open: {', '.join(r.rec.need) or 'none'}.")
+        return " ".join(parts)[:4000]
+
+    async def _log_call_summary(self, v: VoiceSession, disposition: str) -> None:
+        d = self.d
+        a = LogActivity(self.lead_id, "call_summary", self.call_summary(v, disposition))
+        if (await d.executor.check(a, self.state)).allowed:
+            await d.executor.execute(a, self.state)
 
     async def _recap(self) -> None:
         """After a call, follow up in writing with the same context: WhatsApp first
