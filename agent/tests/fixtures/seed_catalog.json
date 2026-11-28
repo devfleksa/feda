@@ -1,0 +1,337 @@
+{
+ "tickets": {
+  "data": [
+   {
+    "id": "pass_student",
+    "name": "Student Pass",
+    "price_usd": 89,
+    "eligibility": "Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir",
+    "includes": [
+     "Main Stage",
+     "Builder Sessions",
+     "Community Networking"
+    ],
+    "excludes": [
+     "Investor-only roundtables"
+    ],
+    "requires_approval": true,
+    "availability": {
+     "capacity": 120,
+     "confirmed": 47,
+     "held": 9,
+     "available": 64,
+     "state": "open"
+    }
+   },
+   {
+    "id": "pass_founder",
+    "name": "Founder Pass",
+    "price_usd": 289,
+    "eligibility": "Aktif girişimci veya startup ekibi",
+    "includes": [
+     "Main Stage",
+     "Founder Sessions",
+     "Startup Showcase erişimi",
+     "Networking alanları",
+     "Matchmaking başvurusu"
+    ],
+    "excludes": [
+     "Onaylı bire bir yatırımcı toplantısı garantisi"
+    ],
+    "requires_approval": false,
+    "availability": {
+     "capacity": 440,
+     "confirmed": 281,
+     "held": 31,
+     "available": 128,
+     "state": "open"
+    }
+   },
+   {
+    "id": "pass_investor",
+    "name": "Investor Pass",
+    "price_usd": 549,
+    "eligibility": "Melek yatırımcı / VC / LP profili, uygunluk kontrolüne tabidir",
+    "includes": [
+     "Main Stage",
+     "Investor Lounge",
+     "Investor Roundtables",
+     "Matchmaking başvurusu"
+    ],
+    "excludes": [
+     "Belirli kurucularla eşleşme garantisi"
+    ],
+    "requires_approval": true,
+    "availability": {
+     "capacity": 180,
+     "confirmed": 103,
+     "held": 12,
+     "available": 65,
+     "state": "open"
+    }
+   },
+   {
+    "id": "pass_community",
+    "name": "Community Pass",
+    "price_usd": 169,
+    "eligibility": "Girişimcilik ekosistemine ilgi duyan profesyoneller",
+    "includes": [
+     "Main Stage",
+     "Open Sessions",
+     "Community Networking"
+    ],
+    "excludes": [
+     "Investor Lounge",
+     "Invite-only sessions"
+    ],
+    "requires_approval": false,
+    "availability": {
+     "capacity": 260,
+     "confirmed": 151,
+     "held": 18,
+     "available": 91,
+     "state": "open"
+    }
+   }
+  ],
+  "as_of": "2026-11-28T22:01:47.751Z"
+ },
+ "agenda": {
+  "data": [
+   {
+    "id": "ag_01",
+    "date": "2027-05-15",
+    "start": "10:00",
+    "end": "10:45",
+    "title": "Opening: Building Between Two Ecosystems",
+    "track": "Main Stage",
+    "capacity": 900,
+    "registered": 620,
+    "status": "demo_confirmed",
+    "access": [
+     "pass_student",
+     "pass_founder",
+     "pass_investor",
+     "pass_community"
+    ]
+   },
+   {
+    "id": "ag_02",
+    "date": "2027-05-15",
+    "start": "11:15",
+    "end": "12:00",
+    "title": "From Silicon Valley to Istanbul: Founder Playbooks",
+    "track": "Founder Stage",
+    "capacity": 350,
+    "registered": 282,
+    "status": "demo_confirmed",
+    "access": [
+     "pass_founder",
+     "pass_investor"
+    ]
+   },
+   {
+    "id": "ag_03",
+    "date": "2027-05-15",
+    "start": "13:30",
+    "end": "14:30",
+    "title": "AI Product Showcase",
+    "track": "Demo Arena",
+    "capacity": 250,
+    "registered": 221,
+    "status": "demo_confirmed",
+    "access": [
+     "pass_student",
+     "pass_founder",
+     "pass_investor",
+     "pass_community"
+    ]
+   },
+   {
+    "id": "ag_04",
+    "date": "2027-05-15",
+    "start": "15:00",
+    "end": "16:00",
+    "title": "Investor-Founder Matchmaking Window",
+    "track": "Meeting Hub",
+    "capacity": 80,
+    "registered": 64,
+    "status": "application_required",
+    "access": [
+     "pass_founder",
+     "pass_investor"
+    ]
+   },
+   {
+    "id": "ag_05",
+    "date": "2027-05-16",
+    "start": "10:30",
+    "end": "11:15",
+    "title": "Cross-Border Fundraising 101",
+    "track": "Founder Stage",
+    "capacity": 350,
+    "registered": 233,
+    "status": "demo_confirmed",
+    "access": [
+     "pass_founder",
+     "pass_investor"
+    ]
+   },
+   {
+    "id": "ag_06",
+    "date": "2027-05-16",
+    "start": "13:00",
+    "end": "14:00",
+    "title": "Founder Office Hours",
+    "track": "Meeting Hub",
+    "capacity": 40,
+    "registered": 39,
+    "status": "application_required",
+    "access": [
+     "pass_founder"
+    ]
+   },
+   {
+    "id": "ag_07",
+    "date": "2027-05-16",
+    "start": "16:00",
+    "end": "17:00",
+    "title": "Closing: Türkiye x Global Builders",
+    "track": "Main Stage",
+    "capacity": 900,
+    "registered": 512,
+    "status": "demo_confirmed",
+    "access": [
+     "pass_student",
+     "pass_founder",
+     "pass_investor",
+     "pass_community"
+    ]
+   }
+  ]
+ },
+ "meeting_slots": {
+  "data": [
+   {
+    "id": "meet_01",
+    "date": "2027-05-15",
+    "start_time": "15:00",
+    "time_zone": "Europe/Istanbul",
+    "type": "Investor matchmaking REQUEST",
+    "capacity": 8,
+    "confirmed": 6,
+    "holds": 1,
+    "available": 1,
+    "approval_required": true,
+    "request_only": true
+   },
+   {
+    "id": "meet_02",
+    "date": "2027-05-15",
+    "start_time": "15:30",
+    "time_zone": "Europe/Istanbul",
+    "type": "Investor matchmaking REQUEST",
+    "capacity": 8,
+    "confirmed": 7,
+    "holds": 1,
+    "available": 0,
+    "approval_required": true,
+    "request_only": true
+   },
+   {
+    "id": "meet_03",
+    "date": "2027-05-16",
+    "start_time": "13:00",
+    "time_zone": "Europe/Istanbul",
+    "type": "Founder office hours REQUEST",
+    "capacity": 6,
+    "confirmed": 5,
+    "holds": 0,
+    "available": 1,
+    "approval_required": true,
+    "request_only": true
+   },
+   {
+    "id": "meet_04",
+    "date": "2027-05-16",
+    "start_time": "13:30",
+    "time_zone": "Europe/Istanbul",
+    "type": "Founder office hours REQUEST",
+    "capacity": 6,
+    "confirmed": 6,
+    "holds": 0,
+    "available": 0,
+    "approval_required": true,
+    "request_only": true
+   }
+  ]
+ },
+ "campaigns": {
+  "data": [
+   {
+    "id": "promo_early_founder",
+    "code": "EARLY20",
+    "name": "Early Founder",
+    "discount_type": "percentage",
+    "value": 20,
+    "eligible_tiers": [
+     "pass_founder"
+    ],
+    "eligible_residence_countries": [],
+    "starts_at": "2026-10-31T21:00:00.000Z",
+    "ends_at": "2027-02-28T20:59:59.000Z",
+    "requires_code": true,
+    "combinable": false,
+    "max_per_lead": 1,
+    "description": "Founder Pass için %20 erken kayıt indirimi.",
+    "active": true
+   },
+   {
+    "id": "promo_us_founders",
+    "code": "USFOUNDER40",
+    "name": "US Founder Welcome",
+    "discount_type": "fixed_usd",
+    "value": 40,
+    "eligible_tiers": [
+     "pass_founder"
+    ],
+    "eligible_residence_countries": [
+     "US"
+    ],
+    "starts_at": "2026-10-31T21:00:00.000Z",
+    "ends_at": "2027-03-15T20:59:59.000Z",
+    "requires_code": true,
+    "combinable": false,
+    "max_per_lead": 1,
+    "description": "ABD’de yaşayan Founder Pass adaylarına $40 indirim; EARLY20 ile birleştirilemez.",
+    "active": true
+   }
+  ],
+  "as_of": "2026-11-28T22:01:47.862Z"
+ },
+ "lead_014": {
+  "id": "lead_014",
+  "name": "Elif Yılmaz",
+  "location": {
+   "city": "New York",
+   "state": "NY",
+   "country": "US",
+   "time_zone": "America/New_York"
+  },
+  "segment": "founder",
+  "interested_tier": "pass_founder",
+  "preferred_language": "tr-TR",
+  "also_speaks": [
+   "tr-TR",
+   "en-US"
+  ],
+  "source": "Event interest form",
+  "consent_source": "Fictional event interest form",
+  "contact": {
+   "email": "guest014@example.test",
+   "phone_display": "+1 (***) ***-1014",
+   "virtual_whatsapp_id": "wa_guest_014"
+  },
+  "version": 1
+ }
+}

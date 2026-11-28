@@ -1,5 +1,16 @@
 # Worklog: fleksa
 
+## 2026-11-29
+
+**Did:**
+- `engine/` (ADR-0008): pure sales engine. `NeedsProfile` (facts with source), live `Catalog` (tickets/agenda/slots/campaigns + goal→offering relevance), `recommend()` (eligible → available → affordable → choose → "could an unknown change it?"), derived `phase()`, `build_plan()` (moves for the composer + typed commands), `step(state, signal)` reducer. Two-quote campaign check (probe without code → best server `discount_usd` code). Budget asked only when close to decisive. All knobs in `tuning.py` (JSON override).
+- 46 tests: fixture table for `recommend()` + full flows against a fake sandbox (happy path, EU founder, sold out at hold, budget drop, GUEST_CONFIRMATION_MISSING, single-key yes, student eligibility, opt-out, decline, follow-up cap, stale quote, JSON round-trip). 199 total.
+- Found: lead endpoints dropped permissions/deal_stage/budget (api-notes). Consent must come from `/runs/{id}/state`.
+
+**Next:** orchestrator around `engine.step` (signals from events/API results, executor via guard, MessageSent acks, decision trace in store); brain extract → `Observation`, compose per move.
+
+**Blocked / need from teammate:** verify on the dev run (a) does the unused probe quote affect evaluation, (b) how a persona's yes records approval. Accept ADR-0008. `LeadSnapshot.from_api` must take permissions from run state before any outbound send.
+
 ## 2026-11-28 23:00
 
 **Did:**
