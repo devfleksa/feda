@@ -1,5 +1,16 @@
 # Worklog: fleksa
 
+## 2026-11-28 23:00
+
+**Did:**
+- `brain/codex.py`: `CodexClient` runs the local `codex` CLI on our ChatGPT subscription (isolated: no user config, read-only, temp dir, ephemeral). Strict-schema conversion, schema→prompt fallback, model fallback, timeout kill. ADR-0007.
+- `LLM_PROVIDER=openai|codex` + `make_llm()`; with codex, the OpenRouter key (if set) is the fallback (`ChainLLM`). `llm_check.py` takes `codex:<model>` too.
+- Live `LLM_PROVIDER=codex uv run python scripts/llm_check.py`: OK. Plain 2.8 s, JSON extraction 5.0 s (all fields right), voice turns p50 3.3 s. 153 tests.
+
+**Next:** orchestrator + minimal brain + e-mail/WhatsApp, then a first `/testler` score.
+
+**Blocked / need from teammate:** accept ADR-0004, 0006, 0007. Codex only runs where someone is logged in (`codex login`).
+
 ## 2026-11-28 22:30
 
 **Did:**

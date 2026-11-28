@@ -1,8 +1,10 @@
-"""Live check of the LLM setup (OpenRouter / OpenAI) from .env.
+"""Live check of the LLM setup from .env (OpenRouter / OpenAI, or Codex subscription).
 
 Usage:  uv run python scripts/llm_check.py [model ...]
-With no args it tests OPENAI_MODEL (+ OPENAI_FALLBACK_MODELS as backups).
-With args it tests each given model on its own, so you can compare free models.
+With no args it tests the configured LLM_PROVIDER (openai: OPENAI_MODEL + fallbacks;
+codex: CODEX_MODEL + fallbacks, then the API key if one is set).
+With args it tests each given model on its own, so you can compare models. Prefix a
+model with ``codex:`` to run it through the local codex CLI, e.g. ``codex:gpt-5.6-luna``.
 
 Checks per model: a plain reply, a bilingual TR/EN fact extraction as JSON, and the
 latency of 3 short "voice turn" replies (must be well under 60 s; aim for < 10 s).
@@ -14,7 +16,8 @@ import statistics
 import sys
 import time
 
-from gc_agent.brain.llm import LLMCall, OpenAIClient
+from gc_agent.brain.codex import CodexClient
+from gc_agent.brain.llm import LLMCall, OpenAIClient, make_llm
 from gc_agent.config import get_settings
 
 EXTRACT_SCHEMA = {
@@ -44,9 +47,14 @@ VOICE_SYS = (
 VOICE_TURNS = ["Hello, who is this?", "Bu etkinlik ne zaman?", "Sounds interesting, tell me more."]
 
 
-async def check(client: OpenAIClient) -> bool:
+def _hook_all(client, hook) -> None:
+    for c in getattr(client, "clients", [client]):
+        c.on_call = hook
+
+
+async def check(client) -> bool:
     used: list[LLMCall] = []
-    client.on_call = used.append
+    _hook_all(client, used.append)
     ok = True
 
     t0 = time.monotonic()
@@ -94,32 +102,43 @@ async def check(client: OpenAIClient) -> bool:
     return ok
 
 
+def _label(c) -> str:
+    if hasattr(c, "clients"):
+        return " -> ".join(_label(x) for x in c.clients)
+    name = ("codex:" if isinstance(c, CodexClient) else "") + c.model
+    return name + (f" (+ fallbacks {list(c.fallback_models)})" if c.fallback_models else "")
+
+
 async def main(argv: list[str]) -> int:
     s = get_settings()
-    if not s.openai_api_key:
-        print("OPENAI_API_KEY is empty: put your OpenRouter key in .env (see .env.example)")
-        return 1
-    if argv:
-        clients = [
-            OpenAIClient(
-                model=m,
-                api_key=s.openai_api_key,
-                base_url=s.openai_base_url or None,
-                timeout_s=s.llm_timeout_s,
+    clients = []
+    for m in argv:
+        if m.startswith("codex:"):
+            clients.append(CodexClient(model=m.removeprefix("codex:"), timeout_s=s.codex_timeout_s))
+        else:
+            if not s.openai_api_key:
+                print("OPENAI_API_KEY is empty: put your OpenRouter key in .env (see .env.example)")
+                return 1
+            clients.append(
+                OpenAIClient(
+                    model=m,
+                    api_key=s.openai_api_key,
+                    base_url=s.openai_base_url or None,
+                    timeout_s=s.llm_timeout_s,
+                )
             )
-            for m in argv
-        ]
-    else:
-        if not s.openai_model:
-            print("OPENAI_MODEL is empty: set it in .env, or pass model names as arguments")
+    if not argv:
+        try:
+            clients = [make_llm(s)]
+        except ValueError as e:
+            print(f"LLM config problem: {e} (see .env.example)")
             return 1
-        clients = [OpenAIClient.from_settings(s)]
-    print(f"endpoint: {s.openai_base_url or 'OpenAI default'}")
+    print(f"provider: {s.llm_provider}  endpoint: {s.openai_base_url or 'OpenAI default'}")
     results = {}
     for c in clients:
-        label = c.model + (f" (+ fallbacks {list(c.fallback_models)})" if c.fallback_models else "")
+        label = _label(c)
         print(f"\n== {label}")
-        results[c.model] = await check(c)
+        results[label] = await check(c)
     print("\nsummary:", {m: "OK" if r else "PROBLEMS" for m, r in results.items()})
     return 0 if all(results.values()) else 1
 

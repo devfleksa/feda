@@ -276,3 +276,49 @@ class FakeLLM:
 
     async def complete_json(self, system: str, user: str, *, json_schema: dict) -> dict:
         return parse_json_object(await self.complete(system, user, json_schema=json_schema))
+
+
+@dataclass
+class ChainLLM:
+    """Try several LLM clients in order (e.g. Codex subscription, then an API key)."""
+
+    clients: Sequence[LLMClient]
+
+    async def complete(self, system: str, user: str, *, json_schema: dict | None = None) -> str:
+        return await self._first("complete", system, user, json_schema=json_schema)
+
+    async def complete_json(self, system: str, user: str, *, json_schema: dict) -> dict:
+        return await self._first("complete_json", system, user, json_schema=json_schema)
+
+    async def _first(self, method: str, *args: Any, **kw: Any) -> Any:
+        errors: list[str] = []
+        for c in self.clients:
+            try:
+                return await getattr(c, method)(*args, **kw)
+            except LLMError as exc:
+                errors.append(f"{type(c).__name__}: {exc}")
+        raise LLMError("all LLM providers failed: " + " | ".join(errors))
+
+
+def make_llm(settings: Any = None, *, on_call: CallHook | None = None) -> LLMClient:
+    """Build the LLM client chosen by ``LLM_PROVIDER``.
+
+    - ``openai``: OpenAI-compatible API key (OpenRouter, OpenAI). The default.
+    - ``codex``: the local ``codex`` CLI on a ChatGPT subscription; if an
+      ``OPENAI_API_KEY`` and ``OPENAI_MODEL`` are also set, they are the fallback.
+    """
+    if settings is None:
+        from gc_agent.config import get_settings
+
+        settings = get_settings()
+    provider = settings.llm_provider.strip().lower()
+    if provider == "openai":
+        return OpenAIClient.from_settings(settings, on_call=on_call)
+    if provider == "codex":
+        from gc_agent.brain.codex import CodexClient
+
+        codex = CodexClient.from_settings(settings, on_call=on_call)
+        if settings.openai_api_key and settings.openai_model:
+            return ChainLLM([codex, OpenAIClient.from_settings(settings, on_call=on_call)])
+        return codex
+    raise ValueError(f"unknown LLM_PROVIDER {settings.llm_provider!r} (use openai or codex)")

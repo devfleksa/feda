@@ -8,6 +8,11 @@ class Settings(BaseSettings):
 
     sandbox_api_base_url: str = "https://hackathon.girisimciler.co/api/v1"
     sandbox_api_key: str = ""
+    llm_provider: str = "openai"  # openai | codex (local codex CLI, ChatGPT subscription)
+    codex_model: str = "gpt-5.6-luna"
+    codex_fallback_models: str = "gpt-5.6-terra"  # comma-separated
+    codex_reasoning_effort: str = "low"  # low keeps calls ~3-7 s
+    codex_timeout_s: float = 45.0
     openai_base_url: str = ""  # e.g. https://openrouter.ai/api/v1; empty = OpenAI default
     openai_api_key: str = ""
     openai_model: str = ""
