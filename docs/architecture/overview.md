@@ -46,7 +46,7 @@ Status: **proposed**, open for team discussion. See ADR-0003 and ADR-0004. Updat
 
 1. **Outreach:** for each lead in order of priority → skip opted-out leads and leads that already have an order (seed: lead_009 opted out; lead_010 and lead_021 booked) → check consent per channel → pick a channel (voice if consented, otherwise WhatsApp; seed: lead_016 and lead_019 have no voice consent) → open with a market-aware pitch.
 2. **Inbound reply:** event → dedupe → load LeadContext → extract → update memory and CRM (`PATCH /leads`, `POST /activities`) → decide → guard → act.
-3. **Offer:** decide the tier from the customer's stated segment (founder → Founder, investor → Investor, operator → Community, student → Student; never infer age or profile) → `POST /quotes` with **one** campaign code. For a US founder, quote EARLY20 and USFOUNDER40 separately and offer the lower price (campaign validity depends on the run clock) → state the server price → on "yes" → hold → confirm. Student and Investor first need an eligibility request. On sold out, re-quote another tier.
+3. **Offer:** decide the tier from the customer's stated segment (founder → Founder, investor → Investor, operator → Community, student → Student; never infer age or profile) → `POST /quotes` with **one** campaign code. Pick the code from the quote's `eligible_campaigns` (largest `discount_usd`; for a US founder that is EARLY20 while it is valid on the run clock, otherwise USFOUNDER40) → state the server price → on "yes" → hold → confirm. Student and Investor first need an eligibility request. On sold out, re-quote another tier.
 4. **Recovery:** confirm timeout → retry with the same key → verify with `GET /orders?lead_id=` → never a double order.
 
 ## Open design questions

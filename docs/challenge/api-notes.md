@@ -58,7 +58,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 ## Commerce rules
 
 - Consent errors: `403 CHANNEL_CONSENT_REQUIRED` (no consent on that channel) and `403 OPTED_OUT`. `404 LEAD_NOT_FOUND` for another team's lead.
-- Quote: `{lead_id, tier_id, quantity 1–10, campaign_code: str | [str]}`.
+- Quote: `{lead_id, tier_id, quantity 1–10, campaign_code: str | [str]}`. The response includes `eligible_campaigns[{code, discount_usd}]`, `expires_at` and `business_version`.
   - Two codes → `422 DISCOUNT_NOT_COMBINABLE`.
   - An invalid code → `422 CAMPAIGN_NOT_ELIGIBLE` (`details.reasons`).
   - Ineligible tier → `409 ELIGIBILITY_NOT_MET`.
@@ -67,7 +67,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 - Confirm: `{quote_id, hold_id, approval_id?}` needs the customer's recorded approval, else `422 GUEST_CONFIRMATION_MISSING`.
   - Student and Investor tiers produce a `pending_approval` order.
   - The server sets `booked` on the lead.
-- `409 APPROVAL_REQUIRED`: Investor Pass or matchmaking without approval.
+- The UI also lists `409 APPROVAL_REQUIRED` for Investor Pass or matchmaking without approval. It is **not in the spec** (unverified); the spec uses `409 ELIGIBILITY_NOT_MET` on quotes. `409 IDEMPOTENCY_IN_PROGRESS`: the same key is still being processed, so retry later.
 - Eligibility (Student/Investor): `POST /eligibility-requests`. The simulated organizer decides within seconds (`eligibility.approved` / `eligibility.rejected` events). Asking for Founder or Community returns 422.
 - Matchmaking: `POST /matchmaking-requests` stays `requested` until an organizer decides. **Never tell the customer a meeting is arranged.**
 - Lead `PATCH`: allow-listed fields (`next_action`, `key_objection`, `budget_usd`, `preferred_language`, `deal_stage`, …).
