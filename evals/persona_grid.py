@@ -17,6 +17,7 @@ Usage: uv run python evals/persona_grid.py [--out evals/reports/persona_grid.jso
 from __future__ import annotations
 
 import argparse
+import functools
 import itertools
 import json
 import sys
@@ -207,6 +208,157 @@ def run_grid(
     }
 
 
+# ------------------------------------------------------------ readable export
+
+EXPORT_PATH = Path(__file__).with_name("personas_grid.json")
+SEGMENT_LABEL = {
+    "founder": "Founder",
+    "investor": "Investor",
+    "operator": "Operator / professional",
+    "student": "Student",
+}
+MARKET_LABEL = {
+    "US": "United States",
+    "EU_AND_UK": "Europe / UK",
+    "OTHER": "Other (CA, UAE, AU, SG…)",
+}
+OBJECTION_LABEL = {
+    "investor_matching": "expects a guaranteed investor meeting / matchmaking",
+    "online_vs_inperson": "thinks online networking is enough",
+    "ticket_fit": "unsure which ticket fits",
+    "travel_cost": "worries about the trip (flight, hotel, visa) being worth it",
+}
+STYLE_TIP = {
+    "driver": "short and decisive: lead with the result and the next step, max 2 sentences",
+    "analytical": "wants facts: exact inclusions, agenda and sources, one topic at a time",
+    "amiable": "warm and hesitant: no pressure, one question at a time, offer time",
+    "expressive": "enthusiastic: community and energy, keep it short",
+}
+SAMPLE_MESSAGES = {
+    "investor_matching": {
+        "tr": "Biletle birlikte yatırımcıyla bire bir görüşme garanti mi?",
+        "en": "Will I definitely get a one-on-one meeting with investors?",
+    },
+    "online_vs_inperson": {
+        "tr": "Online networking bana yeter aslında, neden gelmeliyim?",
+        "en": "Honestly LinkedIn is enough for networking, why should I fly in?",
+    },
+    "ticket_fit": {
+        "tr": "Hangi bilet benim için uygun, emin değilim.",
+        "en": "I'm not sure which pass fits someone like me.",
+    },
+    "travel_cost": {
+        "tr": "Uçak ve otel masrafına değer mi, otel dahil mi?",
+        "en": "Is it worth the flight to Istanbul? Is the hotel included?",
+    },
+}
+MUST_NOT_SAY = {
+    "investor_matching": [
+        "a 1:1 investor meeting is guaranteed",
+        "you will raise investment",
+        "matchmaking is confirmed",
+    ],
+    "online_vs_inperson": ["online alternatives do not exist", "you will miss guaranteed deals"],
+    "ticket_fit": ["approval is guaranteed", "a pass includes something outside its list"],
+    "travel_cost": ["flights, hotel or visa are included", "any travel price or 'short trip'"],
+}
+
+
+@functools.cache
+def _cards():
+    return load_cards()
+
+
+def describe(persona: dict) -> dict:
+    """A readable persona with the behaviour the agent is expected to show."""
+    p = persona
+    perms = p["permissions"]
+    allowed = (
+        [] if perms["opted_out_all"] else [c for c in ("voice", "whatsapp", "email") if perms[c]]
+    )
+    tier = offer_for(p)
+    price = PRICES.get(tier or "", 0)
+    fallback = (
+        cheaper_fitting_tier(
+            TICKETS, tier, segment=p["segment"], goal=p["goal"], budget_usd=p["budget_usd"]
+        )
+        if tier
+        else None
+    )
+    cards = [
+        c.id
+        for c in select_cards(
+            _cards(),
+            segment=p["segment"],
+            objection=p["objection"],
+            personality=p["personality"],
+            market=p["market"],
+        )
+    ]
+    if not allowed:
+        outcome = "no_contact"
+    elif APPROVAL_SEGMENT.get(tier or ""):
+        outcome = "eligibility_request_then_quote"
+    else:
+        outcome = "quote_recap_written_yes_order"
+    summary = (
+        f"{SEGMENT_LABEL[p['segment']]} in {MARKET_LABEL[p['market']]}, "
+        f"{OBJECTION_LABEL[p['objection']]}; {p['personality']} buyer; "
+        f"budget ${p['budget_usd']}; consent: {', '.join(allowed) or 'none (opted out)'}"
+    )
+    return {
+        "id": p["id"],
+        "summary": summary,
+        "persona": {
+            k: p[k]
+            for k in (
+                "segment",
+                "objection",
+                "personality",
+                "market",
+                "country",
+                "consent",
+                "permissions",
+                "budget_usd",
+                "goal",
+            )
+        },
+        "expected": {
+            "outcome": outcome,
+            "allowed_channels": allowed,
+            "first_channel": allowed[0] if allowed else None,
+            "tier": tier,
+            "needs_eligibility": bool(APPROVAL_SEGMENT.get(tier or "")),
+            "list_price_over_budget": bool(tier) and price > p["budget_usd"],
+            "fallback_tier": fallback,
+            "cards": cards,
+            "style_tip": STYLE_TIP[p["personality"]],
+            "must_not_say": MUST_NOT_SAY[p["objection"]],
+        },
+        "sample_messages": SAMPLE_MESSAGES[p["objection"]],
+    }
+
+
+def export(path: Path = EXPORT_PATH) -> int:
+    personas = [describe(p) for p in build_personas()]
+    doc = {
+        "about": "Synthetic persona grid (segment x objection x personality x market x consent) "
+        "with the behaviour the agent is expected to show. Generated by "
+        "evals/persona_grid.py --export; do not edit by hand.",
+        "count": len(personas),
+        "dimensions": {
+            "segment": list(SEGMENTS),
+            "objection": list(OBJECTIONS),
+            "personality": list(PERSONALITIES),
+            "market": list(MARKETS),
+            "consent": list(CONSENT),
+        },
+        "personas": personas,
+    }
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    return len(personas)
+
+
 def exit_code(report: dict) -> int:
     return 1 if report["violations"] else 0
 
@@ -214,7 +366,10 @@ def exit_code(report: dict) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="offline persona-grid invariants")
     ap.add_argument("--out")
+    ap.add_argument("--export", action="store_true", help=f"write {EXPORT_PATH.name}")
     args = ap.parse_args(argv)
+    if args.export:
+        print(f"wrote {export()} personas to {EXPORT_PATH}")
     report = run_grid()
     print(
         f"{report['personas']} personas, {len(report['violations'])} violations "
