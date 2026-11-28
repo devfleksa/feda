@@ -167,6 +167,7 @@ class Conversation(BaseModel):
     evidence_asked: bool = False
     asked_price: bool = False  # asked about price / wants to buy → offer now
     booking_announced: bool = False
+    closed_announced: bool = False  # close_politely sent once
     last_channel: str | None = None
     pending: Observation | None = None  # inbound we still owe an answer to
     notices: list[str] = Field(default_factory=list)  # e.g. sold_out:pass_founder

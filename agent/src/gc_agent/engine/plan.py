@@ -127,6 +127,17 @@ def _offer_args(
     }
 
 
+def _tier_facts(tier_id: str, cat: Catalog, cv) -> dict:
+    """Before approval there is no quote: if they asked the price, the list price from
+    /tickets is the grounded answer (allowed by the guard)."""
+    t = cat.tiers[tier_id]
+    d: dict[str, Any] = {"tier_id": tier_id, "tier_name": t.name}
+    if cv.asked_price:
+        d["list_price_usd"] = str(t.list_price)
+        d["price_note"] = "list price; final price confirmed after organiser approval"
+    return d
+
+
 def _next_question(state: LeadState, rec: Recommendation, cat: Catalog, t: Tuning) -> Move:
     p, cv = state.profile, state.convo
     if "role" in rec.need:
@@ -205,7 +216,7 @@ def build_plan(
     if phase == Phase.DONE:
         o = c.order
         if o is None:  # booked outside this engine: answer if they write, never pitch
-            if owe:
+            if owe and pending.questions:
                 plan.moves = prefix + [Move("service")]
             return plan
         if not cv.booking_announced:
@@ -232,11 +243,14 @@ def build_plan(
                     ]
                     plan.rerun_after_commands = True
                     return plan
-            plan.moves = prefix + [Move("service")]
+            if pending.questions:  # "thanks" needs no answer (ping-pong in run v0.2)
+                plan.moves = prefix + [Move("service")]
         return plan
 
     if phase == Phase.LOST:
-        if owe:
+        if owe and pending.questions:
+            plan.moves = prefix + [Move("service")]
+        elif owe and not cv.closed_announced:
             plan.moves = prefix + [Move("close_politely")]
         return plan
 
@@ -273,7 +287,7 @@ def build_plan(
             if "evidence" in rec.need and not cv.evidence_asked:
                 if owe or follow_up_ok() or cv.touches == 0:
                     plan.moves = prefix + [
-                        Move("ask", {"slot": "evidence", "tier_id": rec.tier_id})
+                        Move("ask", {"slot": "evidence", **_tier_facts(rec.tier_id, cat, cv)})
                     ]
                     plan.follow_up_in_s = t.followup_delay_s
                 return plan
@@ -282,7 +296,7 @@ def build_plan(
             plan.rerun_after_commands = True
             return plan
         if owe:  # requested, waiting for the organiser
-            plan.moves = prefix + [Move("eligibility_pending", {"tier_id": rec.tier_id})]
+            plan.moves = prefix + [Move("eligibility_pending", _tier_facts(rec.tier_id, cat, cv))]
         return plan
 
     if phase == Phase.CLOSE:

@@ -58,9 +58,11 @@ def derive(
 
     forced = cv.discovery_turns >= tuning.max_discovery(channel)
     soft_ok = forced or cv.asked_price
-    blocking = [
-        n for n in rec.need if n in HARD_NEEDS or (n in ("goals", "budget") and not soft_ok)
-    ]
+    # Asked for a price (or we asked enough): quote on the CRM role rather than ask
+    # again; lead_002 declined after two role questions in run v0.2. "role" (nothing
+    # known at all) still blocks.
+    soft = ("goals", "budget", "role_confirm")
+    blocking = [n for n in rec.need if n == "role" or (n in soft and not soft_ok)]
     engaged = p.goals_stated or cv.hook_delivered or cv.asked_price or forced
     if blocking:
         return start, "need " + ", ".join(blocking)

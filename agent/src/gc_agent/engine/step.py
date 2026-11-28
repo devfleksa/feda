@@ -257,6 +257,8 @@ def _on_sent(s: LeadState, sig: MessageSent) -> None:
             c.yes_unconfirmed = False
         elif kind == "confirm_booking":
             cv.booking_announced = True
+        elif kind == "close_politely":
+            cv.closed_announced = True
         elif kind == "suggest_matchmaking":
             c.matchmaking_suggested = True
 

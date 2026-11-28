@@ -356,3 +356,48 @@ def test_state_roundtrips_json():
     a = step(d.state, Tick(), d.cat, T, NOW)
     b = step(again, Tick(), d.cat, T, NOW)
     assert a.trace == b.trace and a.plan.crm == b.plan.crm
+
+
+# ---- regressions from live dev run v0.2 (2026-11-29) ----
+
+
+def test_vague_other_role_does_not_override_crm_founder():
+    d = Driver()  # CRM segment founder
+    d.feed(Tick())
+    d.says(roles=["other"], asks_price=True, intent="question")
+    assert d.state.profile.role_set(T) == ["founder"]
+    assert [c.tier_id for c in d.box.calls if isinstance(c, CreateQuote)][-1] == "pass_founder"
+
+
+def test_price_request_quotes_on_crm_role_instead_of_asking_again():
+    d = Driver()
+    d.feed(Tick())
+    m = d.says(questions=["Net fiyat nedir?"], asks_price=True, intent="question")
+    assert kinds(m) == ["answer", "present_offer", "ask_for_yes"]
+    assert m[1].args["final_price_usd"] == "231.20"
+
+
+def test_no_thank_you_ping_pong_after_booking_or_decline():
+    d = Driver()
+    d.feed(Tick())
+    d.says(roles=["founder"], goals=["ai_tech"], budget_usd=400)
+    d.says(accepts=True, intent="accept")
+    assert d.phase == Phase.DONE
+    assert d.says(intent="other") == []  # "Teşekkürler."
+    assert kinds(d.says(questions=["Saat kaçta başlıyor?"], intent="question")) == [
+        "answer",
+        "service",
+    ]
+    lost = Driver()
+    lost.feed(Tick())
+    assert kinds(lost.says(intent="decline")) == ["close_politely"]
+    assert lost.says(intent="other") == []  # second "thanks": stay quiet
+
+
+def test_investor_price_question_gets_list_price_while_eligibility_pending():
+    d = Driver(lead=dict(SEED["lead_014"], segment="investor"))
+    d.feed(Tick())
+    m = d.says(asks_price=True, questions=["Fiyat nedir?"], intent="question")
+    ask = m[-1]
+    assert ask.kind == "ask" and ask.args["slot"] == "evidence"
+    assert ask.args["list_price_usd"] == "549.00"

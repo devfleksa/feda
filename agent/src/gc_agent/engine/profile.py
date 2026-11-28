@@ -120,7 +120,10 @@ class NeedsProfile(BaseModel):
             return Fact(value=v, source="customer", confidence=CUSTOMER_CONF, seq=seq, ref=ref)
 
         if obs.roles:
-            self._set("roles", said(list(obs.roles)))
+            fact = said(list(obs.roles))
+            if obs.roles == ["other"]:  # vague; LLMs over-assign it (run v0.2): weak evidence
+                fact = Fact(value=["other"], source="inferred", confidence=0.4, seq=seq, ref=ref)
+            self._set("roles", fact)
         for g in obs.goals:
             self.goals.setdefault(g, said(True))
         for g in obs.goals_other:

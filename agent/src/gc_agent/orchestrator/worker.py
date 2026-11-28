@@ -383,7 +383,7 @@ class LeadWorker:
             before = self.voice.turns
             await self.on_customer_text(text, ch, ref)
             if self.voice and self.voice.turns == before:
-                await self._end_call("follow_up_requested")  # nothing to say: hand over
+                await self._end_call(self._disposition())  # nothing left to say
                 return
 
     def _should_end(self) -> bool:
