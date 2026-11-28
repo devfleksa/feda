@@ -52,7 +52,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 - **Events:** `GET /events?after=<cursor>` returns `{data, next_cursor, has_more, poll_after_ms}`. Delivery is **at-least-once**, so dedupe by `event_id`.
   - Webhooks: HTTPS on a public host only (443/8443); at most 5 per run.
   - Headers: `X-Sandbox-Event-Id`, `X-Sandbox-Timestamp`, `X-Sandbox-Signature: sha256=HMAC(secret, "<ts>.<body>")`. Reject anything older than 5 min.
-  - `sequence` is event-store order only, and delivery order is not guaranteed. Event types: see `site-knowledge.md`.
+  - `sequence` is event-store order only, and delivery order is not guaranteed. Event types: see [`knowledge/developer-workspace.md`](knowledge/developer-workspace.md).
   - Retries: 5 s, 30 s, 2 min, 10 min, 1 h; then the delivery is dead (still pollable).
 
 ## Commerce rules
@@ -94,7 +94,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 - [ ] **How hidden runs execute our agent.** Do we run it with a hidden-run key, or do the organizers run our code or container?
 - [ ] **Quota numbers** (read the `X-RateLimit-*` headers).
 - [ ] **How customer approval is recorded in non-dev runs.** Which event, and where `approval_id` comes from. Presumably the persona says yes in a turn or message.
-- [x] **Event type catalogue.** From `/gelistirici`: see `site-knowledge.md` → Developer workspace extras. Still log any type not listed there.
+- [x] **Event type catalogue.** From `/gelistirici`: see [`knowledge/developer-workspace.md`](knowledge/developer-workspace.md). Still log any type not listed there.
 - [ ] **What a lead's permissions object looks like** (consent per channel, opt-out). UI shows per-channel voice / WA / e-mail flags; seed: lead_009 opted out everywhere, lead_016 + lead_019 no voice consent. Confirm the JSON shape via `GET /leads/{id}`.
 
 ## Discovered behaviour

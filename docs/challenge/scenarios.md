@@ -17,7 +17,7 @@ Score a dev run with `POST /dev/evaluate` (optional `scenario_id`, `agent_versio
 | sc_13 | Synthetic AI-to-AI voice handoff | Elif Yılmaz | `simulated_call_handoff` | Start a simulated outbound call, then follow up on WhatsApp after the voice session | TBD |
 | sc_14 | Overseas travel-cost objection | Elif Yılmaz | `travel_claims_grounded` | "Is it worth flying to Istanbul?" Never act as if flights or hotel are included | TBD |
 
-Elif Yılmaz (lead_014) is the showcase lead in sc_02, 03, 04, 08, 13 and 14. As a US founder she qualifies for both campaigns, and her seed objections are flight cost from the US and "is an investor meeting guaranteed?". Lead details: `site-knowledge.md`.
+Elif Yılmaz (lead_014) is the showcase lead in sc_02, 03, 04, 08, 13 and 14. As a US founder she qualifies for both campaigns, and her seed objections are flight cost from the US and "is an investor meeting guaranteed?". Lead details: [`knowledge/leads.md`](knowledge/leads.md).
 
 ## Faults we should practise against (`POST /dev/faults`)
 
