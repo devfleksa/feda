@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from gc_agent.policy.text import fold
+from gc_agent.policy.text import extract_amounts, fold
 
 CARDS_DIR = Path(__file__).resolve().parents[3] / "prompts" / "cards"
 MAX_CARDS = 4
@@ -171,7 +171,25 @@ _OBJECTION_IDS = {k for k, _ in _OBJECTION_KEYWORDS}
 # ---------------------------------------------------------------- rendering
 
 
-def _resolve(fact_id: str, kb: dict[str, Any]) -> list[str]:
+_ACCESS_KEYS = ("tiers", "eligible_tiers", "audience", "access")
+
+
+def _access(session: dict) -> list[str] | None:
+    for k in _ACCESS_KEYS:
+        v = session.get(k)
+        if v:
+            return [str(x) for x in v] if isinstance(v, list) else [str(v)]
+    return None
+
+
+def _tier_can_attend(access: list[str] | None, tier_id: str | None) -> bool:
+    if access is None or not tier_id:
+        return True
+    word = fold(tier_id.removeprefix("pass_"))
+    return any(word in fold(a) for a in access)
+
+
+def _resolve(fact_id: str, kb: dict[str, Any], tier_id: str | None = None) -> list[str]:
     kind, _, ref = fact_id.partition(":")
     if kind == "faq":
         faq = kb.get("faq") or []
@@ -181,15 +199,22 @@ def _resolve(fact_id: str, kb: dict[str, Any]) -> list[str]:
         return [f"{f.get('question', '')} {f.get('answer', '')}".strip() for f in hit]
     if kind == "agenda":
         word = fold(ref)
-        return [
-            " ".join(str(s.get(k)) for k in ("title", "day", "start", "room") if s.get(k))
-            for s in kb.get("agenda") or []
-            if word in fold(str(s.get("title", "")))
-        ]
+        out = []
+        for sess in kb.get("agenda") or []:
+            if word not in fold(str(sess.get("title", ""))):
+                continue
+            access = _access(sess)
+            if not _tier_can_attend(access, tier_id):
+                continue
+            line = " ".join(
+                str(sess.get(k)) for k in ("title", "day", "start", "room") if sess.get(k)
+            )
+            out.append(line + (f" (access: {', '.join(access)})" if access else ""))
+        return out
     if kind == "tier":
-        tier_id, _, field = ref.partition(".")
+        tid, _, field = ref.partition(".")
         for t in kb.get("tickets") or []:
-            if t.get("id") == tier_id and field in t:
+            if t.get("id") == tid and field in t:
                 v = t[field]
                 return [", ".join(map(str, v)) if isinstance(v, list) else str(v)]
         return []
@@ -202,24 +227,46 @@ def _resolve(fact_id: str, kb: dict[str, Any]) -> list[str]:
 
 
 def render_cards(
-    cards: list[Card], kb: dict[str, Any], *, max_chars: int = 2500
+    cards: list[Card],
+    kb: dict[str, Any],
+    *,
+    max_chars: int = 3500,
+    tier_id: str | None = None,
 ) -> tuple[str, list[str]]:
-    """Cards → prompt text with ``[source]`` lines from live data, plus unresolved ids."""
-    blocks: list[str] = []
-    missing: list[str] = []
+    """Cards → prompt text with ``[source]`` lines from live data.
+
+    Returns ``(text, notes)``. Notes list unresolved fact ids, ``priced:<id>`` for facts
+    withheld because they contain money amounts (prices only ever come from a server
+    quote), and ``dropped:<card_id>`` for whole cards cut to fit ``max_chars``. Cards are
+    in priority order; truncation drops whole cards from the end, never part of a card,
+    so a kept card always keeps its NEVER line. ``tier_id`` hides agenda sessions that
+    tier cannot attend.
+    """
+    blocks: list[tuple[str, str]] = []
+    notes: list[str] = []
     for c in cards:
         lines = [f"## {c.id} (when: {c.when})", f"ANGLE: {c.angle}"]
         for fid in c.facts:
-            values = _resolve(fid, kb)
+            values = _resolve(fid, kb, tier_id)
             if not values:
-                missing.append(fid)
-            lines += [f"[{fid}] {v}" for v in values]
+                notes.append(fid)
+            for v in values:
+                if extract_amounts(v):
+                    notes.append(f"priced:{fid}")
+                    continue
+                lines.append(f"[{fid}] {v}")
         if c.never_say:
             lines.append("NEVER say: " + "; ".join(c.never_say))
         if c.close:
             lines.append(f"CLOSE: {c.close}")
-        blocks.append("\n".join(lines))
-    text = "\n\n".join(blocks)
-    if len(text) > max_chars:
-        text = text[: max_chars - 1].rsplit("\n", 1)[0]
-    return text, missing
+        blocks.append((c.id, "\n".join(lines)))
+    kept: list[str] = []
+    size = 0
+    for i, (_cid, block) in enumerate(blocks):
+        extra = len(block) + (2 if kept else 0)
+        if kept and size + extra > max_chars:  # the top card is always kept
+            notes += [f"dropped:{b[0]}" for b in blocks[i:]]
+            break
+        kept.append(block)
+        size += extra
+    return "\n\n".join(kept), notes

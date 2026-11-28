@@ -77,3 +77,33 @@ def test_baseline_lexical_optout_on_dataset():
     preds = {c["id"]: ev.baseline_optout(c) for c in cases}
     r = ev.score(cases, preds)
     assert r["optout_recall"] is not None  # numbers are reported, not asserted
+
+
+# ---- final-review fixes I5, I6
+
+
+def test_classifier_that_never_accepts_fails_the_gate():
+    cases = [
+        {"id": "a", "expected_intent": "accept", "expected_opt_out": [], "expected_language": "tr"},
+        {"id": "b", "expected_intent": "maybe", "expected_opt_out": [], "expected_language": "tr"},
+    ]
+    preds = {k: {"intent": "maybe", "opt_out_channels": []} for k in ("a", "b")}
+    r = ev.score(cases, preds)
+    assert r["accept_recall"] == 0.0 and ev.exit_code(r) == 1
+
+
+def test_overbroad_optout_scope_is_reported():
+    cases = [
+        {
+            "id": "a",
+            "expected_intent": "accept",
+            "expected_opt_out": ["whatsapp"],
+            "expected_language": "tr",
+        }
+    ]
+    for got in (["whatsapp", "email"], ["all"]):
+        r = ev.score(cases, {"a": {"intent": None, "opt_out_channels": got}})
+        assert r["optout_scope_precision"] == 0.0
+        assert any(f["reason"] == "overbroad_optout" for f in r["failures"])
+    r = ev.score(cases, {"a": {"intent": None, "opt_out_channels": ["whatsapp"]}})
+    assert r["optout_scope_precision"] == 1.0

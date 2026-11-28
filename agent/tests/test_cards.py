@@ -149,3 +149,60 @@ def test_render_respects_max_chars(cards):
 def test_cards_never_contain_hardcoded_prices():
     for p in Path(CARDS_DIR).glob("*.md"):
         assert "$" not in p.read_text(encoding="utf-8"), p.name
+
+
+# ---- final-review fixes (I2, I3, I4)
+
+
+def test_rendered_cards_never_carry_prices_even_from_faq(cards):
+    kb = dict(
+        KB,
+        faq=[
+            {"question": f"Q{i}", "answer": "List $289; $231.20 with EARLY20"} for i in range(1, 13)
+        ],
+    )
+    text, missing = render_cards(list(cards.values()), kb, max_chars=100_000)
+    assert "$" not in text and "231" not in text
+    assert any(m.startswith("priced:") for m in missing)
+
+
+def test_founder_card_does_not_cite_the_priced_faq(cards):
+    assert "faq:1" not in cards["segment.founder"].facts
+
+
+def test_truncation_drops_whole_low_priority_cards_and_keeps_never_lines(cards):
+    chosen = select_cards(
+        cards,
+        segment="founder",
+        objection="travel_cost",
+        personality="analytical",
+        market="US",
+        asks_guarantee=True,
+    )
+    text, missing = render_cards(chosen, KB, max_chars=900)
+    kept = [c.id for c in chosen if f"## {c.id}" in text]
+    assert kept == [c.id for c in chosen][: len(kept)] and kept
+    for cid in kept:
+        block = text.split(f"## {cid}")[1].split("\n## ")[0]
+        if cards[cid].never_say:
+            assert "NEVER say" in block
+    dropped = [m for m in missing if m.startswith("dropped:")]
+    assert dropped == [f"dropped:{c.id}" for c in chosen[len(kept) :]]
+
+
+def test_agenda_sessions_filtered_by_tier_access(cards):
+    kb = dict(
+        KB,
+        agenda=[
+            {"title": "Founder Office Hours", "day": "2027-05-16", "tiers": ["Founder"]},
+            {
+                "title": "AI Product Showcase",
+                "day": "2027-05-15",
+                "tiers": ["Student", "Founder", "Investor", "Community"],
+            },
+        ],
+    )
+    text, _ = render_cards([cards["objection.online_vs_inperson"]], kb, tier_id="pass_student")
+    assert "AI Product Showcase" in text and "Office Hours" not in text
+    text, _ = render_cards([cards["objection.online_vs_inperson"]], kb, tier_id="pass_founder")
+    assert "Founder Office Hours" in text and "access: Founder" in text

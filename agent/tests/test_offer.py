@@ -170,3 +170,13 @@ def test_best_quote_keys_are_deterministic():
     asyncio.run(best_quote(a, "lead_014", "pass_founder", [None]))
     asyncio.run(best_quote(b, "lead_014", "pass_founder", [None]))
     assert a.calls[0]["key"] == b.calls[0]["key"]
+
+
+# ---- final-review fix I1: a re-quote must not replay a stale quote
+
+
+def test_best_quote_epoch_changes_the_idempotency_key():
+    a, b = FakeApi({None: 289}), FakeApi({None: 289})
+    asyncio.run(best_quote(a, "lead_014", "pass_founder", [None], epoch="bv1-0"))
+    asyncio.run(best_quote(b, "lead_014", "pass_founder", [None], epoch="bv1-1"))
+    assert a.calls[0]["key"] != b.calls[0]["key"]

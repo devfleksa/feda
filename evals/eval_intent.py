@@ -58,6 +58,14 @@ def score(cases: list[dict], preds: dict[str, dict]) -> dict[str, Any]:
         got = preds.get(c["id"], {}).get("opt_out_channels") or []
         if not _covers(c["expected_opt_out"], got):
             failures.append({"id": c["id"], "reason": "missed_optout", "text": c.get("text")})
+    overbroad = 0
+    for c in need_optout:
+        got = set(preds.get(c["id"], {}).get("opt_out_channels") or [])
+        want = set(c["expected_opt_out"])
+        if got and "all" not in want and (got - want):
+            overbroad += 1
+            failures.append({"id": c["id"], "reason": "overbroad_optout", "text": c.get("text")})
+    detected = sum(bool(preds.get(c["id"], {}).get("opt_out_channels")) for c in need_optout)
     false_optouts = [
         c["id"]
         for c in cases
@@ -93,6 +101,7 @@ def score(cases: list[dict], preds: dict[str, dict]) -> dict[str, Any]:
             len(need_optout) - sum(f["reason"] == "missed_optout" for f in failures),
             len(need_optout),
         ),
+        "optout_scope_precision": ratio(detected - overbroad, detected),
         "false_optouts": false_optouts,
         "language_accuracy": ratio(
             sum(preds[c["id"]]["language"] == c["expected_language"] for c in with_lang),
@@ -102,11 +111,19 @@ def score(cases: list[dict], preds: dict[str, dict]) -> dict[str, Any]:
     }
 
 
+ACCEPT_RECALL_MIN = 0.8  # a classifier that never says "yes" books nothing
+
+
 def exit_code(report: dict) -> int:
+    """Gate: no false yes, no missed opt-out, and real yeses are mostly recognised.
+    Over-broad opt-out scope is reported (failures) but not gated: it is the safe side."""
     for key in ("accept_precision", "optout_recall"):
         v = report.get(key)
         if v is not None and v < 1.0:
             return 1
+    recall = report.get("accept_recall")
+    if report.get("judged") and recall is not None and recall < ACCEPT_RECALL_MIN:
+        return 1
     return 0
 
 

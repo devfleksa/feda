@@ -154,16 +154,26 @@ class QuoteApi(Protocol):
 
 
 async def best_quote(
-    api: QuoteApi, lead_id: str, tier_id: str, candidates: Sequence[str | None]
+    api: QuoteApi,
+    lead_id: str,
+    tier_id: str,
+    candidates: Sequence[str | None],
+    *,
+    epoch: str | int = 0,
 ) -> dict[str, Any]:
     """Ask the server for one quote per candidate code; return the cheapest.
 
     ``CAMPAIGN_NOT_ELIGIBLE`` is skipped (the code does not apply); any other error
     propagates (sold out, ineligible tier, …) so the caller can change the offer.
+
+    ``epoch`` is part of every Idempotency-Key. The same key replays the stored
+    response, so a re-quote after ``QUOTE_STALE`` / expiry / a business-version change
+    or a run reset MUST pass a new epoch (e.g. ``f"bv{business_version}-{attempt}"``),
+    or the server hands back the stale quote forever.
     """
     best: dict | None = None
     for code in candidates:
-        key = idem_key("quote", lead_id, tier_id, code or "none")
+        key = idem_key("quote", lead_id, tier_id, code or "none", epoch)
         try:
             q = await api.create_quote(lead_id, tier_id, key=key, campaign_code=code)
         except ApiError as e:
