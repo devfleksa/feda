@@ -102,5 +102,12 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 <!-- Add dated entries: YYYY-MM-DD · who · what we saw · how (request id / script) -->
 
 - 2026-11-28 · fleksa · First live check (`scripts/smoke.py`, read-only). Key OK: `role: team`, scopes `read, write`, bound to one **dev** run (`kind: dev`, `status: active`, `business_version: 1`, created 12:01 UTC). 24 leads, `/events` empty. Latency 85–430 ms.
-- 2026-11-28 · fleksa · **ETag gets a `-gzip` suffix** when the response is gzip-compressed (`"1-gzip"`; `"1"` with `Accept-Encoding: identity`). Probably a proxy. The client strips the suffix for If-Match. **Unverified** which form PATCH accepts: test with one PATCH on the dev run.
+- 2026-11-28 · fleksa · **ETag gets a `-gzip` suffix** when the response is gzip-compressed (`"1-gzip"`; `"1"` with `Accept-Encoding: identity`). Probably a proxy. The client strips the suffix for If-Match. **Verified** the same day: `If-Match: "1-gzip"` → `400 BAD_REQUEST` ("If-Match must be the lead version from its ETag, e.g. \"3\""); `"1"` → 200. So the fix is required.
 - 2026-11-28 · fleksa · Rate-limit headers: `x-ratelimit-limit: 600`, `x-ratelimit-remaining: 59 → 58` over several calls. No reset header. See Unknowns.
+- 2026-11-28 · fleksa · Lead PATCH test on lead_001 (`next_action` only, restored afterwards; lead now at version 3):
+  - Success bumps `version` and returns the full lead. Stale If-Match → `412 PRECONDITION_FAILED`, `details: {current_version, if_match}`, so we can retry without an extra GET.
+  - Same Idempotency-Key + same body → 200 with `Idempotent-Replayed: true`, no new version (replay works as documented).
+  - Each PATCH emits a `lead.updated` event: `payload: {cause: "team_patch", fields, version, deal_stage}`. Our own writes come back as events, so the orchestrator must recognise and skip them.
+  - Lead timeline stayed empty (PATCHes are not timeline entries).
+- 2026-11-28 · fleksa · **Event shape:** `{event_id, event_type, run_id, lead_id, sequence, occurred_at, payload}`. The field is **`event_type`, not `type`**. `event_id` looks like `evt_<sequence>`. `next_cursor` is opaque base64 (`{"seq":3}`). `poll_after_ms: 1000`.
+- 2026-11-28 · fleksa · An `evaluation.completed` event (sc_01, `task_success_pct: 0`, `approval_source: "none"`) appeared at 16:35:13 UTC that our scripts did not trigger. Someone ran a dev evaluation from the UI on the same team run. **The dev run is shared by the team:** coordinate before resets/evaluations.
