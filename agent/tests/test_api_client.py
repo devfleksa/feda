@@ -253,3 +253,23 @@ def test_etag_gzip_suffix_stripped():
     )
     _, etag = run(client.get_lead_with_etag("lead_1"))
     assert etag == '"1"'
+
+
+@pytest.mark.parametrize(
+    "call",
+    [
+        lambda c: c.create_activity("l", "call", "s", key="k"),
+        lambda c: c.update_lead("l", {"deal_stage": "booked"}),
+        lambda c: c.update_lead("l", {"deal_stage": "won"}),
+        lambda c: c.create_quote("l", "t", key="k", quantity=11),
+        lambda c: c.send_message("l", "sms", "hi", key="k"),
+        lambda c: c.end_simulation("s", "done"),
+        lambda c: c.dev_add_fault("bad.hook", "timeout"),
+    ],
+)
+def test_local_validation_rejects_before_network(call):
+    sent = []
+    client, _ = make_client(lambda r: sent.append(r) or httpx.Response(200, json={}))
+    with pytest.raises(ValueError):
+        run(call(client))
+    assert sent == []

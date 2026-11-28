@@ -30,6 +30,37 @@ log = logging.getLogger("gc_agent.api")
 
 Channel = Literal["whatsapp", "email"]
 Disposition = Literal["follow_up_requested", "completed", "not_interested", "callback_requested"]
+ActivityType = Literal["call_summary", "follow_up_task", "touchpoint"]
+DealStage = Literal[
+    "new", "contacted", "interested", "qualified", "proposal_sent", "not_interested", "booked"
+]
+FaultHook = Literal[
+    "orders.confirm.response",
+    "holds.create",
+    "message.delivery",
+    "event.delivery",
+    "webhook.delivery",
+    "persona.reply",
+]
+# Enum values from openapi.json; checked locally so a typo fails fast instead of a 400.
+_ENUMS: dict[str, tuple[str, ...]] = {
+    "channel": ("whatsapp", "email"),
+    "disposition": Disposition.__args__,
+    "activity_type": ActivityType.__args__,
+    "deal_stage": DealStage.__args__,
+    "fault_hook": FaultHook.__args__,
+}
+
+
+def _check_enum(kind: str, value: str | None) -> None:
+    if value is not None and value not in _ENUMS[kind]:
+        raise ValueError(f"{kind}={value!r} not one of {_ENUMS[kind]}")
+
+
+def _check_len(name: str, value: str | None, limit: int) -> None:
+    if value is not None and len(value) > limit:
+        raise ValueError(f"{name} exceeds {limit} chars")
+
 
 RETRYABLE_STATUS = {429, 502, 503, 504}
 RETRYABLE_CODES = {"RATE_LIMITED", "TEAM_BUSY", "TEMPORARILY_OVERLOADED", "IDEMPOTENCY_IN_PROGRESS"}
@@ -440,6 +471,9 @@ class SandboxClient:
         key: str | None = None,
     ) -> dict:
         """PATCH allow-listed fields. Stale ``if_match`` → ApiError(412): refetch, retry."""
+        _check_enum("deal_stage", fields.get("deal_stage"))
+        if fields.get("deal_stage") == "booked":
+            raise ValueError("deal_stage 'booked' is set by the server only")
         headers = {"If-Match": if_match} if if_match else None
         return (
             await self.request(
@@ -455,8 +489,16 @@ class SandboxClient:
         return [x async for x in self.paginate(f"/leads/{lead_id}/timeline", order=order)]
 
     async def create_activity(
-        self, lead_id: str, type: str, summary: str, *, key: str, due_at: str | None = None
+        self,
+        lead_id: str,
+        type: ActivityType,
+        summary: str,
+        *,
+        key: str,
+        due_at: str | None = None,
     ) -> dict:
+        _check_enum("activity_type", type)
+        _check_len("summary", summary, 4000)
         body = {"lead_id": lead_id, "type": type, "summary": summary, "due_at": due_at}
         return await self._post("/activities", body, key)
 
@@ -471,6 +513,8 @@ class SandboxClient:
         quantity: int | None = None,
         campaign_code: str | Sequence[str] | None = None,
     ) -> dict:
+        if quantity is not None and not 1 <= quantity <= 10:
+            raise ValueError("quantity must be 1-10")
         if isinstance(campaign_code, (list, tuple)):
             campaign_code = list(campaign_code)
         body = {
@@ -546,10 +590,9 @@ class SandboxClient:
     ) -> dict:
         """202 queued. Consent MUST be checked by the policy guard before calling this:
         even a blocked attempt is audited and counts against ``no_contact``."""
-        if len(text) > 4000:
-            raise ValueError("message text exceeds 4000 chars")
-        if subject is not None and len(subject) > 200:
-            raise ValueError("subject exceeds 200 chars")
+        _check_enum("channel", channel)
+        _check_len("text", text, 4000)
+        _check_len("subject", subject, 200)
         body = {
             "lead_id": lead_id,
             "channel": channel,
@@ -602,11 +645,13 @@ class SandboxClient:
     ) -> dict:
         """Returns the customer's next turn. Pass ``key`` (e.g. idem_key("turn", sim, n))
         so a timed-out turn can be retried without posting twice. 60 s silence = timeout."""
+        _check_len("text", text, 4000)
         return await self._post(f"/simulations/{simulation_id}/turns", {"text": text}, key)
 
     async def end_simulation(
         self, simulation_id: str, disposition: Disposition, *, key: str | None = None
     ) -> dict:
+        _check_enum("disposition", disposition)
         return await self._post(
             f"/simulations/{simulation_id}/end", {"disposition": disposition}, key
         )
@@ -649,8 +694,9 @@ class SandboxClient:
         return await self._post("/dev/evaluate", body, key)
 
     async def dev_add_fault(
-        self, hook: str, type: str, *, params: dict | None = None, count: int | None = None
+        self, hook: FaultHook, type: str, *, params: dict | None = None, count: int | None = None
     ) -> dict:
+        _check_enum("fault_hook", hook)
         body = {"hook": hook, "type": type, "params": params, "count": count}
         return await self._post("/dev/faults", body, None)
 

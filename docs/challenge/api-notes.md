@@ -92,7 +92,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 
 - [x] **Run clock speed (dev run).** `clock.mode: "real"`, `offset_ms: 0`: the dev run clock equals real UTC. Hidden runs may differ; still unknown how long they last (the "21 h" claim).
 - [ ] **How hidden runs execute our agent.** Do we run it with a hidden-run key, or do the organizers run our code or container?
-- [~] **Quota numbers.** Headers say `limit: 600` but `remaining` shows ~59 and barely moves: looks like a ~60/min window inside a larger quota. Budget **≤ 1 request/s sustained** until confirmed. Ask organizers.
+- [x] **Quota numbers.** Token bucket: **burst 60, refills ≈ 10/s (≈ 600/min)**. `x-ratelimit-limit: 600` is the per-minute rate, `x-ratelimit-remaining` is the bucket (max 60). Measured 2026-11-28: 20 parallel GETs drained it 59 → 47 in 0.9 s. Plenty for one agent; keep bursts under ~50.
 - [ ] **How customer approval is recorded in non-dev runs.** Which event, and where `approval_id` comes from. Presumably the persona says yes in a turn or message.
 - [x] **Event type catalogue.** From `/gelistirici`: see [`knowledge/developer-workspace.md`](knowledge/developer-workspace.md). Still log any type not listed there.
 - [x] **Lead permissions shape:** `permissions: {voice, whatsapp, email, opted_out_all, consent_source}` (booleans). Live data matches the seed: lead_009 opted out, lead_016 + lead_019 no voice, lead_010 + lead_021 booked. Leads also carry `version`, `lead_market`, `interested_tier`, `intent_score`, `contact.virtual_whatsapp_id`.
@@ -111,3 +111,12 @@ This file is a quick map of the spec plus **things we discovered**. When the san
   - Lead timeline stayed empty (PATCHes are not timeline entries).
 - 2026-11-28 · fleksa · **Event shape:** `{event_id, event_type, run_id, lead_id, sequence, occurred_at, payload}`. The field is **`event_type`, not `type`**. `event_id` looks like `evt_<sequence>`. `next_cursor` is opaque base64 (`{"seq":3}`). `poll_after_ms: 1000`.
 - 2026-11-28 · fleksa · An `evaluation.completed` event (sc_01, `task_success_pct: 0`, `approval_source: "none"`) appeared at 16:35:13 UTC that our scripts did not trigger. Someone ran a dev evaluation from the UI on the same team run. **The dev run is shared by the team:** coordinate before resets/evaluations.
+- 2026-11-28 · fleksa · **Full verification pass** (read-only, plus the lead PATCH above):
+  - Static: every client method checked against `openapi.json` by a recording fake server: path, method, query params, body fields, enums, required Idempotency-Key. 49/63 operations wrapped and all aligned. Not wrapped on purpose: `/auth/*`, `/personas*` (organizer only), webhooks, `/runs/{id}/archive`, `/openapi.json`.
+  - Live: all 25 read endpoints return 200. Tickets (price, capacity, confirmed, held, available), 12 FAQ entries, 7 agenda sessions, 4 meeting slots, campaigns, policies and lead permissions match `knowledge/` exactly. 404s return typed codes (`QUOTE_NOT_FOUND`, `LEAD_NOT_FOUND`).
+  - Response shapes differ: `/leads`, `/orders`, `/messages`, `/simulations`, `/timeline`, `/audit` are cursor-paginated (`data, next_cursor, has_more`); `/tickets`, `/faq`, `/agenda`, `/meeting-slots`, `/campaigns`, `/eligibility-requests`, `/matchmaking-requests`, `/scenarios`, `/dev/faults` return `{data, as_of?}` without a cursor; `/event`, `/policies`, `/tickets/{id}` return a bare object.
+  - `GET /campaigns?at=<iso>` works and flips `active` (at 2027-03-01: EARLY20 false, USFOUNDER40 true). Use it to test the run-clock trap.
+  - Campaign bounds are stored in UTC: EARLY20 `2026-10-31T21:00Z` – `2027-02-28T20:59:59Z`, i.e. 1 Nov 00:00 – 28 Feb 23:59:59 **Istanbul time**.
+  - `GET /runs/{id}/state` returns run, availability per tier and every lead's stage, version and permissions in one call: a cheap way to refresh state.
+  - `/policies.contact_hours_evaluation`: local calling hours are **not** evaluated.
+  - Not yet live-tested: quotes, holds, orders, messages, simulations, activities, eligibility, matchmaking (spec-aligned only).
