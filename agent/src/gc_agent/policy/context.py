@@ -20,6 +20,15 @@ SEGMENT_TIER = {
     "operator": "pass_community",
     "student": "pass_student",
 }
+# Every tier a customer-stated segment may buy: its best fit plus Community Pass
+# (open to anyone). Same table as engine.tuning.ROLE_TIERS (ADR-0008).
+SEGMENT_ALLOWED_TIERS = {
+    "founder": ("pass_founder", "pass_community"),
+    "investor": ("pass_investor", "pass_community"),
+    "student": ("pass_student", "pass_community"),
+    "operator": ("pass_community",),
+    "other": ("pass_community",),
+}
 
 
 def money(x: Any) -> Decimal | None:
@@ -239,6 +248,23 @@ class GuardContext:
     def segment(self) -> str | None:
         """Customer-stated segment wins over the CRM's."""
         return self.facts.get("segment") or self.lead.segment
+
+    @property
+    def roles(self) -> list[str]:
+        """All customer-stated roles ("student founder" → both), else the segment."""
+        r = self.facts.get("roles")
+        if r:
+            return list(r)
+        return [self.segment] if self.segment else []
+
+    def allowed_tiers(self) -> set[str] | None:
+        """Tiers the stated role(s) may buy; None when no role is known."""
+        if not self.roles:
+            return None
+        out: set[str] = set()
+        for r in self.roles:
+            out |= set(SEGMENT_ALLOWED_TIERS.get(r, SEGMENT_ALLOWED_TIERS["other"]))
+        return out
 
     def allowed_amounts(self) -> set[Decimal]:
         """Money values the agent may say: list prices, server-quoted values for this

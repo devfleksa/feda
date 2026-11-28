@@ -137,7 +137,7 @@ class Tuning:
     )
     p_accept: float = 0.85  # Jev threshold for the second key of a "yes"
     max_yes_asks: int = 2
-    max_touches: int = 3  # unanswered outbound sales messages before we go quiet
+    max_touches: int = 2  # unanswered outbound sales messages; = guard max_unanswered
     followup_delay_s: int = 24 * 3600  # run-clock seconds until the next follow-up
     require_evidence: bool = True  # ask .edu / investor profile before eligibility
     scarcity_ratio: float = 0.9  # registered/capacity at or above = "nearly full" (true data)

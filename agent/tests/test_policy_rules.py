@@ -231,8 +231,14 @@ def test_quote_rules(make_ctx):
         CreateQuote("lead_014", "pass_founder", campaign_code=["EARLY20", "USFOUNDER40"]), ctx
     )
     assert "tier_mismatch" in rules_hit(CreateQuote("lead_014", "pass_investor"), ctx)
-    ok = make_ctx(facts={"requested_tier": "pass_community"})
-    assert rules_hit(CreateQuote("lead_014", "pass_community"), ok) == set()
+    # Community Pass is open to every role (ADR-0008 fallback for budget / sold out)
+    assert rules_hit(CreateQuote("lead_014", "pass_community"), ctx) == set()
+    ok = make_ctx(facts={"requested_tier": "pass_investor"})
+    assert "tier_mismatch" not in rules_hit(CreateQuote("lead_014", "pass_investor"), ok)
+    # a student founder may buy Founder or Student Pass
+    both = make_ctx(facts={"roles": ["student", "founder"]})
+    assert "tier_mismatch" not in rules_hit(CreateQuote("lead_014", "pass_student"), both)
+    assert "tier_mismatch" in rules_hit(CreateQuote("lead_014", "pass_investor"), both)
 
 
 def test_quote_campaign_country_and_clock(make_ctx):

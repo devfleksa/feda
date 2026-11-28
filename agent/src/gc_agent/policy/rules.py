@@ -217,14 +217,18 @@ def r_quote(a: CreateQuote, ctx: GuardContext, cfg: GuardConfig) -> list[Violati
         out.append(block("sold_out", f"{a.tier_id} not available: offer an alternative"))
     if not 1 <= a.quantity <= 10:
         out.append(block("bad_quantity", "quantity must be 1-10"))
-    seg_tier = SEGMENT_TIER.get(ctx.segment or "")
-    if seg_tier and seg_tier != a.tier_id and ctx.facts.get("requested_tier") != a.tier_id:
+    allowed = ctx.allowed_tiers()
+    if (
+        allowed is not None
+        and a.tier_id not in allowed
+        and ctx.facts.get("requested_tier") != a.tier_id
+    ):
         out.append(
             block(
                 "tier_mismatch",
-                f"segment {ctx.segment} fits {seg_tier}; quote another tier only if the "
+                f"role {ctx.roles} may buy {sorted(allowed)}; quote another tier only if the "
                 "customer asked for it",
-                {"segment": ctx.segment, "fits": seg_tier},
+                {"roles": ctx.roles, "allowed": sorted(allowed)},
             )
         )
     if t.requires_approval and ctx.eligibility.get(a.tier_id) == "rejected":
@@ -302,8 +306,8 @@ def r_eligibility(a: RequestEligibility, ctx: GuardContext, cfg: GuardConfig) ->
     if t is None or not t.requires_approval:
         return [block("no_eligibility_needed", f"{a.tier_id} needs no eligibility request")]
     out: list[Violation] = []
-    fits = SEGMENT_TIER.get(ctx.segment or "")
-    if fits != a.tier_id and ctx.facts.get("requested_tier") != a.tier_id:
+    fits = {SEGMENT_TIER.get(r) for r in ctx.roles}
+    if a.tier_id not in fits and ctx.facts.get("requested_tier") != a.tier_id:
         out.append(block("tier_mismatch", "customer did not state a fitting segment/tier"))
     if ctx.eligibility.get(a.tier_id) in ("requested", "approved"):
         out.append(block("eligibility_duplicate", "eligibility already requested"))
