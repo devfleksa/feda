@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     openai_base_url: str = ""  # e.g. https://openrouter.ai/api/v1; empty = OpenAI default
     openai_api_key: str = ""
     openai_model: str = ""
+    openai_fallback_models: str = ""  # comma-separated, tried in order on failure
+    llm_timeout_s: float = 25.0  # per call; voice turns must answer in < 60 s
     gc_db_path: str = "data/agent.db"
     gc_agent_version: str = "dev"
 
