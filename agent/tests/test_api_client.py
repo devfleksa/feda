@@ -245,3 +245,11 @@ def test_on_response_hook_called_and_failure_isolated():
     client, _ = make_client(lambda r: httpx.Response(200, json={}), on_response=hook)
     run(client.tickets())
     assert seen == [("GET", "/tickets", 200)]
+
+
+def test_etag_gzip_suffix_stripped():
+    client, _ = make_client(
+        lambda r: httpx.Response(200, json={"id": "lead_1"}, headers={"etag": '"1-gzip"'})
+    )
+    _, etag = run(client.get_lead_with_etag("lead_1"))
+    assert etag == '"1"'

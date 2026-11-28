@@ -90,13 +90,17 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 
 ## Unknowns: ask organizers / verify
 
-- [ ] **Run clock speed.** Is 1 real hour ≈ 1 sim day? How long do hidden runs last (the "21 h" claim)? Check with `scripts/smoke.py` twice, a few minutes apart.
+- [x] **Run clock speed (dev run).** `clock.mode: "real"`, `offset_ms: 0`: the dev run clock equals real UTC. Hidden runs may differ; still unknown how long they last (the "21 h" claim).
 - [ ] **How hidden runs execute our agent.** Do we run it with a hidden-run key, or do the organizers run our code or container?
-- [ ] **Quota numbers** (read the `X-RateLimit-*` headers).
+- [~] **Quota numbers.** Headers say `limit: 600` but `remaining` shows ~59 and barely moves: looks like a ~60/min window inside a larger quota. Budget **≤ 1 request/s sustained** until confirmed. Ask organizers.
 - [ ] **How customer approval is recorded in non-dev runs.** Which event, and where `approval_id` comes from. Presumably the persona says yes in a turn or message.
 - [x] **Event type catalogue.** From `/gelistirici`: see [`knowledge/developer-workspace.md`](knowledge/developer-workspace.md). Still log any type not listed there.
-- [ ] **What a lead's permissions object looks like** (consent per channel, opt-out). UI shows per-channel voice / WA / e-mail flags; seed: lead_009 opted out everywhere, lead_016 + lead_019 no voice consent. Confirm the JSON shape via `GET /leads/{id}`.
+- [x] **Lead permissions shape:** `permissions: {voice, whatsapp, email, opted_out_all, consent_source}` (booleans). Live data matches the seed: lead_009 opted out, lead_016 + lead_019 no voice, lead_010 + lead_021 booked. Leads also carry `version`, `lead_market`, `interested_tier`, `intent_score`, `contact.virtual_whatsapp_id`.
 
 ## Discovered behaviour
 
 <!-- Add dated entries: YYYY-MM-DD · who · what we saw · how (request id / script) -->
+
+- 2026-11-28 · fleksa · First live check (`scripts/smoke.py`, read-only). Key OK: `role: team`, scopes `read, write`, bound to one **dev** run (`kind: dev`, `status: active`, `business_version: 1`, created 12:01 UTC). 24 leads, `/events` empty. Latency 85–430 ms.
+- 2026-11-28 · fleksa · **ETag gets a `-gzip` suffix** when the response is gzip-compressed (`"1-gzip"`; `"1"` with `Accept-Encoding: identity`). Probably a proxy. The client strips the suffix for If-Match. **Unverified** which form PATCH accepts: test with one PATCH on the dev run.
+- 2026-11-28 · fleksa · Rate-limit headers: `x-ratelimit-limit: 600`, `x-ratelimit-remaining: 59 → 58` over several calls. No reset header. See Unknowns.

@@ -60,7 +60,13 @@ class ApiResponse:
 
     @property
     def etag(self) -> str | None:
-        return self.headers.get("etag")
+        """ETag for If-Match. A proxy appends ``-gzip`` to compressed responses
+        (seen 2026-11-28: ``"1-gzip"`` vs ``"1"`` uncompressed); strip it so If-Match
+        carries the server's real version."""
+        tag = self.headers.get("etag")
+        if tag and tag.endswith('-gzip"'):
+            tag = tag[: -len('-gzip"')] + '"'
+        return tag
 
 
 @dataclass
