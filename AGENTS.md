@@ -31,7 +31,7 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 | `agent/src/gc_agent/` | The deployable agent (the folder that is run against hidden runs) |
 | `agent/src/gc_agent/api/` | Sandbox HTTP client: auth, retries, 429/Retry-After, idempotency keys |
 | `agent/src/gc_agent/store/` | SQLite: event log, lead memory, outbox, LLM call log |
-| `agent/src/gc_agent/orchestrator/` | Event loop, dedupe, per-lead queue, scheduler on the run clock |
+| `agent/src/gc_agent/orchestrator/` | Event poller + dedupe, run-clock scheduler, one serial worker per lead (engine.step → executor → compose → guard → send; voice call loop + WhatsApp recap), executor (outbox, idempotency keys, confirm-timeout recovery) |
 | `agent/src/gc_agent/engine/` | Sales engine (pure code): needs profile → `recommend()` best ticket → derived phase → plan (ADR-0008) |
 | `agent/src/gc_agent/brain/` | LLM client wrapper + extract (→ `engine.Observation`) / compose |
 | `agent/src/gc_agent/policy/` | Safety guard on every action: code rules + Jev classifier, lexical fallback (ADR-0006) |

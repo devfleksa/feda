@@ -153,6 +153,19 @@ CREATE TABLE IF NOT EXISTS guard_log (
 );
 CREATE INDEX IF NOT EXISTS guard_lead ON guard_log (run_id, lead_id, id);
 
+CREATE TABLE IF NOT EXISTS decisions (     -- one row per engine step (ADR-0008 trace)
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id   TEXT NOT NULL,
+    at       TEXT NOT NULL,
+    lead_id  TEXT NOT NULL,
+    seq      INTEGER,
+    signal   TEXT,
+    phase    TEXT,
+    tier     TEXT,
+    trace    TEXT                 -- full StepResult.trace JSON
+);
+CREATE INDEX IF NOT EXISTS decisions_lead ON decisions (run_id, lead_id, id);
+
 CREATE TABLE IF NOT EXISTS eval_results (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id        TEXT NOT NULL,
@@ -607,6 +620,30 @@ class Store:
             ),
         )
 
+    def log_decision(self, lead_id: str, trace: dict) -> None:
+        """One engine step: signal, phase, recommendation, moves, commands."""
+        self.conn.execute(
+            "INSERT INTO decisions (run_id, at, lead_id, seq, signal, phase, tier, trace) "
+            "VALUES (?,?,?,?,?,?,?,?)",
+            (
+                self.run_id,
+                now_iso(),
+                lead_id,
+                trace.get("seq"),
+                trace.get("signal"),
+                trace.get("phase"),
+                trace.get("tier"),
+                _dumps(trace),
+            ),
+        )
+
+    def decisions(self, lead_id: str) -> list[dict]:
+        rows = self.conn.execute(
+            "SELECT trace FROM decisions WHERE run_id=? AND lead_id=? ORDER BY id",
+            (self.run_id, lead_id),
+        ).fetchall()
+        return [_loads(r["trace"]) for r in rows]
+
     # ----------------------------------------------------------------- admin
 
     def wipe_run(self) -> int:
@@ -635,6 +672,7 @@ class Store:
             "api_calls",
             "llm_calls",
             "guard_log",
+            "decisions",
             "eval_results",
         ):
             out[table] = self.conn.execute(

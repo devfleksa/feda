@@ -1,4 +1,186 @@
-"""Main loop: poll /events (respect poll_after_ms) -> dedupe -> per-lead serial
-queue -> brain -> policy guard -> channel adapter / commerce call -> CRM update."""
+"""The orchestrator: plain code, no LLM.
 
-# TODO: implement. See docs/architecture/overview.md
+    Poller     GET /events → store.add_events (dedupe by event_id) → lead inbox
+    Scheduler  store.leads_due(run clock) → Tick into the lead inbox
+    Workers    one serial worker per lead (engine.step + executor + compose)
+
+Backpressure: ``lead_slots`` caps how many leads work at once, ``call_slots`` how
+many voice calls run in parallel, ``llm_slots`` concurrent LLM calls. The API client
+already honours 429/503 Retry-After."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from datetime import timedelta
+from typing import Any
+
+from gc_agent.engine import Tuning
+from gc_agent.orchestrator.clock import RunClock
+from gc_agent.orchestrator.executor import Executor
+from gc_agent.orchestrator.knowledge import Knowledge
+from gc_agent.orchestrator.ports import Composer, Extractor
+from gc_agent.orchestrator.worker import Deps, LeadWorker
+from gc_agent.policy.guard import PolicyGuard
+
+log = logging.getLogger(__name__)
+STAGE_PRIORITY = {"proposal_sent": 0, "qualified": 1, "interested": 2, "contacted": 3, "new": 4}
+
+
+class Orchestrator:
+    def __init__(
+        self,
+        api: Any,
+        store: Any,
+        guard: PolicyGuard,
+        extractor: Extractor,
+        composer: Composer,
+        *,
+        tuning: Tuning | None = None,
+        clock: RunClock | None = None,
+        max_parallel_leads: int = 6,
+        max_calls: int = 3,
+        max_llm: int = 4,
+        outreach: bool = True,
+        tick_s: float = 2.0,
+    ) -> None:
+        self.api, self.store, self.guard = api, store, guard
+        self.clock = clock or RunClock()
+        self.k = Knowledge()
+        self.tuning = tuning or Tuning()
+        self.executor = Executor(api, guard, store, self.k, self.clock)
+        self.deps = Deps(
+            api=api,
+            store=store,
+            guard=guard,
+            executor=self.executor,
+            knowledge=self.k,
+            clock=self.clock,
+            extractor=extractor,
+            composer=composer,
+            tuning=self.tuning,
+            call_slots=asyncio.Semaphore(max_calls),
+            llm_slots=asyncio.Semaphore(max_llm),
+        )
+        self.lead_slots = asyncio.Semaphore(max_parallel_leads)
+        self.workers: dict[str, LeadWorker] = {}
+        self.outreach, self.tick_s = outreach, tick_s
+        self._poll_wait = 1.0
+
+    # ---------------------------------------------------------------- start
+
+    async def start(self) -> None:
+        await self.k.load(self.api, self.clock)
+        for lid in sorted(self.k.leads):
+            self.workers[lid] = LeadWorker(lid, self.deps)
+        if self.outreach:
+            self._schedule_openers()
+        for e in self.store.unprocessed_events(10_000):  # crashed mid-way last time
+            self.dispatch(e)
+
+    def _schedule_openers(self) -> None:
+        """New leads get an opener now, warmest CRM stage first; never booked/opted out."""
+        now = self.clock.now()
+        new = [w for w in self.workers.values() if w.is_new]
+        new.sort(key=lambda w: (STAGE_PRIORITY.get(w.state.deal_stage, 9), w.lead_id))
+        for rank, w in enumerate(new):  # leads_due() orders by time: 1 ms apart = by rank
+            s = w.state
+            if not (s.convo.opted_out_all or s.deal_stage in ("booked", "not_interested")):
+                w.follow_up_at = self.clock.iso(now + timedelta(milliseconds=rank))
+            w.save()
+
+    # --------------------------------------------------------------- inputs
+
+    def dispatch(self, e: dict) -> None:
+        w = self.workers.get(e.get("lead_id") or "")
+        if w is None:  # run-level events (evaluation.completed, …)
+            self.store.mark_event_processed(e["event_id"])
+            return
+        w.inbox.put_nowait(("event", e))
+
+    async def poll_once(self) -> float:
+        page = await self.api.events(after=self.store.event_cursor)
+        new = self.store.add_events(page.get("data") or [], page.get("next_cursor"))
+        for e in sorted(new, key=lambda x: (x.get("sequence") or 0, x.get("occurred_at") or "")):
+            self.dispatch(e)
+        if page.get("has_more"):
+            return 0.0
+        return max(0.2, (page.get("poll_after_ms") or 1000) / 1000)
+
+    def tick_once(self) -> int:
+        n = 0
+        for lid in self.store.leads_due(self.clock.iso()):
+            w = self.workers.get(lid)
+            if w and not w.tick_queued:
+                w.tick_queued = True
+                w.inbox.put_nowait(("tick", None))
+                n += 1
+        return n
+
+    # -------------------------------------------------------------- workers
+
+    async def _handle(self, w: LeadWorker, item: tuple[str, Any]) -> None:
+        kind, payload = item
+        err = None
+        try:
+            async with self.lead_slots:
+                await w.handle(kind, payload)
+        except Exception as e:  # noqa: BLE001 - one lead must never stop the others
+            err = repr(e)
+            log.exception("lead %s failed on %s", w.lead_id, kind)
+        finally:
+            if kind == "event":
+                self.store.mark_event_processed(payload["event_id"], err)
+            if kind == "tick":
+                w.tick_queued = False
+
+    async def _worker_loop(self, w: LeadWorker) -> None:
+        while True:
+            item = await w.inbox.get()
+            await self._handle(w, item)
+
+    async def pump(self) -> int:
+        """Process everything queued right now, deterministically (tests, replays)."""
+        n = 0
+        while any(not w.inbox.empty() for w in self.workers.values()):
+            for w in self.workers.values():
+                while not w.inbox.empty():
+                    await self._handle(w, w.inbox.get_nowait())
+                    n += 1
+        return n
+
+    # ------------------------------------------------------------------ run
+
+    async def run(self, stop: asyncio.Event | None = None) -> None:
+        await self.start()
+        stop = stop or asyncio.Event()
+        tasks = [asyncio.create_task(self._worker_loop(w)) for w in self.workers.values()]
+        tasks += [
+            asyncio.create_task(self._poller(stop)),
+            asyncio.create_task(self._scheduler(stop)),
+        ]
+        try:
+            await stop.wait()
+        finally:
+            for t in tasks:
+                t.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def _poller(self, stop: asyncio.Event) -> None:
+        while not stop.is_set():
+            try:
+                wait = await self.poll_once()
+            except Exception:  # noqa: BLE001 - keep polling; the client already retried
+                log.exception("event poll failed")
+                wait = 5.0
+            await asyncio.sleep(wait)
+
+    async def _scheduler(self, stop: asyncio.Event) -> None:
+        while not stop.is_set():
+            try:
+                self.tick_once()
+                if self.k.run_id:
+                    await self.k.refresh_run_state(self.api, self.clock, max_age_s=60)
+            except Exception:  # noqa: BLE001
+                log.exception("scheduler tick failed")
+            await asyncio.sleep(self.tick_s)

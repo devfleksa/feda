@@ -1,5 +1,17 @@
 # Worklog: fleksa
 
+## 2026-11-29 (orchestrator)
+
+**Did:**
+- `orchestrator/`: `Knowledge` (live catalog + consent from `/runs/{id}/state`), `guard_context()` (engine state → GuardContext), `Executor` (guard → outbox → API → engine signal; deterministic keys; confirm timeout → `GET /orders` recovery), `LeadWorker` (serial per lead: events/ticks → `engine.step` → commands/CRM patch/compose → guard rewrite loop → template fallback → send; voice = channel whose send returns the next customer turn; WhatsApp recap after the call), `Orchestrator` (poller, scheduler, openers warmest-first, crash replay of unprocessed events, `pump()` for tests). Ports `Extractor` / `Composer` for the brain.
+- Store: `decisions` table (engine trace per step).
+- Guard: allows every tier the stated role may buy (Community fallback, student founder); engine follow-up cap = guard `max_unanswered` (2).
+- Tests: 8 end-to-end against a fake sandbox (WhatsApp flow to one order at $231.20 via two quotes, opted-out/booked never contacted, voice call closes in-call + WhatsApp recap, confirm timeout → one order, duplicate events, decline, opt-out, restart). 208 total. Read-only live start: 24 workers, 21 openers due (009/010/021 skipped), voice vs WhatsApp per consent, zero writes.
+
+**Next:** brain: `Extractor` (LLM → `engine.Observation`) and `Composer` (moves → text, per channel, TR/EN), then `main.py` wiring and a first dev-run `/testler` score.
+
+**Blocked / need from teammate:** a dev-run slot to send real messages (shared run); the two open checks (probe quote vs evaluator; how a persona's yes records approval).
+
 ## 2026-11-29
 
 **Did:**
