@@ -13,6 +13,13 @@ class Settings(BaseSettings):
     openai_model: str = ""
     openai_fallback_models: str = ""  # comma-separated, tried in order on failure
     llm_timeout_s: float = 25.0  # per call; voice turns must answer in < 60 s
+    # Policy guard classifier: Jev (typesafe.ai), see ADR-0006
+    jev_api_key: str = ""
+    jev_model: str = "jev-1.14.0"  # pinned so tuned thresholds don't drift
+    jev_base_url: str = "https://api.typesafe.ai"
+    guard_semantic_mode: str = "always"  # always | on_suspect | off
+    guard_timeout_s: float = 3.0
+    guard_timeout_voice_s: float = 2.0
     gc_db_path: str = "data/agent.db"
     gc_agent_version: str = "dev"
 

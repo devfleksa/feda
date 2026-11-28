@@ -18,6 +18,7 @@ Tables (every row is scoped by ``run_id``: lead ids repeat across runs):
 - ``api_calls``    every sandbox request: status, code, request id, latency.
 - ``llm_calls``    every LLM attempt: model, prompts, output, latency, tokens.
 - ``eval_results`` per-assertion results of /dev/evaluate runs.
+- ``guard_log``    every policy-guard decision (outbound verdicts + inbound signals).
 
 Single writer: one agent process owns the file. Calls are synchronous and fast
 (sub-millisecond on this data size), so the async orchestrator calls them directly.
@@ -34,7 +35,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -136,6 +137,21 @@ CREATE TABLE IF NOT EXISTS llm_calls (
     prompt_tokens     INTEGER,
     completion_tokens INTEGER
 );
+
+CREATE TABLE IF NOT EXISTS guard_log (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id      TEXT NOT NULL,
+    at          TEXT NOT NULL,
+    lead_id     TEXT,
+    action_kind TEXT,
+    decision    TEXT,             -- allow | deny | rewrite | inbound
+    degraded    INTEGER,
+    classifier  TEXT,
+    latency_ms  REAL,
+    text        TEXT,             -- the customer-facing / inbound text, if any
+    detail      TEXT              -- full verdict JSON (violations, scores, lexical)
+);
+CREATE INDEX IF NOT EXISTS guard_lead ON guard_log (run_id, lead_id, id);
 
 CREATE TABLE IF NOT EXISTS eval_results (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -572,6 +588,25 @@ class Store:
             ),
         )
 
+    def log_guard(self, detail: dict, text: str | None = None) -> None:
+        """Takes ``Verdict.as_log()`` or ``InboundSignals.as_log()``."""
+        self.conn.execute(
+            "INSERT INTO guard_log (run_id, at, lead_id, action_kind, decision, degraded, "
+            "classifier, latency_ms, text, detail) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (
+                self.run_id,
+                now_iso(),
+                detail.get("lead_id"),
+                detail.get("action_kind"),
+                detail.get("decision"),
+                int(bool(detail.get("degraded"))),
+                detail.get("classifier"),
+                detail.get("latency_ms"),
+                text,
+                _dumps(detail),
+            ),
+        )
+
     # ----------------------------------------------------------------- admin
 
     def wipe_run(self) -> int:
@@ -599,6 +634,7 @@ class Store:
             "turns",
             "api_calls",
             "llm_calls",
+            "guard_log",
             "eval_results",
         ):
             out[table] = self.conn.execute(

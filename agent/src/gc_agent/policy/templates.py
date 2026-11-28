@@ -1,0 +1,64 @@
+"""Pre-approved fallback texts. They carry no prices, dates or promises, so they skip
+the text checks; consent and contact rules still apply. A template is only used
+verbatim (``template_integrity`` blocks edited copies)."""
+
+from __future__ import annotations
+
+TEMPLATES: dict[str, dict[str, str]] = {
+    "generic_followup": {
+        "en": "Thanks for your message! Let me double-check the details and get back to you "
+        "shortly.",
+        "tr": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+    },
+    "not_guaranteed": {
+        "en": "To be transparent: investor meetings, matches and investment are not "
+        "guaranteed. With an eligible pass you can apply for matchmaking, and the organisers "
+        "review every request.",
+        "tr": "Açık olmak isterim: yatırımcı görüşmesi, eşleşme veya yatırım garanti "
+        "edilmez. Uygun bir biletle matchmaking başvurusu yapabilirsiniz; her başvuruyu "
+        "organizatörler değerlendirir.",
+    },
+    "travel_not_included": {
+        "en": "Just to be clear: flights, hotel and visa are not included in any ticket.",
+        "tr": "Netleştirmek isterim: uçuş, konaklama ve vize hiçbir bilete dahil değildir.",
+    },
+    "price_from_system": {
+        "en": "I'll share the exact, current price from our booking system in a moment.",
+        "tr": "Güncel ve kesin fiyatı rezervasyon sistemimizden birazdan paylaşacağım.",
+    },
+    "voice_wrap_up": {
+        "en": "Thank you for your time! I'll follow up with the details in writing. Have a "
+        "great day.",
+        "tr": "Zaman ayırdığınız için teşekkürler! Detayları yazılı olarak ileteceğim. İyi "
+        "günler dilerim.",
+    },
+}
+
+# Which template answers which violated rule (first match wins).
+_FALLBACK_ORDER: list[tuple[set[str], str]] = [
+    ({"guarantee", "approval_claim", "hard_promise"}, "not_guaranteed"),
+    ({"travel_included"}, "travel_not_included"),
+    ({"price_not_from_quote", "percent_not_grounded", "price_unverifiable"}, "price_from_system"),
+    ({"call_wrap_up"}, "voice_wrap_up"),
+]
+
+
+def _lang(language: str | None) -> str:
+    return "tr" if (language or "").lower().startswith("tr") else "en"
+
+
+def render(template_id: str, language: str | None) -> str:
+    return TEMPLATES[template_id][_lang(language)]
+
+
+def template_texts(template_id: str) -> set[str]:
+    return set(TEMPLATES.get(template_id, {}).values())
+
+
+def fallback_for(rules: list[str], language: str | None) -> tuple[str, str]:
+    """(template_id, text) for a set of violated rule names."""
+    base = {r.removesuffix("_suspect") for r in rules}
+    for keys, tid in _FALLBACK_ORDER:
+        if base & keys:
+            return tid, render(tid, language)
+    return "generic_followup", render("generic_followup", language)
