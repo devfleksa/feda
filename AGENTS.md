@@ -53,6 +53,13 @@ uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
 ```
 
+## Team
+
+| Role | Name | Worklog |
+|---|---|---|
+| Programmer 1 | TBD | `docs/worklog/<name>.md` |
+| Programmer 2 | Ahmet (`ahmetsendag`) | [`docs/worklog/ahmet.md`](docs/worklog/ahmet.md) |
+
 ## How we work (two people, no conflicts)
 
 - **Branch per task** (`<name>/<short-topic>`), small PRs into `main`, and the other person skims before merge. Never force-push `main`.
