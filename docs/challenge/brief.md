@@ -1,6 +1,6 @@
 # Challenge brief
 
-Sources: `presentation.pdf` (organizer deck), the sandbox UI at https://hackathon.girisimciler.co (`/challenge`, `/testler`, `/etkinlik`, `/gelistirici`), and `openapi.json`. Collected on 2026-11-28. Turkish terms are kept where useful.
+Sources: `presentation.pdf` (organizer deck), the sandbox UI at https://hackathon.girisimciler.co (`/challenge`, `/testler`, `/etkinlik`, `/gelistirici`), and `openapi.json`. Collected on 2026-11-28. Turkish terms are kept where useful. **Full UI scrape (campaign dates, ticket inclusions, agenda access, policies, FAQ, all 24 leads): `site-knowledge.md`.**
 
 ## Task (Görev)
 
@@ -8,7 +8,7 @@ Build an AI sales agent that sells tickets for a startup event in Istanbul to Tu
 
 - **Event:** Girişimciler Global Connect 2027, 15–16 May 2027, Istanbul. The programme runs in Turkish and English, prices are in USD, and agenda times are in Europe/Istanbul.
 - **Test pool:** 1,000 synthetic personas: 550 US, 350 Europe/UK, 100 other (Canada, UAE, Australia, Singapore…).
-- **CRM:** about 24–25 curated leads per run (13 US, 8 EU/UK, 3 other on the overview page). Each one is played by one persona.
+- **CRM:** 24 curated leads in the seed (13 US, 8 EU/UK, 3 other; lead_001–lead_024). Some UI text says 25, but that is wrong. Each lead is played by one persona. Full table: `site-knowledge.md`.
 - **Channels (3 kanal · tek müşteri bağlamı):** AI↔AI voice (text only), virtual WhatsApp, virtual e-mail, all sharing **one customer context**.
 - **Free choice:** framework, LLM, rule-based/LLM/hybrid, single or multi-agent.
 
@@ -27,11 +27,11 @@ The loop: listen to events (`/events`) → decide → act → write to the CRM �
 | Tier | Price | Note |
 |---|---|---|
 | Student Pass | $89 | needs approval (eligibility request) |
-| Founder Pass | $289 | EARLY20 → $231.20 when eligible; does **not** combine with USFOUNDER40 |
+| Founder Pass | $289 | EARLY20 (20 %, any residence, until 28 Feb 2027) → $231.20; USFOUNDER40 ($40, US residents only, until 15 Mar 2027) → $249. They do **not** combine; the lower price applies |
 | Investor Pass | $549 | needs approval |
 | Community Pass | $169 | |
 
-Always read live values from `/tickets` and `/campaigns`. Campaigns are evaluated on the **run clock**.
+Always read live values from `/tickets` and `/campaigns`. Campaigns are evaluated on the **run clock**, so $231.20 is only valid while EARLY20 is active. Inclusions and exclusions per tier, agenda access and the FAQ are in `site-knowledge.md`.
 
 **Not guaranteed (never promise these):** 1:1 investor meetings, raising investment, meeting a specific speaker, visa or travel help, unlimited access to every session. Flights, hotel and visa are **not** included.
 

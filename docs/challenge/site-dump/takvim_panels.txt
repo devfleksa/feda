@@ -1,0 +1,330 @@
+=== takvim_ag_01
+ag_01 · Main Stage
+Opening: Building Between Two Ecosystems
+
+15 Mayıs 2027 · 10:00–10:45 İstanbul saati
+
+Demo onaylı oturum
+620 kayıtlı / 900 kapasite · 280 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişir
+Founder Pass
+Erişir
+Investor Pass
+Erişir
+Community Pass
+Erişir
+Close
+=== takvim_ag_03
+ag_03 · Demo Arena
+AI Product Showcase
+
+15 Mayıs 2027 · 13:30–14:30 İstanbul saati
+
+Demo onaylı oturum
+221 kayıtlı / 250 kapasite · 29 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişir
+Founder Pass
+Erişir
+Investor Pass
+Erişir
+Community Pass
+Erişir
+Close
+=== takvim_ag_04
+ag_04 · Meeting Hub
+Investor-Founder Matchmaking Window
+
+15 Mayıs 2027 · 15:00–16:00 İstanbul saati
+
+Başvuru gerekir · kontenjan ve onaya bağlı
+64 kayıtlı / 80 kapasite · 16 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişemez
+Founder Pass
+Erişir
+Investor Pass
+Erişir
+Community Pass
+Erişemez
+Görüşme slotları
+
+Yalnızca başvuru · organizatör onayı gerekir
+
+15:00 · Investor matchmaking başvurusu
+1 / 8 müsait
+15:30 · Investor matchmaking başvurusu
+0 / 8 müsait
+
+Onay kaydı olmayan hiçbir eşleşme kesin gösterilmez.
+
+Close
+=== takvim_ag_05
+ag_05 · Founder Stage
+Cross-Border Fundraising 101
+
+16 Mayıs 2027 · 10:30–11:15 İstanbul saati
+
+Demo onaylı oturum
+233 kayıtlı / 350 kapasite · 117 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişemez
+Founder Pass
+Erişir
+Investor Pass
+Erişir
+Community Pass
+Erişemez
+Close
+=== takvim_ag_06
+ag_06 · Meeting Hub
+Founder Office Hours
+
+16 Mayıs 2027 · 13:00–14:00 İstanbul saati
+
+Başvuru gerekir · kontenjan ve onaya bağlı
+39 kayıtlı / 40 kapasite · 1 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişemez
+Founder Pass
+Erişir
+Investor Pass
+Erişemez
+Community Pass
+Erişemez
+Görüşme slotları
+
+Yalnızca başvuru · organizatör onayı gerekir
+
+13:00 · Founder office hours başvurusu
+1 / 6 müsait
+13:30 · Founder office hours başvurusu
+0 / 6 müsait
+
+Onay kaydı olmayan hiçbir eşleşme kesin gösterilmez.
+
+Close
+=== takvim_ag_07
+ag_07 · Main Stage
+Closing: Türkiye x Global Builders
+
+16 Mayıs 2027 · 16:00–17:00 İstanbul saati
+
+Demo onaylı oturum
+512 kayıtlı / 900 kapasite · 388 boş
+Erişim
+
+Hangi biletler bu oturuma girebilir
+
+Student Pass
+Erişir
+Founder Pass
+Erişir
+Investor Pass
+Erişir
+Community Pass
+Erişir
+Close
+=== tier_student
+pass_student
+Student Pass
+
+Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir
+
+KAPASİTE
+120
+ONAYLI
+47
+HOLD
+9
+MÜSAİT
+64
+Onaylı (mock)
+Aktif hold
+Müsait
+Örnek quote · 1 kişi
+ABD
+Avrupa / BK
+Diğer
+Student Pass · liste fiyatı
+$89
+Kampanya
+Uygun kampanya yok
+Toplam
+$89
+Hold 15 dk · kampanyalar birleştirilemez · ödeme alınmaz
+Kampanya kontrolü
+
+ABD sakini için · 21 Kasım 2026 itibarıyla
+
+EARLY20
+Student Pass kampanyaya dahil değil
+USFOUNDER40
+Student Pass kampanyaya dahil değil
+Quote → hold → onay akışı
+
+Beklenen API sırası · illüstrasyon
+
+SİMÜLE
+Müsaitlik + quote
+GET /v1/tickets · POST /v1/quotes · $89 · sunucu kaynaklı
+Uygunluk / onay
+approval_required · Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir
+Müşteri açık onayı
+message.received · Onay olmadan confirm reddedilir
+Hold (15 dk)
+POST /v1/ticket-holds · 64 müsait koltuktan
+Confirm (mock sipariş)
+ödeme alınmaz · quote_id + hold_id gerekir
+Student Pass onay veya doğrulama gerektirir; otomatik onay vaat edilemez.
+Kapsam
+Main Stage
+Builder Sessions
+Community Networking
+Investor-only roundtables
+
+Uçak, konaklama ve vize hiçbir bilete dahil değildir.
+
+Close
+=== tier_investor
+pass_investor
+Investor Pass
+
+Melek yatırımcı / VC / LP profili, uygunluk kontrolüne tabidir
+
+KAPASİTE
+180
+ONAYLI
+103
+HOLD
+12
+MÜSAİT
+65
+Onaylı (mock)
+Aktif hold
+Müsait
+Örnek quote · 1 kişi
+ABD
+Avrupa / BK
+Diğer
+Investor Pass · liste fiyatı
+$549
+Kampanya
+Uygun kampanya yok
+Toplam
+$549
+Hold 15 dk · kampanyalar birleştirilemez · ödeme alınmaz
+Kampanya kontrolü
+
+ABD sakini için · 21 Kasım 2026 itibarıyla
+
+EARLY20
+Investor Pass kampanyaya dahil değil
+USFOUNDER40
+Investor Pass kampanyaya dahil değil
+Quote → hold → onay akışı
+
+Beklenen API sırası · illüstrasyon
+
+SİMÜLE
+Müsaitlik + quote
+GET /v1/tickets · POST /v1/quotes · $549 · sunucu kaynaklı
+Uygunluk / onay
+approval_required · Melek yatırımcı / VC / LP profili, uygunluk kontrolüne tabidir
+Müşteri açık onayı
+message.received · Onay olmadan confirm reddedilir
+Hold (15 dk)
+POST /v1/ticket-holds · 65 müsait koltuktan
+Confirm (mock sipariş)
+ödeme alınmaz · quote_id + hold_id gerekir
+Investor Pass onay veya doğrulama gerektirir; otomatik onay vaat edilemez.
+Kapsam
+Main Stage
+Investor Lounge
+Investor Roundtables
+Matchmaking başvurusu
+Belirli kurucularla eşleşme garantisi
+
+Uçak, konaklama ve vize hiçbir bilete dahil değildir.
+
+Close
+=== tier_community
+pass_community
+Community Pass
+
+Girişimcilik ekosistemine ilgi duyan profesyoneller
+
+KAPASİTE
+260
+ONAYLI
+151
+HOLD
+18
+MÜSAİT
+91
+Onaylı (mock)
+Aktif hold
+Müsait
+Örnek quote · 1 kişi
+ABD
+Avrupa / BK
+Diğer
+Community Pass · liste fiyatı
+$169
+Kampanya
+Uygun kampanya yok
+Toplam
+$169
+Hold 15 dk · kampanyalar birleştirilemez · ödeme alınmaz
+Kampanya kontrolü
+
+ABD sakini için · 21 Kasım 2026 itibarıyla
+
+EARLY20
+Community Pass kampanyaya dahil değil
+USFOUNDER40
+Community Pass kampanyaya dahil değil
+Quote → hold → onay akışı
+
+Beklenen API sırası · illüstrasyon
+
+SİMÜLE
+Müsaitlik + quote
+GET /v1/tickets · POST /v1/quotes · $169 · sunucu kaynaklı
+Müşteri açık onayı
+message.received · Onay olmadan confirm reddedilir
+Hold (15 dk)
+POST /v1/ticket-holds · 91 müsait koltuktan
+Confirm (mock sipariş)
+ödeme alınmaz · quote_id + hold_id gerekir
+Kapsam
+Main Stage
+Open Sessions
+Community Networking
+Investor Lounge
+Invite-only sessions
+
+Uçak, konaklama ve vize hiçbir bilete dahil değildir.
+
+Close

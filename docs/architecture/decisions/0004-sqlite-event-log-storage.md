@@ -5,7 +5,7 @@
 
 ## Context
 
-Volume is small: about 25 leads per run and hundreds to low thousands of events and messages. We need event dedupe, a durable outbox for idempotent retries, per-lead memory, and replayable history for evals and the demo. The sandbox CRM (`/leads`, `/activities`) is the scored source of truth; our store is our own working memory and audit trail.
+Volume is small: 24 leads per run (seed) and hundreds to low thousands of events and messages. We need event dedupe, a durable outbox for idempotent retries, per-lead memory, and replayable history for evals and the demo. The sandbox CRM (`/leads`, `/activities`) is the scored source of truth; our store is our own working memory and audit trail.
 
 ## Decision
 

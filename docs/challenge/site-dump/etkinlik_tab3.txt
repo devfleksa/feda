@@ -1,0 +1,103 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=program
+# TAB: Program
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+
+Etkinlik programı İstanbul saatindedir (Europe/Istanbul). Konuşmacı isimleri bu konseptte garanti edilmez; yalnızca kurgusal oturum başlıkları gösterilir.
+
+15 Mayıs 2027 · Cumartesi
+
+Oturumlar ve kontenjan
+
+10:00–10:45
+Opening: Building Between Two Ecosystems
+Main Stage
+·
+Student
+Founder
+Investor
+Community
+620 / 900 kayıtlı
+Demo onaylı
+11:15–12:00
+From Silicon Valley to Istanbul: Founder Playbooks
+Founder Stage
+·
+Founder
+Investor
+282 / 350 kayıtlı
+Demo onaylı
+13:30–14:30
+AI Product Showcase
+Demo Arena
+·
+Student
+Founder
+Investor
+Community
+221 / 250 kayıtlı
+Demo onaylı
+15:00–16:00
+Investor-Founder Matchmaking Window
+Meeting Hub
+·
+Founder
+Investor
+64 / 80 kayıtlı
+Başvuru gerekir
+16 Mayıs 2027 · Pazar
+
+Oturumlar ve kontenjan
+
+10:30–11:15
+Cross-Border Fundraising 101
+Founder Stage
+·
+Founder
+Investor
+233 / 350 kayıtlı
+Demo onaylı
+13:00–14:00
+Founder Office Hours
+Meeting Hub
+·
+Founder
+39 / 40 kayıtlı
+Başvuru gerekir
+16:00–17:00
+Closing: Türkiye x Global Builders
+Main Stage
+·
+Student
+Founder
+Investor
+Community
+512 / 900 kayıtlı
+Demo onaylı
+Görüşme slotları: yalnızca başvuru
+
+Slot onayı organizatör onayına bağlıdır. Onay kaydı olmayan eşleşme gösterilmez.
+
+TARİH	SAAT	TÜR	KAPASİTE	ONAYLI	HOLD	MÜSAİT
+15 May	15:00	Investor matchmaking başvurusu	8	6	1	1
+15 May	15:30	Investor matchmaking başvurusu	8	7	1	Dolu
+16 May	13:00	Founder office hours başvurusu	6	5	0	1
+16 May	13:30	Founder office hours başvurusu	6	6	0	Dolu
+source: API · seed.agenda · seed.meeting_slots
+canlı API · iş sürümü 1
+visibility: teams · read-only

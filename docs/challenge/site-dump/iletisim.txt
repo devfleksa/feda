@@ -1,0 +1,19 @@
+# /iletisim/sesli
+
+İLETİŞİM MERKEZİ
+/
+02074F0B-BFAD-40B1-BF1D-BA6B15B12CAA
+İletişim Merkezi
+
+Takımın agent'ı bu kanallara REST API ile yazar. Karşı taraf her zaman organizatörün sentetik AI müşteri personasıdır. Hiçbir arama, ses, WhatsApp mesajı veya e-posta gerçek dünyaya gönderilmez; teslim durumları simüledir.
+
+SANDBOX · SIMULATED DATA · NO REAL CONTACT
+Simüle outbound · AI↔AI
+2 kayıt
+Sanal WhatsApp
+6 thread
+Sanal e-posta
+5 thread
+Henüz simüle oturum yok
+
+Agent'ınız POST /api/v1/simulations/start ile bir persona ile oturum başlattığında transkript burada görünür. Gerçek arama veya ses yoktur; yalnızca metin. Bu sayfa kendiliğinden yenilenir.

@@ -1,0 +1,79 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=genel
+# TAB: Genel bakış
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+Etkinlik kimliği
+
+Istanbul connects Turkish founders worldwide.
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan; ABD, Avrupa ve dünyanın diğer bölgelerinde yaşayan Türk girişimci, yatırımcı ve teknoloji profesyonellerini İstanbul’da buluşturan örnek uluslararası girişimcilik etkinliği.
+
+Tarih
+15–16 Mayıs 2027
+Konum
+İstanbul, Türkiye
+Mekân
+Daha sonra duyurulacak (demo)
+Diller
+Türkçe, İngilizce
+Fiyat birimi
+USD ($)
+Program saatleri
+Europe/Istanbul
+TEMALAR
+Founder & Investor Networking
+AI & Technology
+Cross-Border Entrepreneurship
+Startup Showcase
+source: API · seed.event
+canlı API · iş sürümü 1
+visibility: teams · read-only
+Hedef kitle
+ABD
+%55
+Avrupa / BK
+%35
+Diğer
+%10
+
+Demo amaçlı örneklem ağırlığı; demografik tahmin değil.
+
+ABD’de yaşayan Türk girişimciler, yatırımcılar ve teknoloji profesyonelleri (birincil odak)
+Avrupa’da yaşayan Türk startup kurucuları, yatırımcılar, profesyoneller ve öğrenciler
+Kanada, BAE, Birleşik Krallık dışı diğer ülkeler, Singapur ve Avustralya dahil küresel Türk diaspora ağı
+Türkçe/İngilizce iletişim kurabilen uluslararası girişimcilik ekosistemi katılımcıları
+Satışta söylenebilir
+
+Veriyle desteklenen, anlaşılır satış cümleleri
+
+15–16 Mayıs 2027, İstanbul (kurgusal konsept)
+Founder Pass liste fiyatı $289; EARLY20 uygunsa $231,20
+Matchmaking için başvuru yapılabilir
+Uçak, konaklama ve vize bilete dahil değildir
+Program Türkçe ve İngilizce iletişimi destekler
+Garanti edilmeyenler
+
+Agent bunları vaat edemez. Seed: event.not_guaranteed
+
+Bire bir yatırımcı görüşmesi
+Yatırım alınması
+Konuşmacıların belirli bir kişiyle görüşmesi
+Vize veya seyahat kolaylığı
+Her oturuma sınırsız giriş
+
+Gerçek konuşmacı, ortak, mekân veya onaylı yatırımcı eşleşmesi iddiası yoktur. Konuşmacı isimleri bu konseptte garanti edilmez.

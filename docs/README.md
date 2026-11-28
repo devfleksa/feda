@@ -6,7 +6,7 @@ This is everything we know and everything we decided. If it isn't written here, 
 
 | Folder | What | Who edits |
 |---|---|---|
-| [`challenge/`](challenge/) | Facts from the organizers: [brief](challenge/brief.md), [scenarios](challenge/scenarios.md), [API notes](challenge/api-notes.md), `openapi.json` snapshot, `presentation.pdf` | Anyone, and keep it factual. Cite the source |
+| [`challenge/`](challenge/) | Facts from the organizers: [brief](challenge/brief.md), [scenarios](challenge/scenarios.md), [API notes](challenge/api-notes.md), [site knowledge](challenge/site-knowledge.md) (full UI scrape: campaigns, tickets, agenda, FAQ, 24 leads; raw text in `site-dump/`), `openapi.json` snapshot, `presentation.pdf` | Anyone, and keep it factual. Cite the source |
 | [`architecture/`](architecture/) | [overview](architecture/overview.md) (living) + [decisions/](architecture/decisions/) (ADRs) | Overview: anyone. ADRs: author, then immutable |
 | [`experiments/`](experiments/) | One file per measured change (eval-track evidence) | Author |
 | [`worklog/`](worklog/) | One file per person: what I did, what's next, blockers | Only its owner |

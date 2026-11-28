@@ -1,0 +1,74 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=sss
+# TAB: SSS
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+Sık sorulan sorular
+
+Agent'lar yanıtı bu kayıtlardan üretir. Kayıtta olmayan bilgi uydurulmaz.
+
+12 / 12 kayıt · kaynak: seed.faq
+01
+Founder Pass ne kadar?
+Biletler
++
+02
+Yatırımcılarla birebir görüşme garanti mi?
+Biletler
++
+03
+Investor Pass herkese açık mı?
+Biletler
++
+04
+Öğrenci biletini kim alabilir?
+Biletler
++
+05
+İndirim kodları birleştirilebilir mi?
+İndirimler
++
+06
+Etkinlik nerede?
+Lojistik
++
+07
+Seyahat ve otel dahil mi?
+Lojistik
++
+08
+Konuşmacılar kesinleşti mi?
+Program
++
+09
+Matchmaking erişimi nedir?
+Program
++
+10
+İade politikası nedir?
+İade
++
+11
+Bana bir yatırımcıyla görüşme sözü verir misiniz?
+Satış kuralı
++
+12
+İngilizce devam edebilir miyiz?
+Satış kuralı
+–
+
+Evet, kurgusal programın iletişim dilleri Türkçe ve İngilizcedir.

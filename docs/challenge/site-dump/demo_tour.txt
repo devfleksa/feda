@@ -1,0 +1,138 @@
+
+### STEP 1 path=/
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Dünya genelinde Türk girişimciler, tek sandbox
+
+ABD ağırlıklı, Avrupa ikinci büyük pazar. Platform etkinlik verisini, kanalları ve ölçümü sağlar; AI satış agent'ını takımlar geliştirir.
+
+Sonraki
+Adım 1 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 2 path=/etkinlik
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Doğruluk kaynağı: bilet, kampanya, politika
+
+Founder Pass $289, EARLY20 ile $231,20. Yatırımcı görüşmesi garanti değil, matchmaking yalnızca başvuru.
+
+Sonraki
+Adım 2 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 3 path=/crm
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Demo lead · lead_014
+
+Lead verisi ile agent önerisi ayrı. Farklı pazarlardaki lead'lerle karşılaştırın.
+
+Sonraki
+Adım 3 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 4 path=/iletisim/sesli
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Simüle outbound: Sales AI ↔ Customer AI
+
+İki taraf da yapay zekâ. Mikrofon, gerçek arama ve ses yok; transkript ve dalga formu yalnızca görsel önizleme.
+
+Sonraki
+Adım 4 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 5 path=/iletisim/whatsapp
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+1/2
+Sanal WhatsApp
+
+Ses simülasyonundan sonra aynı bağlam WhatsApp'ta sürer. Müşteri yanıtları persona tarafından üretilir.
+
+Sonraki
+Adım 5 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 6 path=/iletisim/eposta
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+2/2
+Sanal e-posta
+
+Teklif ve müşteri yanıtı aynı thread'de, in_reply_to ile CRM zincirine bağlı.
+
+Sonraki
+Adım 6 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 7 path=/takvim
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Bilet envanteri ve quote
+
+Kontenjan, hold ve onay akışı bir illüstrasyon. Matchmaking onay kaydı olmadan hiçbir eşleşme gösterilmez.
+
+Sonraki
+Adım 7 / 8
+← → ile ilerle · Esc ile kapat
+
+### STEP 8 path=/testler
+01VİZYON
+02ETKİNLİK
+03LEAD
+04SİMÜLASYON
+05TAKİP
+06ENVANTER
+07TEST
+DEMO TURU
+Agent Testing Lab
+
+Başarı, beklenen ve gerçekleşen CRM, quote ve sipariş durumuyla ölçülür. Skorlar örnek değerlerdir, ölçüm değildir.
+
+Turu bitir
+Adım 8 / 8
+← → ile ilerle · Esc ile kapat

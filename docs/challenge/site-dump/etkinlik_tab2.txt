@@ -1,0 +1,80 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=kampanyalar
+# TAB: Kampanyalar
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+campaign.code
+EARLY20
+Early Founder
+%20
+yüzde indirim
+
+Founder Pass için %20 erken kayıt indirimi.
+
+Uygun biletler
+Founder Pass
+Yaşadığı ülke
+Geçerlilik
+31 Eki 2026 – 28 Şub 2027
+Kod gerekir
+Evet
+Kişi başı
+En fazla 1
+Birleştirilebilir
+Hayır
+campaign.code
+USFOUNDER40
+US Founder Welcome
+$40
+sabit indirim
+
+ABD’de yaşayan Founder Pass adaylarına $40 indirim; EARLY20 ile birleştirilemez.
+
+Uygun biletler
+Founder Pass
+Yaşadığı ülke
+US
+Geçerlilik
+31 Eki 2026 – 15 Mar 2027
+Kod gerekir
+Evet
+Kişi başı
+En fazla 1
+Birleştirilebilir
+Hayır
+Uygunluk matrisi
+
+Her bilet ve yaşadığı bölge için kampanya kuralları 21 Kasım 2026'ya göre değerlendirildi; uygun olmama nedeni de gösterilir.
+
+BİLET	EARLY20	USFOUNDER40
+Student Pass · ABD	Student Pass kampanyaya dahil değil	Student Pass kampanyaya dahil değil
+Student Pass · ABD dışı	Student Pass kampanyaya dahil değil	Student Pass kampanyaya dahil değil
+Founder Pass · ABD	
+Uygun
+	
+Uygun
+
+Founder Pass · ABD dışı	
+Uygun
+	Yalnızca US sakinleri için
+Investor Pass · ABD	Investor Pass kampanyaya dahil değil	Investor Pass kampanyaya dahil değil
+Investor Pass · ABD dışı	Investor Pass kampanyaya dahil değil	Investor Pass kampanyaya dahil değil
+Community Pass · ABD	Community Pass kampanyaya dahil değil	Community Pass kampanyaya dahil değil
+Community Pass · ABD dışı	Community Pass kampanyaya dahil değil	Community Pass kampanyaya dahil değil
+source: API · seed.campaigns
+canlı API · iş sürümü 1
+visibility: teams · read-only

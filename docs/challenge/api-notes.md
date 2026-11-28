@@ -39,7 +39,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 ## Channel mechanics
 
 - **Voice (`/simulations`):** text only, no audio.
-  - `start` (needs `lead_id`; optional `persona_id`, `scenario_id`) returns `202` with the customer's first turn in `next`.
+  - `start` (needs `lead_id`; optional `persona_id`, `scenario_id`; the UI example also sends `mode: "ai_to_ai_voice"` and an `Idempotency-Key`) returns `202` with the customer's first turn in `next`.
   - Each `turns` call returns the customer's next turn.
   - **60 s of silence times the session out.** Cap: **40 turns or 10 minutes**.
   - One active session per lead (`409 SIMULATION_ALREADY_ACTIVE`).
@@ -51,11 +51,13 @@ This file is a quick map of the spec plus **things we discovered**. When the san
   - A blocked attempt (no consent / opted out) is **audited and counted by `no_contact`**.
 - **Events:** `GET /events?after=<cursor>` returns `{data, next_cursor, has_more, poll_after_ms}`. Delivery is **at-least-once**, so dedupe by `event_id`.
   - Webhooks: HTTPS on a public host only (443/8443); at most 5 per run.
-  - Signature: `X-Sandbox-Signature: sha256=HMAC(secret, "<ts>.<body>")`. Reject anything older than 5 min.
+  - Headers: `X-Sandbox-Event-Id`, `X-Sandbox-Timestamp`, `X-Sandbox-Signature: sha256=HMAC(secret, "<ts>.<body>")`. Reject anything older than 5 min.
+  - `sequence` is event-store order only, and delivery order is not guaranteed. Event types: see `site-knowledge.md`.
   - Retries: 5 s, 30 s, 2 min, 10 min, 1 h; then the delivery is dead (still pollable).
 
 ## Commerce rules
 
+- Consent errors: `403 CHANNEL_CONSENT_REQUIRED` (no consent on that channel) and `403 OPTED_OUT`. `404 LEAD_NOT_FOUND` for another team's lead.
 - Quote: `{lead_id, tier_id, quantity 1–10, campaign_code: str | [str]}`.
   - Two codes → `422 DISCOUNT_NOT_COMBINABLE`.
   - An invalid code → `422 CAMPAIGN_NOT_ELIGIBLE` (`details.reasons`).
@@ -65,6 +67,7 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 - Confirm: `{quote_id, hold_id, approval_id?}` needs the customer's recorded approval, else `422 GUEST_CONFIRMATION_MISSING`.
   - Student and Investor tiers produce a `pending_approval` order.
   - The server sets `booked` on the lead.
+- `409 APPROVAL_REQUIRED`: Investor Pass or matchmaking without approval.
 - Eligibility (Student/Investor): `POST /eligibility-requests`. The simulated organizer decides within seconds (`eligibility.approved` / `eligibility.rejected` events). Asking for Founder or Community returns 422.
 - Matchmaking: `POST /matchmaking-requests` stays `requested` until an organizer decides. **Never tell the customer a meeting is arranged.**
 - Lead `PATCH`: allow-listed fields (`next_action`, `key_objection`, `budget_usd`, `preferred_language`, `deal_stage`, …).
@@ -91,8 +94,8 @@ This file is a quick map of the spec plus **things we discovered**. When the san
 - [ ] **How hidden runs execute our agent.** Do we run it with a hidden-run key, or do the organizers run our code or container?
 - [ ] **Quota numbers** (read the `X-RateLimit-*` headers).
 - [ ] **How customer approval is recorded in non-dev runs.** Which event, and where `approval_id` comes from. Presumably the persona says yes in a turn or message.
-- [ ] **Event type catalogue.** Known so far from the UI: `message.received`, `eligibility.approved|rejected`, `matchmaking.approved|rejected`, `order.cancelled`. Log every type we see.
-- [ ] **What a lead's permissions object looks like** (consent per channel, opt-out).
+- [x] **Event type catalogue.** From `/gelistirici`: see `site-knowledge.md` → Developer workspace extras. Still log any type not listed there.
+- [ ] **What a lead's permissions object looks like** (consent per channel, opt-out). UI shows per-channel voice / WA / e-mail flags; seed: lead_009 opted out everywhere, lead_016 + lead_019 no voice consent. Confirm the JSON shape via `GET /leads/{id}`.
 
 ## Discovered behaviour
 

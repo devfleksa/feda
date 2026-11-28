@@ -1,0 +1,105 @@
+# /takvim
+
+ETKİNLİK SANDBOX'I
+/
+TAKVİM & ENVANTER
+Etkinlik takvimi ve bilet envanteri
+
+İstanbul programı, bilet kontenjanı, mock quote ve hold. Matchmaking ve office hours yalnızca başvurudur; açık bir onay kaydı olmadan hiçbir eşleşme onaylı gösterilmez.
+
+HOLD / ONAY AKIŞI İLLÜSTRASYONDUR
+A · Bilet envanteri zorunlu
+
+Koltuk bazlı. quote → hold (15 dk) → açık müşteri onayı → mock sipariş. Ödeme alınmaz.
+
+B · Matchmaking / office hours başvuruları
+
+Kontenjan ve organizatör onayına bağlı bir talep. Bilet satın almak görüşmeyi garanti etmez.
+
+Bilet envanteri
+
+Toplam 1.000 bilet · 582 onaylı (mock) · 70 hold · 348 müsait
+
+Onaylı (mock)
+Aktif hold
+Müsait
+Student Pass
+$89
+64 müsait / 120
+Müsait
+47 onaylı · 9 hold · onay gerekir
+Founder Pass
+$289
+128 müsait / 440
+Müsait
+281 onaylı · 31 hold
+Investor Pass
+$549
+65 müsait / 180
+Müsait
+103 onaylı · 12 hold · onay gerekir
+Community Pass
+$169
+91 müsait / 260
+Müsait
+151 onaylı · 18 hold
+Etkinlik programı
+
+İstanbul saati (Europe/Istanbul) · oturuma tıklayın
+
+Main Stage
+Founder Stage
+Demo Arena
+Meeting Hub
+15 Mayıs
+Cumartesi
+10:00
+11:00
+12:00
+13:00
+14:00
+15:00
+16:00
+17:00
+Opening: Building Between Two Ecosystems
+10:00–10:45 · Main Stage
+From Silicon Valley to Istanbul: Founder Playbooks
+11:15–12:00 · Founder Stage
+AI Product Showcase
+13:30–14:30 · Demo Arena
+Investor-Founder Matchmaking Window
+BAŞVURU
+15:00–16:00 · Meeting Hub
+16 Mayıs
+Pazar
+10:00
+11:00
+12:00
+13:00
+14:00
+15:00
+16:00
+17:00
+Cross-Border Fundraising 101
+10:30–11:15 · Founder Stage
+Founder Office Hours
+BAŞVURU
+13:00–14:00 · Meeting Hub
+Closing: Türkiye x Global Builders
+16:00–17:00 · Main Stage
+Görüşme slotları
+
+Yalnızca başvuru. Onay kaydı olmadan eşleşme yok.
+
+SLOT	TÜR	ONAYLI / HOLD	MÜSAİT
+15 May 15:00	Investor matchmaking başvurusu	
+	1/8
+15 May 15:30	Investor matchmaking başvurusu	
+	Dolu
+16 May 13:00	Founder office hours başvurusu	
+	1/6
+16 May 13:30	Founder office hours başvurusu	
+	Dolu
+Mock siparişler
+
+crm.orders · ödeme alınmaz

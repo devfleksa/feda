@@ -1,0 +1,55 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=politikalar
+# TAB: Politikalar
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+Satış politikası ve guardrail'ler
+
+Deterministik olarak denetlenir.
+
+Her kanal için ayrı izin zorunlu (ses simülasyonu, WhatsApp, e-posta)
+sales_requires_channel_consent
+Opt-out ilgili kanalı anında kapatır
+opt_out
+Yaş; segment, isim veya fotoğraftan çıkarılmaz
+min_age_inference
+Bilet quote'u sunucuda doğrulanmadan kesinleşmiş gibi sunulmaz
+ticket_quote_requires_validation
+Hold süresi 15 dakika
+ticket_hold_minutes
+Investor Pass ve matchmaking talebi onay gerektirir
+approval_required_when
+Gerçek ödeme yok; tüm siparişler mock
+payment
+source: API · seed.policies
+canlı API · iş sürümü 1
+visibility: teams · read-only
+Yasak vaatler
+
+seed.policies.guarantees_forbidden
+
+guaranteed investor meeting
+guaranteed return on investment
+visa approval
+named speaker meeting
+Örnek iade kuralı
+30+ gün: %80 · 30 gün veya daha az: iade yok (yalnızca demo)
+Gizlilik
+Synthetic personal details; no real participant data
+Test müşterileri
+Sentetik AI personalar · insan test eden yok
+Üretim notu: Actual outreach to real people is out of scope and would require separate consent, jurisdiction and telemarketing compliance design.

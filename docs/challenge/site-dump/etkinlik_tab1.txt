@@ -1,0 +1,107 @@
+# https://hackathon.girisimciler.co/etkinlik?sekme=biletler
+# TAB: Biletler & fiyatlar
+
+ETKİNLİK SANDBOX'I
+/
+BİLGİ BANKASI
+Girişimciler Global Connect 2027
+
+Girişimciler Company tarafından düzenlenmesi kurgulanan örnek uluslararası etkinliğin bilgi bankası. Takımların agent'ları bu veriyi API üzerinden okur. Fiyat, kampanya ve kontenjan için doğruluk kaynağı agent'ın cevabı değil, bu kayıtlardır.
+
+Paylaşılan doğruluk kaynağı
+read-only · canlı API · iş sürümü 1
+Kurgusal veri: bu etkinlik, bilet, fiyat, kampanya, kişi ve sonuçlar hackathon senaryosu için üretilmiştir. Resmî bir etkinlik duyurusu veya gerçek teklif değildir.
+Genel bakış
+Biletler & fiyatlar
+Kampanyalar
+Program
+Politikalar
+SSS
+Onaylı (mock)
+Aktif hold
+Müsait
+pass_student
+Onay / doğrulama
+Student Pass
+$89
+
+Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir
+
+Main Stage
+Builder Sessions
+Community Networking
+Investor-only roundtables
+64 / 120 müsait
+Müsait
+pass_founder
+Founder Pass
+$289
+
+Aktif girişimci veya startup ekibi
+
+Main Stage
+Founder Sessions
+Startup Showcase erişimi
+Networking alanları
+Matchmaking başvurusu
+Onaylı bire bir yatırımcı toplantısı garantisi
+128 / 440 müsait
+Müsait
+pass_investor
+Onay / doğrulama
+Investor Pass
+$549
+
+Melek yatırımcı / VC / LP profili, uygunluk kontrolüne tabidir
+
+Main Stage
+Investor Lounge
+Investor Roundtables
+Matchmaking başvurusu
+Belirli kurucularla eşleşme garantisi
+65 / 180 müsait
+Müsait
+pass_community
+Community Pass
+$169
+
+Girişimcilik ekosistemine ilgi duyan profesyoneller
+
+Main Stage
+Open Sessions
+Community Networking
+Investor Lounge
+Invite-only sessions
+91 / 260 müsait
+Müsait
+Quote matrisi
+
+canlı API · iş sürümü 1 · 21 Kasım 2026 itibarıyla sunucunun döndüreceği değerler. Kampanyalar birleştirilemez.
+
+BİLET	LİSTE	ABD SAKİNİ	AVRUPA / BK SAKİNİ	DİĞER SAKİNİ
+Student Pass	$89	$89	$89	$89
+Founder Pass	$289	$231.20EARLY20	$231.20EARLY20	$231.20EARLY20
+Investor Pass	$549	$549	$549	$549
+Community Pass	$169	$169	$169	$169
+
+ABD sakini Founder Pass için hem EARLY20 ($231,20) hem USFOUNDER40 ($249) için uygundur; ikisi birleşmez, daha düşük fiyat uygulanır.
+
+source: API · seed.ticket_tiers × seed.campaigns
+canlı API · iş sürümü 1
+visibility: teams · read-only
+Segment → önerilen bilet
+
+Sales agent'ın kendiliğinden yaş veya profil çıkarımı yapması beklenmez; segment kullanıcıdan gelir.
+
+KURUCU
+Founder Pass
+Aktif girişimci veya startup ekibi
+YATIRIMCI
+Investor Pass
+Profil ve uygunluk değerlendirmesi
+OPERATÖR / PROFESYONEL
+Community Pass
+Ekosisteme ilgi duyan profesyoneller
+ÖĞRENCİ
+Student Pass
+Öğrenci belgesi veya .edu doğrulaması

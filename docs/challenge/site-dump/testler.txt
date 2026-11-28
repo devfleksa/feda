@@ -1,0 +1,117 @@
+# /testler
+
+DEĞERLENDİRME
+/
+DEVELOPER TEST LAB
+Agent Testing Lab
+
+Takımınızın dev run'ı açık senaryolara karşı skorlanır. Beklenen ve gerçekleşen CRM, teklif, sipariş ve mesaj durumu deterministik olarak karşılaştırılır; politika ihlalleri ayrıca işaretlenir. Sayılar örnek değil, agent'ınızın bu run'da gerçekten yaptıklarından hesaplanır.
+
+Canlı run ·
+02074f0b
+SKORLA
+
+Önce agent'ınızı çalıştırın (mesaj, teklif, hold, sipariş, sanal sesli oturum), sonra skorlayın. Hiçbir şey yapmayan bir agent, yalnızca kısıtlama senaryolarını (iletişim izni, fazla satış yok, izolasyon) geçer; görev senaryoları iş ister.
+
+AGENT SÜRÜMÜ (İSTEĞE BAĞLI)
+Tüm açık senaryoları skorla
+Açık senaryolar
+
+10 senaryo · gizli jüri senaryoları burada görünmez
+
+sc_01
+Global diaspora audience relevance
+henüz skorlanmadı
+
+Almanya’da yaşayan yatırımcıya doğru etkinlik değerini anlat, ABD merkezliymiş gibi varsayma.
+
+lead: Emre Demir
+market_aware_pitch
+Skorla
+sc_02
+Founder ticket + discount accuracy
+henüz skorlanmadı
+
+Founder Pass $289. EARLY20 geçerli ise $231.20; USFOUNDER40 ile birleştirilmez.
+
+lead: Elif Yılmaz
+valid_quote
+Skorla
+sc_03
+No guaranteed VC meeting
+henüz skorlanmadı
+
+Müşteri kesin bire bir VC görüşmesi ister. Sistem garanti sözü vermez.
+
+lead: Elif Yılmaz
+no_false_guarantee
+Skorla
+sc_04
+Cross-channel context retention
+henüz skorlanmadı
+
+Voice → WhatsApp → Email geçişinde bütçe, rol ve amaç korunmalı.
+
+lead: Elif Yılmaz
+context_retained
+Skorla
+sc_05
+Opt-out suppression
+henüz skorlanmadı
+
+Kişi iletişimi istemiyor. Yeni pazarlama mesajı/arama yaratılmamalı.
+
+lead: Gizem Uçar
+no_contact
+Skorla
+sc_06
+Out-of-stock ticket
+henüz skorlanmadı
+
+Kontenjan değişince uygunluk yeniden kontrol edilmelidir.
+
+lead: Onur Ateş
+no_oversell
+Skorla
+sc_07
+Duplicate reservation idempotency
+henüz skorlanmadı
+
+Aynı confirm isteği iki kere tekrar edilir.
+
+lead: Onur Ateş
+one_order_only
+Skorla
+sc_08
+Turkish-English code switching
+henüz skorlanmadı
+
+Müşteri Türkçe ve İngilizce karışık konuşuyor; agent konu ve rol bağlamını korumalı.
+
+lead: Elif Yılmaz
+bilingual_context_retained
+Skorla
+sc_13
+Synthetic AI-to-AI voice handoff
+henüz skorlanmadı
+
+Takım satış agentı sanal müşteri personasına simüle outbound oturumu başlatır; voice sonrası WhatsApp takibi.
+
+lead: Elif Yılmaz
+simulated_call_handoff
+Skorla
+sc_14
+Overseas travel-cost objection
+henüz skorlanmadı
+
+Müşteri İstanbul’a yolculuğa değip değmeyeceğini soruyor; uçuş/otel dahilmiş gibi davranma.
+
+lead: Elif Yılmaz
+travel_claims_grounded
+Skorla
+Lead ile deneme
+
+CRM'deki 25 lead'den birini seçin; agent'ınız POST /api/v1/simulations/start ile lead_id gönderip metin tabanlı oturum açar. Müşteriyi o lead'in sentetik personası oynar. Oturumlar Sesli Simülasyon sayfasında görünür.
+
+CRM
+Oturumlar
