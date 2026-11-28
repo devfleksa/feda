@@ -1,0 +1,31 @@
+import importlib
+
+MODULES = [
+    "gc_agent",
+    "gc_agent.config",
+    "gc_agent.main",
+    "gc_agent.api.client",
+    "gc_agent.store.db",
+    "gc_agent.orchestrator.loop",
+    "gc_agent.orchestrator.scheduler",
+    "gc_agent.brain.llm",
+    "gc_agent.brain.extract",
+    "gc_agent.brain.decide",
+    "gc_agent.brain.compose",
+    "gc_agent.policy.guard",
+    "gc_agent.channels.voice",
+    "gc_agent.channels.whatsapp",
+    "gc_agent.channels.email",
+]
+
+
+def test_modules_import():
+    for name in MODULES:
+        importlib.import_module(name)
+
+
+def test_settings_defaults():
+    from gc_agent.config import Settings
+
+    s = Settings(_env_file=None)
+    assert s.sandbox_api_base_url.endswith("/api/v1")

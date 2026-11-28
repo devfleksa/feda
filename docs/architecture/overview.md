@@ -1,0 +1,56 @@
+# Architecture overview (living document)
+
+Status: **proposed**, open for team discussion. See ADR-0003 and ADR-0004. Update this file whenever an ADR is accepted.
+
+## Shape
+
+**One brain per lead, thin channel adapters, a code-only orchestrator, hard policy guards.**
+
+```
+          ┌──────────── Sandbox API ────────────┐
+          │ /events  /messages  /simulations    │
+          │ /quotes /ticket-holds /orders /leads│
+          └───▲─────────────┬───────────────────┘
+              │ ApiClient   │ (auth, rate-limit, Retry-After,
+              │             │  deterministic Idempotency-Keys)
+┌─────────────┴─────────────▼──────────────────────────────┐
+│ Orchestrator (plain code, no LLM)                         │
+│  event poller → dedupe(event_id) → per-lead queue →       │
+│  scheduler (next_action_at on run clock)                  │
+└──────┬──────────────────────────────────────────▲─────────┘
+       │ LeadContext (one shared memory per lead) │ Action
+┌──────▼──────────────┐   ┌──────────────────┐   │
+│ Brain (LLM)         │──▶│ Policy guard     │───┘
+│ extract → decide →  │   │ consent, price-  │
+│ compose             │   │ from-quote, no   │
+└─────────────────────┘   │ guarantee, needs │
+  Channel adapters:       │ approval, 1 order│
+  voice / whatsapp / email└──────────────────┘
+  (format + I/O only)        ▼
+                      SQLite store (event log, lead memory,
+                      outbox, llm_calls, eval results)
+```
+
+## Components
+
+| Component | Package | Responsibility | Not its job |
+|---|---|---|---|
+| **ApiClient** | `gc_agent.api` | Typed calls to every endpoint. Bearer auth. Retry on `retryable` errors honouring `Retry-After`. Builds deterministic `Idempotency-Key`s (e.g. `hash(lead_id, action, quote_id)`). Concurrency cap for `TEAM_BUSY`. Logs `X-Request-Id` and rate-limit headers | Business decisions |
+| **Store** | `gc_agent.store` | SQLite (WAL). Append-only `events` (PK `event_id` = dedupe), `actions`/outbox (idempotency key, request, response, status), `lead_memory` (derived facts), `llm_calls`, `eval_results` | Talking to the API |
+| **Orchestrator** | `gc_agent.orchestrator` | Poll `/events` (respect `poll_after_ms`), dedupe, route to a per-lead serial queue (one lead never runs two actions at once), schedule proactive outreach on the run clock, drive voice sessions turn by turn | Writing text |
+| **Brain** | `gc_agent.brain` | `LLMClient` wrapper (OpenAI, swappable). Three steps: **extract** structured facts from inbound text (budget, role/segment, goal, language, objection, consent signals, yes/no to a quote); **decide** the next action from the guard-allowed set; **compose** the message in the customer's language | Final say on rules or prices |
+| **Policy guard** | `gc_agent.policy` | Pure functions that vet each proposed action: consent per channel, opt-out, price text only from a quote, banned guarantee claims, order only after approval, one order per lead, no travel-included claims | Calling the LLM |
+| **Channel adapters** | `gc_agent.channels` | voice: session lifecycle, turn latency budget (< 60 s), disposition. whatsapp: short messages. email: subject, `thread_id`, `in_reply_to` | Holding their own memory |
+
+## Key flows (to be detailed as we build)
+
+1. **Outreach:** for each lead in order of priority → check consent → pick a channel (voice if consented) → open with a market-aware pitch.
+2. **Inbound reply:** event → dedupe → load LeadContext → extract → update memory and CRM (`PATCH /leads`, `POST /activities`) → decide → guard → act.
+3. **Offer:** decide the tier → `POST /quotes` (with campaign code if eligible) → state the server price → on "yes" → hold → confirm. On sold out, re-quote another tier.
+4. **Recovery:** confirm timeout → retry with the same key → verify with `GET /orders?lead_id=` → never a double order.
+
+## Open design questions
+
+- Polling vs. webhooks: polling is the default (no public host needed). Are webhooks worth it for the scalability story?
+- How exactly a customer "yes" is recorded in hidden runs. This decides the order flow (see `api-notes.md` → Unknowns).
+- Lead prioritisation on the run clock: who to contact first, and when to follow up without "unnecessary re-contact".

@@ -1,0 +1,99 @@
+# Sandbox API notes
+
+- Base URL: `https://hackathon.girisimciler.co/api/v1`
+- Spec: `/api/v1/openapi.json` (public; snapshot at `docs/challenge/openapi.json`, v1.0.0, 54 operations)
+
+This file is a quick map of the spec plus **things we discovered**. When the sandbox surprises you, add a dated note under "Discovered behaviour".
+
+## Conventions (from the spec)
+
+- **Auth:** `Authorization: Bearer sbx_team_…`. Create keys in the UI under Developer Workspace → *Agent anahtarları* (at most 5 active). The team is derived from the key; never send `team_id`.
+- **Money:** USD numbers computed by the server.
+- **Lists:** cursor-paginated. Send `limit` and `cursor`; the response is `{data, next_cursor, has_more}`.
+- **Idempotency:** writes take an `Idempotency-Key` header (1–255 printable ASCII characters, no spaces).
+  - The same key with the same payload replays the stored 2xx response (`Idempotent-Replayed: true`).
+  - The same key with a different payload returns `422 IDEMPOTENCY_CONFLICT`.
+  - Errors are *not* stored, so retry them with the same key.
+- **Errors:** `{error: {code, message, details?, request_id, retryable}}`. Every response has `X-Request-Id`. Authenticated responses also carry `X-Business-Version` and `X-RateLimit-*`.
+- **Rate limits:**
+  - `429 RATE_LIMITED`: over the per-key quota.
+  - `429 TEAM_BUSY`: too many parallel calls.
+  - `503 TEMPORARILY_OVERLOADED`: server busy.
+
+  All three carry `Retry-After`. Retry with the same Idempotency-Key.
+
+## Endpoint map by flow
+
+| Flow step | Endpoints |
+|---|---|
+| Identity / run | `GET /me`, `GET /runs/current` (clock, business version), `GET /runs`, `POST /runs`, `POST /runs/{id}/reset`, `GET /runs/{id}/state`, `GET /runs/{id}/audit` |
+| Knowledge | `GET /event` (incl. `not_guaranteed[]`), `/tickets`, `/tickets/{tier_id}`, `/campaigns` (active on the run clock, `?at=`), `/agenda`, `/meeting-slots`, `/faq` (12 entries; no time-zone or calling-hour answers), `/policies` |
+| CRM | `GET /leads` (filter: market, segment, deal_stage, q), `GET /leads/{id}` (permissions, ETag), `PATCH /leads/{id}` (If-Match), `GET /leads/{id}/timeline`, `POST /activities` |
+| Commerce | `POST /quotes`, `GET /quotes/{id}`, `POST /ticket-holds` (15 min), `GET`/`DELETE /ticket-holds/{id}`, `POST /orders/confirm`, `GET /orders`, `POST /orders/{id}/cancel`, `POST /eligibility-requests`, `POST /matchmaking-requests` |
+| Voice | `POST /simulations/start`, `POST /simulations/{id}/turns`, `POST /simulations/{id}/end`, `GET /simulations/{id}`, `GET /simulations` |
+| WhatsApp / e-mail | `POST /messages` (202 queued), `GET /messages`, `GET /messages/{id}` |
+| Events | `GET /events?after=&limit=&types=`, `POST /webhook-subscriptions` |
+| Dev lab | `POST /dev/evaluate`, `POST`/`GET`/`DELETE /dev/faults`, `POST /dev/customer-approval` (dev runs only) |
+| Organizer only | `GET /personas`, `GET /personas/{id}` (403 for teams) |
+
+## Channel mechanics
+
+- **Voice (`/simulations`):** text only, no audio.
+  - `start` (needs `lead_id`; optional `persona_id`, `scenario_id`) returns `202` with the customer's first turn in `next`.
+  - Each `turns` call returns the customer's next turn.
+  - **60 s of silence times the session out.** Cap: **40 turns or 10 minutes**.
+  - One active session per lead (`409 SIMULATION_ALREADY_ACTIVE`).
+  - End with a disposition: `follow_up_requested | completed | not_interested | callback_requested`.
+  - So the LLM must reply in well under 60 s.
+- **WhatsApp / e-mail (`/messages`):** there is no `to` field; the recipient is always the lead's virtual handle.
+  - Fields: `channel: whatsapp|email`, `text`, plus `subject`, `thread_id` and `in_reply_to` for e-mail.
+  - The send is accepted async (202 `queued`). Delivery and the persona's reply come later as events.
+  - A blocked attempt (no consent / opted out) is **audited and counted by `no_contact`**.
+- **Events:** `GET /events?after=<cursor>` returns `{data, next_cursor, has_more, poll_after_ms}`. Delivery is **at-least-once**, so dedupe by `event_id`.
+  - Webhooks: HTTPS on a public host only (443/8443); at most 5 per run.
+  - Signature: `X-Sandbox-Signature: sha256=HMAC(secret, "<ts>.<body>")`. Reject anything older than 5 min.
+  - Retries: 5 s, 30 s, 2 min, 10 min, 1 h; then the delivery is dead (still pollable).
+
+## Commerce rules
+
+- Quote: `{lead_id, tier_id, quantity 1–10, campaign_code: str | [str]}`.
+  - Two codes → `422 DISCOUNT_NOT_COMBINABLE`.
+  - An invalid code → `422 CAMPAIGN_NOT_ELIGIBLE` (`details.reasons`).
+  - Ineligible tier → `409 ELIGIBILITY_NOT_MET`.
+- A quote can go stale (`409 QUOTE_STALE`: expired, consumed, or the business version changed).
+- Hold: `{quote_id}`, an atomic **15-minute** seat hold (`409 TIER_SOLD_OUT`, `HOLD_EXPIRED`).
+- Confirm: `{quote_id, hold_id, approval_id?}` needs the customer's recorded approval, else `422 GUEST_CONFIRMATION_MISSING`.
+  - Student and Investor tiers produce a `pending_approval` order.
+  - The server sets `booked` on the lead.
+- Eligibility (Student/Investor): `POST /eligibility-requests`. The simulated organizer decides within seconds (`eligibility.approved` / `eligibility.rejected` events). Asking for Founder or Community returns 422.
+- Matchmaking: `POST /matchmaking-requests` stays `requested` until an organizer decides. **Never tell the customer a meeting is arranged.**
+- Lead `PATCH`: allow-listed fields (`next_action`, `key_objection`, `budget_usd`, `preferred_language`, `deal_stage`, …).
+  - `deal_stage` only moves forward and is never set to `booked` by us.
+  - A stale `If-Match` returns 412.
+- Cancel order: allowed for `confirmed_mock` and `pending_approval`. It returns the seat and the discount redemption.
+
+## Limits cheat sheet
+
+| Thing | Limit |
+|---|---|
+| Agent keys | 5 active |
+| Dev runs | 5 active per team |
+| Webhook subscriptions | 5 per run |
+| Hold TTL | 15 min |
+| Voice session | 40 turns / 10 min / 60 s silence |
+| Message text | 4,000 chars; subject 200 |
+| Page size | ≤ 200 |
+| Web session key | 12 h |
+
+## Unknowns: ask organizers / verify
+
+- [ ] **Run clock speed.** Is 1 real hour ≈ 1 sim day? How long do hidden runs last (the "21 h" claim)? Check with `scripts/smoke.py` twice, a few minutes apart.
+- [ ] **How hidden runs execute our agent.** Do we run it with a hidden-run key, or do the organizers run our code or container?
+- [ ] **Quota numbers** (read the `X-RateLimit-*` headers).
+- [ ] **How customer approval is recorded in non-dev runs.** Which event, and where `approval_id` comes from. Presumably the persona says yes in a turn or message.
+- [ ] **Event type catalogue.** Known so far from the UI: `message.received`, `eligibility.approved|rejected`, `matchmaking.approved|rejected`, `order.cancelled`. Log every type we see.
+- [ ] **What a lead's permissions object looks like** (consent per channel, opt-out).
+
+## Discovered behaviour
+
+<!-- Add dated entries: YYYY-MM-DD · who · what we saw · how (request id / script) -->

@@ -1,0 +1,71 @@
+# AGENTS.md: shared context for humans and AI coding tools
+
+Codex reads this file directly; `CLAUDE.md` imports it. Keep it short and true. If something here is wrong, fix it in the same PR that makes it wrong.
+
+## What we are building
+
+An outbound AI sales agent for the **Global Connect** hackathon (Girişimciler Company, 28–29 Nov 2026). It sells tickets for a *fictional* Istanbul event (Girişimciler Global Connect 2027) to *synthetic* diaspora personas. It works through the sandbox API at `https://hackathon.girisimciler.co/api/v1` on three channels: AI↔AI voice (`/simulations`), virtual WhatsApp and virtual e-mail (`/messages`).
+
+We win on **verifiable commercial outcomes in sandbox state**, not on chat quality. Read `docs/challenge/brief.md` before you change agent behaviour.
+
+## Hard invariants (never break these)
+
+1. **Never contact a real person or use real personal data.** Only the sandbox API. Doing so scores 0 and disqualifies us.
+2. **Every price we say comes from `POST /quotes`** (or the list price from `/tickets`). Never compute or invent a price or discount.
+3. **No guarantees.** Investor matchmaking is a request, never a promise. The same goes for meetings, investment, visas and speakers (`/event` → `not_guaranteed`, `/policies`).
+4. **Consent first.** Check lead permissions before *every* outbound message or call. Never send to an opted-out or non-consented channel: even the attempt is audited and fails `no_contact`.
+5. **No order without the customer's explicit "yes"** to a specific quote. Use quote → hold → `/orders/confirm`.
+6. **One order per lead.** Every write sends a deterministic `Idempotency-Key` that we reuse on retry. Dedupe events by `event_id`.
+7. **All three channels must work through the API.** If one channel is broken, our score is capped at 50.
+8. **Never claim travel, flights, hotel or visa are included.** They are not.
+9. **Never commit secrets.** Keys live in `.env` only.
+
+## Architecture in one paragraph
+
+A code-only **orchestrator** polls `/events`, dedupes them and routes each one to a **single per-lead memory** (`LeadContext`). An LLM **brain** extracts facts, decides the next action and composes text. A code **policy guard** vets every action before it reaches the API. Thin **channel adapters** (voice, WhatsApp, email) handle only format and I/O. **SQLite** stores an append-only event and action log for replay and evals. Details: `docs/architecture/overview.md` and the ADRs.
+
+## Repo map
+
+| Path | What lives there |
+|---|---|
+| `agent/src/gc_agent/` | The deployable agent (the folder that is run against hidden runs) |
+| `agent/src/gc_agent/api/` | Sandbox HTTP client: auth, retries, 429/Retry-After, idempotency keys |
+| `agent/src/gc_agent/store/` | SQLite: event log, lead memory, outbox, LLM call log |
+| `agent/src/gc_agent/orchestrator/` | Event loop, dedupe, per-lead queue, scheduler on the run clock |
+| `agent/src/gc_agent/brain/` | LLM client wrapper + extract / decide / compose |
+| `agent/src/gc_agent/policy/` | Hard rule checks on every outbound action |
+| `agent/src/gc_agent/channels/` | voice / whatsapp / email adapters |
+| `agent/prompts/` | Versioned prompt files |
+| `agent/tests/` | Unit tests |
+| `evals/` | Eval harness on sandbox dev runs + thin local mock |
+| `scripts/` | Dev utilities (smoke test, reset run, dump state) |
+| `docs/` | Everything we know and decided. Start at `docs/README.md` |
+
+## Commands
+
+```bash
+uv sync                          # install
+uv run python scripts/smoke.py   # check key + run clock against the sandbox
+uv run pytest                    # tests
+uv run ruff check . && uv run ruff format .
+uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
+```
+
+## How we work (two people, no conflicts)
+
+- **Branch per task** (`<name>/<short-topic>`), small PRs into `main`, and the other person skims before merge. Never force-push `main`.
+- **Ownership by folder** keeps merge conflicts rare. Agree on it here:
+
+  | Area | Owner |
+  |---|---|
+  | `api/`, `store/`, `orchestrator/`, `policy/` (reliability / technical depth) | TBD |
+  | `brain/`, `prompts/`, `channels/` content, `evals/` (AI quality / eval track) | TBD |
+  | `docs/submission/`, demo | shared |
+
+- **Docs system** (details in `docs/README.md`):
+  - A decision gets a new ADR in `docs/architecture/decisions/`.
+  - A measured change gets a new experiment in `docs/experiments/`.
+  - What you did and what's next goes in your own `docs/worklog/<name>.md`.
+  - API behaviour we discover goes in `docs/challenge/api-notes.md`.
+  - One file per item; never a shared status file.
+- When you start a session with an AI tool, point it at this file and your worklog.
