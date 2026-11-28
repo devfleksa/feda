@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     sandbox_api_base_url: str = "https://hackathon.girisimciler.co/api/v1"
     sandbox_api_key: str = ""
+    openai_base_url: str = ""  # e.g. https://openrouter.ai/api/v1; empty = OpenAI default
     openai_api_key: str = ""
     openai_model: str = ""
     gc_db_path: str = "data/agent.db"

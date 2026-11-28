@@ -13,4 +13,6 @@ class LLMClient(Protocol):
         ...
 
 
-# TODO: OpenAIClient(LLMClient) using settings.openai_model; log every call to the store.
+# TODO: OpenAIClient(LLMClient) using settings.openai_model and settings.openai_base_url
+# (pass base_url=... or None to openai.OpenAI, so OpenRouter works unchanged);
+# log every call to the store.
