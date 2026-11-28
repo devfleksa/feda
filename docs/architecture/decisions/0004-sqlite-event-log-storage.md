@@ -1,6 +1,6 @@
 # ADR-0004: SQLite with an append-only event and action log
 
-- **Status:** Proposed
+- **Status:** Accepted (implemented 2026-11-28, `agent/src/gc_agent/store/db.py`)
 - **Date:** 2026-11-28
 
 ## Context
@@ -27,3 +27,15 @@ Use one SQLite file (WAL mode, path from `GC_DB_PATH`). It has these tables:
 
 - No ops, and the file can be copied for analysis.
 - One writer process, so the orchestrator must own writes. That is fine for one agent process.
+
+## Implementation notes (2026-11-28)
+
+Changes against the original decision, found while building against the live API:
+
+- **Every row is scoped by `run_id`.** Lead ids (`lead_001`…) and event ids (`evt_1`…) repeat across runs, so dev and hidden runs must never mix. `Store.open(path, run_id)`.
+- **Added `turns`:** the cross-channel transcript (voice, WhatsApp, e-mail; in and out), unique by `ref_id`. This is the "one memory per lead" the brain reads.
+- **Added `api_calls`:** every sandbox request (status, error code, request id, replayed, latency). It plugs into `SandboxClient(on_response=store.log_api_call)`.
+- **Added `meta`:** per-run event cursor and `generation`.
+- **Events + cursor are saved in one transaction,** so a crash can't skip or lose an event page. `processed_at` marks handled events; unprocessed ones are replayed on restart.
+- **Outbox rule:** `begin_action(key)` is written *before* the API call. A `done` row means "never call again, use the stored response". A `pending` row after a crash means "retry with the same key".
+- **Dev-run reset:** a reset keeps the same `run_id`, so `wipe_run()` clears working state and bumps `generation`. Idempotency keys should include `generation`, so post-reset actions are not treated as replays (unverified whether the server keeps keys across a reset).
