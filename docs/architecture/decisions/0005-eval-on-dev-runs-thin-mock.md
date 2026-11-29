@@ -20,6 +20,8 @@ About 23 hours remain before the code freeze.
 - **Thin local mock** (`evals/mock_sandbox/`): a few key endpoints with scripted personas, used for unit tests and offline work so we don't burn quota.
 - No full time-scaled local simulator.
 
+*(Amended 2026-11-29: the thin local mock was never built and `evals/mock_sandbox/` was removed. Unit and flow tests use in-test fakes (`FakeSandbox` in `agent/tests/test_engine_flow.py` and `test_orchestrator.py`). The harness is `gc-agent --evaluate`, which calls `/dev/evaluate` and writes `evals/reports/evaluate-*.json` plus the `eval_results` table.)*
+
 ## Consequences
 
 - Our eval numbers are the organizers' own assertions, which is credible evidence for the Eval track.

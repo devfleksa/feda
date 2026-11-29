@@ -25,9 +25,6 @@ class Phase(StrEnum):
     DISCOVER = "discover"  # learn what could still change the ticket
 
 
-HARD_NEEDS = ("role", "role_confirm")
-
-
 def derive(
     state: LeadState,
     rec: Recommendation,

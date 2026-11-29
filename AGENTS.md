@@ -22,7 +22,7 @@ We win on **verifiable commercial outcomes in sandbox state**, not on chat quali
 
 ## Architecture in one paragraph
 
-A code-only **orchestrator** polls `/events`, dedupes them and routes each one to a **single per-lead memory** (`LeadContext`). An LLM **brain** extracts facts, decides the next action and composes text. A code **policy guard** vets every action before it reaches the API. Thin **channel adapters** (voice, WhatsApp, email) handle only format and I/O. **SQLite** stores an append-only event and action log for replay and evals. Details: `docs/architecture/overview.md` and the ADRs.
+A code-only **orchestrator** polls `/events`, dedupes them and routes each one to a **single serial worker per lead** (one shared memory across all channels). A pure-code **sales engine** decides which ticket, when to offer and when to commit (ADR-0008). An LLM **brain** only extracts facts from customer text and composes the engine's moves into text. A code **policy guard** vets every action before it reaches the API. Channel I/O (voice call loop, WhatsApp, e-mail threading) lives in the worker and executor; there are no per-channel agents and no per-channel memory. **SQLite** stores an append-only event and action log for replay and evals. Details: `docs/architecture/overview.md` and the ADRs.
 
 ## Repo map
 
@@ -35,10 +35,9 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 | `agent/src/gc_agent/engine/` | Sales engine (pure code): needs profile → `recommend()` best ticket → derived phase → plan (ADR-0008) |
 | `agent/src/gc_agent/brain/` | LLM client wrapper + extract (→ `engine.Observation`) / compose |
 | `agent/src/gc_agent/policy/` | Safety guard on every action: code rules + Jev classifier, lexical fallback (ADR-0006) |
-| `agent/src/gc_agent/channels/` | voice / whatsapp / email adapters |
 | `agent/prompts/` | Versioned prompt files |
 | `agent/tests/` | Unit tests |
-| `evals/` | Eval harness on sandbox dev runs + thin local mock |
+| `evals/reports/` | Committed `/dev/evaluate` results, trace and replay reports (evidence for `docs/experiments/`) |
 | `scripts/` | Dev utilities (smoke test, reset run, dump state) |
 | `docs/` | Everything we know and decided. Start at `docs/README.md` |
 
@@ -67,7 +66,7 @@ uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
   | Area | Owner |
   |---|---|
   | `api/`, `store/`, `orchestrator/`, `policy/` (reliability / technical depth) | TBD |
-  | `brain/`, `prompts/`, `channels/` content, `evals/` (AI quality / eval track) | TBD |
+  | `engine/`, `brain/`, `prompts/`, `evals/` (AI quality / eval track) | TBD |
   | `docs/submission/`, demo | shared |
 
 - **Docs system** (details in `docs/README.md`):

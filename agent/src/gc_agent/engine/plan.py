@@ -48,13 +48,8 @@ class Move:
 class Plan:
     moves: list[Move] = field(default_factory=list)  # text to compose (empty = stay quiet)
     commands: list[Action] = field(default_factory=list)
-    rerun_after_commands: bool = False  # feed command results back, then plan the text
     follow_up_in_s: int | None = None  # schedule a Tick (run clock)
     crm: dict[str, Any] = field(default_factory=dict)  # PATCH /leads fields
-
-    @property
-    def speaks(self) -> bool:
-        return bool(self.moves)
 
 
 # ---------------------------------------------------------------- helpers
@@ -274,7 +269,6 @@ def build_plan(
                     plan.commands = [
                         RequestMatchmaking(lead, slot.id, note="Requested by customer")
                     ]
-                    plan.rerun_after_commands = True
                     return plan
             if pending.questions:  # "thanks" needs no answer (ping-pong in run v0.2)
                 plan.moves = prefix + [Move("service")]
@@ -295,7 +289,6 @@ def build_plan(
             if hold
             else [CreateHold(lead, acc.quote_id)]
         )
-        plan.rerun_after_commands = True
         return plan
 
     if phase == Phase.OFFER:
@@ -308,7 +301,6 @@ def build_plan(
         code = c.next_quote(rec.tier_id, seats, now, bv)
         if code is not False:
             plan.commands = [CreateQuote(lead, rec.tier_id, seats, code)]
-            plan.rerun_after_commands = True
             return plan
         q = c.offer_quote(rec.tier_id, seats, now, bv)
         ask = {"quote_id": q.quote_id}
@@ -336,7 +328,6 @@ def build_plan(
                 return plan
             note = p.evidence.value if p.evidence else None
             plan.commands = [RequestEligibility(lead, rec.tier_id, note=note)]
-            plan.rerun_after_commands = True
             return plan
         if owe:  # requested, waiting for the organiser
             at = c.eligibility_at.get(rec.tier_id)

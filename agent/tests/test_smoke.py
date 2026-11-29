@@ -12,8 +12,11 @@ MODULES = [
     "gc_agent.orchestrator.executor",
     "gc_agent.orchestrator.knowledge",
     "gc_agent.orchestrator.context",
+    "gc_agent.orchestrator.ports",
+    "gc_agent.orchestrator.clock",
     "gc_agent.engine",
     "gc_agent.engine.step",
+    "gc_agent.brain.codex",
     "gc_agent.brain.llm",
     "gc_agent.brain.extract",
     "gc_agent.brain.compose",
@@ -28,9 +31,6 @@ MODULES = [
     "gc_agent.policy.types",
     "gc_agent.store",
     "gc_agent.api",
-    "gc_agent.channels.voice",
-    "gc_agent.channels.whatsapp",
-    "gc_agent.channels.email",
 ]
 
 

@@ -29,7 +29,7 @@ build-backend = "hatchling.build"
 packages = ["agent/src/gc_agent"]
 
 [tool.pytest.ini_options]
-testpaths = ["agent/tests", "evals"]
+testpaths = ["agent/tests"]
 
 [tool.ruff]
 line-length = 100

@@ -1,5 +1,12 @@
 # Worklog: fleksa
 
+## 2026-11-29 (cleanup)
+
+**Did:**
+- Removed unused scaffolding: `gc_agent/channels/` (TODO stubs; channel I/O lives in `orchestrator/worker.py` + `executor.py`), `evals/mock_sandbox/` (never built; tests use in-test fakes), empty `.gitkeep`s, `evals` from pytest `testpaths`.
+- Engine dead code: `Plan.rerun_after_commands` (set, never read), `Plan.speaks`, `phase.HARD_NEEDS`.
+- Docs aligned with the code: `overview.md` rewritten (engine, worker, channels, flows), AGENTS.md architecture paragraph + repo map, README layout, `evals/README.md`, amendment notes on ADR-0003 and ADR-0005. 239 tests pass.
+
 ## 2026-11-29 (trace v0.3 review → 10/10, EXP-002)
 
 **Did:**

@@ -22,7 +22,7 @@ uv run pytest
 
 ```
 agent/     deployable agent (src/gc_agent, prompts, tests, Dockerfile)
-evals/     eval harness on sandbox dev runs + thin local mock
+evals/     committed eval evidence (reports/); the harness is `gc-agent --evaluate`
 scripts/   dev utilities
 docs/      challenge facts, architecture + ADRs, experiments, worklogs, submission
 ```

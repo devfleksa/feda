@@ -1,57 +1,59 @@
 # Architecture overview (living document)
 
-Status: **proposed**, open for team discussion. See ADR-0003 and ADR-0004. Update this file whenever an ADR is accepted.
+Status: **implemented** (dev runs v0.5 and v0.6 scored 10/10 on `/dev/evaluate`). Decisions: ADR-0003 (one memory per lead, code orchestrator), ADR-0004 (SQLite), ADR-0006 (hybrid guard), ADR-0007 (Codex backend), ADR-0008 (sales engine). Update this file in the PR that changes the shape.
 
 ## Shape
 
-**One brain per lead, thin channel adapters, a code-only orchestrator, hard policy guards.**
+**One serial worker and one memory per lead, a pure-code sales engine, an LLM only for reading and writing text, a hard policy guard in front of every API write.**
 
 ```
           ┌──────────── Sandbox API ────────────┐
           │ /events  /messages  /simulations    │
           │ /quotes /ticket-holds /orders /leads│
           └───▲─────────────┬───────────────────┘
-              │ ApiClient   │ (auth, rate-limit, Retry-After,
-              │             │  deterministic Idempotency-Keys)
-┌─────────────┴─────────────▼──────────────────────────────┐
-│ Orchestrator (plain code, no LLM)                         │
-│  event poller → dedupe(event_id) → per-lead queue →       │
-│  scheduler (next_action_at on run clock)                  │
-└──────┬──────────────────────────────────────────▲─────────┘
-       │ LeadContext (one shared memory per lead) │ Action
-┌──────▼──────────────┐   ┌──────────────────┐   │
-│ Brain (LLM)         │──▶│ Policy guard     │───┘
-│ extract → decide →  │   │ consent, price-  │
-│ compose             │   │ from-quote, no   │
-└─────────────────────┘   │ guarantee, needs │
-  Channel adapters:       │ approval, 1 order│
-  voice / whatsapp / email└──────────────────┘
-  (format + I/O only)        ▼
-                      SQLite store (events, outbox, lead memory,
-                      transcript, api/llm/guard logs, evals)
+              │ SandboxClient (auth, Retry-After, deterministic Idempotency-Keys)
+┌─────────────┴─────────────▼───────────────────────────────────┐
+│ Orchestrator (plain code, no LLM)                              │
+│  poller: GET /events → dedupe(event_id) → lead inbox           │
+│  scheduler: leads due on the run clock → Tick                  │
+└─────────────┬───────────────────────────────────▲─────────────┘
+              │ event / tick                      │ result signal
+┌─────────────▼─────────── LeadWorker (one per lead, serial) ────┴─┐
+│ extract (LLM) → Observation → engine.step → plan                 │
+│   commands ─▶ guard ─▶ executor (outbox → API)                   │
+│   moves    ─▶ compose (LLM) ─▶ guard (rewrite loop / template) ─▶ send │
+└──────────────────────────────────────────────────────────────────┘
+                      SQLite store: events, outbox, lead memory, transcript,
+                      api/llm/guard logs, engine decisions, observations, eval results
 ```
 
 ## Components
 
 | Component | Package | Responsibility | Not its job |
 |---|---|---|---|
-| **ApiClient** | `gc_agent.api` | Typed calls to every endpoint. Bearer auth. Retry on `retryable` errors honouring `Retry-After`. Builds deterministic `Idempotency-Key`s (e.g. `hash(lead_id, action, quote_id)`). Concurrency cap for `TEAM_BUSY`. Logs `X-Request-Id` and rate-limit headers | Business decisions |
-| **Store** | `gc_agent.store` | SQLite (WAL), every row scoped by `run_id` (ADR-0004). `events` (PK `event_id` = dedupe) + cursor, `actions` outbox (written before the API call), `lead_memory` (facts + quote/hold/order ids), `turns` (cross-channel transcript), `api_calls`, `llm_calls`, `guard_log`, `eval_results` | Talking to the API |
-| **Orchestrator** | `gc_agent.orchestrator` | Poll `/events` (respect `poll_after_ms`), dedupe, route to a per-lead serial queue (one lead never runs two actions at once), schedule proactive outreach on the run clock, drive voice sessions turn by turn | Writing text |
-| **Sales engine** | `gc_agent.engine` | Pure code (ADR-0008). Needs profile → `recommend()` (eligible → available → affordable → choose → certain?) → derived phase → plan of moves + typed commands. Owns *which ticket, when to offer, when to commit*. Two-quote campaign check | Text, I/O |
-| **Brain** | `gc_agent.brain` | **Note (ADR-0008):** "decide" moved to `gc_agent.engine`; the brain now does extract (→ `engine.Observation`) and compose (per move). | `LLMClient` wrapper (OpenAI, swappable). Three steps: **extract** structured facts from inbound text (budget, role/segment, goal, language, objection, yes/no to a quote. Who detects the yes, the brain LLM or Jev, is still open; opt-out is the guard's job); **decide** the next action from the guard-allowed set; **compose** the message in the customer's language | Final say on rules or prices |
-| **Policy guard** | `gc_agent.policy` | Hybrid gate (ADR-0006). Deterministic rules for consent, opt-out, commerce integrity, limits and prices in digits; Jev (typesafe.ai) for meaning (guarantees, travel claims, invented facts); lexical fallback that fails closed to safe templates. Reads inbound text for opt-out and manipulation only | Writing or rewriting text |
-| **Channel adapters** | `gc_agent.channels` | voice: session lifecycle, turn latency budget (< 60 s), disposition. whatsapp: short messages. email: subject, `thread_id`, `in_reply_to` | Holding their own memory |
+| **SandboxClient** | `gc_agent.api` | Typed async calls to every team endpoint. Bearer auth. Retries on 429/503/`IDEMPOTENCY_IN_PROGRESS` honouring `Retry-After`. Deterministic `idem_key()`. Pagination, ETag `-gzip` fix | Business decisions |
+| **Store** | `gc_agent.store` | SQLite (WAL), every row scoped by `run_id` (ADR-0004). `events` (dedupe), `actions` outbox (written before the API call), `lead_memory`, `turns` (cross-channel transcript), `api_calls`, `llm_calls`, `guard_log`, `decisions` (engine trace), `observations` (one per customer message), `eval_results` | Talking to the API |
+| **Orchestrator** | `gc_agent.orchestrator` | `loop.py`: poller, scheduler, openers warmest-first, crash replay, backpressure (`lead_slots`, `call_slots`, `llm_slots`). `worker.py`: one serial worker per lead, channel choice from consent, voice call loop, WhatsApp recap. `executor.py`: guard → outbox → API, confirm-timeout recovery via `GET /orders`. `knowledge.py`: live catalog + consent from `/runs/{id}/state`. `clock.py`: run clock. `context.py`: engine state → guard context. `ports.py`: `Extractor` / `Composer` interfaces | Writing text, choosing tickets |
+| **Sales engine** | `gc_agent.engine` | Pure code, no I/O (ADR-0008). Needs profile → `recommend()` (eligible → available → affordable → choose → certain?) → derived phase → plan of *moves* for the composer and typed *commands* for the executor. Two-quote campaign check. Knobs in `tuning.py` | Text, I/O |
+| **Brain** | `gc_agent.brain` | `llm.py`: OpenAI-compatible client with model fallback and JSON parsing; `codex.py`: local `codex` CLI backend (ADR-0007), chained to the API key as fallback. `extract.py`: customer text → `engine.Observation` (prompt `extract.v3`). `compose.py`: moves → text per channel and language (prompt `compose.v2`) | Deciding what to sell, final say on rules or prices |
+| **Policy guard** | `gc_agent.policy` | Hybrid gate (ADR-0006). Code rules for consent, opt-out, commerce integrity, limits and prices; Jev for meaning (guarantees, travel claims, invented facts); lexical fallback that fails closed to safe templates (`templates.py`). Inbound: opt-out and manipulation only | Writing or rewriting text |
 
-## Key flows (to be detailed as we build)
+## Channels
 
-1. **Outreach:** for each lead in order of priority → skip opted-out leads and leads that already have an order (seed: lead_009 opted out; lead_010 and lead_021 booked) → check consent per channel → pick a channel (voice if consented, otherwise WhatsApp; seed: lead_016 and lead_019 have no voice consent) → open with a market-aware pitch.
-2. **Inbound reply:** event → dedupe → load LeadContext → extract → update memory and CRM (`PATCH /leads`, `POST /activities`) → decide → guard → act.
-3. **Offer:** decide the tier from the customer's stated segment (founder → Founder, investor → Investor, operator → Community, student → Student; never infer age or profile) → `POST /quotes` with **one** campaign code. Pick the code from the quote's `eligible_campaigns` (largest `discount_usd`; for a US founder that is EARLY20 while it is valid on the run clock, otherwise USFOUNDER40) → state the server price → on "yes" → hold → confirm. Student and Investor first need an eligibility request. On sold out, re-quote another tier.
-4. **Recovery:** confirm timeout → retry with the same key → verify with `GET /orders?lead_id=` → never a double order.
+There are no per-channel agents and no per-channel memory (ADR-0003). All three channels share the lead's state and transcript; only format and I/O differ, and that lives in `worker.py` / `executor.py`:
 
-## Open design questions
+- **Voice** (`/simulations`): a channel whose "send" returns the customer's next turn. The worker keeps talking until the engine says stop, the call reaches 36 turns or 8.5 min (sandbox caps 40 / 10 min), then ends with a disposition, logs a call summary and recaps on WhatsApp.
+- **WhatsApp** (`/messages`, `channel=whatsapp`): short messages.
+- **E-mail** (`/messages`, `channel=email`): subject, `thread_id`, `in_reply_to` kept per lead so replies stay in one thread.
 
-- Polling vs. webhooks: polling is the default (no public host needed). Are webhooks worth it for the scalability story?
-- How exactly a customer "yes" is recorded in hidden runs. This decides the order flow (see `api-notes.md` → Unknowns).
-- Lead prioritisation on the run clock: who to contact first, and when to follow up without "unnecessary re-contact".
+## Key flows
+
+1. **Outreach:** skip opted-out and already-booked leads → check consent per channel from run state → pick a channel (voice if consented, otherwise WhatsApp) → open with a hook.
+2. **Inbound reply:** event → dedupe → worker → guard reads it for opt-out/manipulation → extract → `engine.step` → CRM patch, commands, compose → guard → send. Stale replies (the customer already moved on) are skipped.
+3. **Offer:** `recommend()` picks the tier from the stated role, goals and budget → probe quote without a code, then re-quote with the best server-eligible campaign → state the server price → on the extractor's explicit yes → hold → `/orders/confirm`. Student and Investor go through an eligibility request first. Sold out or stale quote: the recommendation moves and the engine re-quotes.
+4. **Recovery:** confirm timeout → retry with the same key → verify with `GET /orders?lead_id=` → never a double order. Restart → unprocessed events are replayed from the store.
+
+## Open questions
+
+- Hidden runs: does the run carry `scenario_id`, and does persona selection change anything we do (`--scenario-personas` is dev only)?
+- Polling vs. webhooks: polling is what we run (no public host needed).

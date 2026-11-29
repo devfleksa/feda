@@ -13,7 +13,7 @@ The first team idea was one LLM agent per channel plus an LLM orchestrator.
 
 ## Decision
 
-- **One memory and decision-maker per lead** (`LeadContext` + brain). Channels are thin adapters for format and I/O with no memory of their own.
+- **One memory and decision-maker per lead** (`LeadContext` + brain). Channels are thin adapters for format and I/O with no memory of their own. *(Amended 2026-11-29: there is no separate `channels` package; channel I/O lives in `orchestrator/worker.py` and `executor.py`. The principle is unchanged. ADR-0008 moved "decide" from the LLM to the code engine.)*
 - **The orchestrator is deterministic code:** event polling, dedupe, a per-lead serial queue, and a run-clock scheduler.
 - **The LLM** does three bounded jobs: extract facts, decide among allowed actions, and compose text.
 - **A policy guard** is code between the brain and the API. Every outbound action passes through it.
