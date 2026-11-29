@@ -47,6 +47,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--evaluate", action="store_true", help="POST /dev/evaluate when done")
     p.add_argument("--scenario", default=None, help="scenario id for --evaluate (default all)")
     p.add_argument("--max-calls", type=int, default=3, help="parallel voice calls")
+    p.add_argument("--max-llm", type=int, default=10, help="parallel LLM calls (all leads)")
+    p.add_argument("--max-leads", type=int, default=12, help="leads working at the same time")
     p.add_argument("-v", "--verbose", action="store_true")
     return p.parse_args(argv)
 
@@ -82,6 +84,8 @@ async def run(args: argparse.Namespace) -> int:
             outreach=not args.no_outreach,
             outreach_leads=leads,
             max_calls=args.max_calls,
+            max_llm=args.max_llm,
+            max_parallel_leads=args.max_leads,
         )
         stop = asyncio.Event()
         loop = asyncio.get_running_loop()

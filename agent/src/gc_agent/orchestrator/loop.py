@@ -40,9 +40,9 @@ class Orchestrator:
         *,
         tuning: Tuning | None = None,
         clock: RunClock | None = None,
-        max_parallel_leads: int = 6,
+        max_parallel_leads: int = 12,  # a lead on a call holds its slot for the call
         max_calls: int = 3,
-        max_llm: int = 4,
+        max_llm: int = 10,  # run v0.3: 4 slots → ~8 s LLM calls queued; ~10 min floor
         outreach: bool = True,
         outreach_leads: set[str] | None = None,  # only these get openers (None = all)
         tick_s: float = 2.0,
