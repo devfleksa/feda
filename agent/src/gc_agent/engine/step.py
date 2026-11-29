@@ -139,10 +139,14 @@ def _on_inbound(
     cv.ever_replied = True
     cv.touches = 0
     cv.last_channel = sig.channel
-    cv.pending = obs
     s.profile.apply(obs, s.seq, sig.ref)
-    if obs.asks_price:
-        cv.asked_price = True
+    # An earlier message we have not answered yet (the persona replied again while we
+    # were still thinking): answer both in one message, never the stale one alone.
+    cv.pending = merge_pending(cv.pending, obs)
+    if obs.asks_price or obs.wants_details:
+        cv.asked_price = True  # "send me the details / the offer" → show the offer
+    if not obs.closing:
+        cv.closing_acked = False
     if obs.intent == "decline":
         cv.declined, cv.reopened = True, False
     elif cv.declined and obs.intent in ("accept", "question", "info"):
@@ -157,6 +161,23 @@ def _on_inbound(
     if obs.requested_tier and obs.requested_tier != q.tier_id:
         return  # a yes to a different ticket: re-recommend, do not book this one
     c.accepted_quote_id, c.approval_missing = q.quote_id, False
+
+
+def merge_pending(old: Observation | None, new: Observation) -> Observation:
+    """Fold an unanswered earlier observation into the newest one. The newest intent
+    wins; questions and objections add up; a pending yes is kept."""
+    if old is None:
+        return new
+    m = new.model_copy(deep=True)
+    m.questions = list(dict.fromkeys([*old.questions, *new.questions]))
+    m.objections = sorted({*old.objections, *new.objections})
+    m.asks_price = old.asks_price or new.asks_price
+    m.wants_details = old.wants_details or new.wants_details
+    m.closing = old.closing and new.closing
+    if old.accepts and not new.accepts and new.intent in ("other", "question", "info"):
+        m.accepts, m.intent = True, "accept"
+        m.requested_tier = new.requested_tier or old.requested_tier
+    return m
 
 
 def _reduce(s: LeadState, sig: Any, tuning: Tuning, catalog: Catalog, now: datetime) -> None:
@@ -183,6 +204,8 @@ def _reduce(s: LeadState, sig: Any, tuning: Tuning, catalog: Catalog, now: datet
             cv.notices.append(f"sold_out:{sig.tier_id}")
     elif k == "eligibility":
         c.eligibility[sig.tier_id] = sig.status
+        if sig.status == "requested":
+            c.eligibility_at[sig.tier_id] = now
         if sig.status == "rejected":
             cv.notices.append(f"eligibility_rejected:{sig.tier_id}")
     elif k == "hold_created":
@@ -233,14 +256,29 @@ def _on_sent(s: LeadState, sig: MessageSent) -> None:
     kinds = [m.get("kind") for m in sig.moves]
     if DISCOVERY_MOVES & set(kinds):
         cv.discovery_turns += 1
+
+    def asked(slot: str | None) -> None:
+        if slot and slot not in cv.asked_slots:
+            cv.asked_slots.append(slot)
+
     for m in sig.moves:
         kind, args = m.get("kind"), m.get("args") or {}
+        if kind == "follow_up" and args.get("next"):  # a nudge that repeats a question
+            kind = args["next"]
         if kind in ("open", "hook") or (kind == "ask" and args.get("hook")):
             cv.hook_delivered = True
-        elif kind == "ask" and args.get("slot") == "evidence":
-            cv.evidence_asked = True
+        if kind == "confirm_role":
+            asked("role_confirm")
+        elif kind == "ask":
+            asked(args.get("slot"))
+            if args.get("slot") == "evidence":
+                cv.evidence_asked = True
         elif kind == "handle_objection":
-            s.profile.objections[args.get("type")] = "addressed"
+            t = args.get("type")
+            s.profile.objections[t] = "addressed"
+            cv.objection_answers[t] = cv.objection_answers.get(t, 0) + 1
+        elif kind in ("acknowledge", "acknowledge_defer"):
+            cv.closing_acked = True
         elif kind == "present_offer":
             c.presented_quote_id = args.get("quote_id")
             c.yes_asks, c.approval_missing = 0, False
@@ -251,7 +289,7 @@ def _on_sent(s: LeadState, sig: MessageSent) -> None:
         elif kind == "confirm_booking":
             cv.booking_announced = True
         elif kind == "close_politely":
-            cv.closed_announced = True
+            cv.closed_announced = cv.closing_acked = True
         elif kind == "suggest_matchmaking":
             c.matchmaking_suggested = True
 

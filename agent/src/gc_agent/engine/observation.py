@@ -30,6 +30,8 @@ class Observation(BaseModel):
     intent: Intent = "other"
     accepts: bool = False  # an explicit yes to the offer on the table
     asks_price: bool = False  # asked what it costs / how to buy
+    wants_details: bool = False  # "send me the details / the offer / a summary" (in writing)
+    closing: bool = False  # only thanks / goodbye / "no more questions": nothing new to answer
     language: str | None = None
     preferred_channel: Literal["whatsapp", "email", "voice"] | None = None  # "e-posta ile gönderin"
     _degraded: bool = PrivateAttr(default=False)  # extract failed; this is a safe fallback

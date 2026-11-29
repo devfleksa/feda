@@ -62,7 +62,13 @@ def derive(
     # again; lead_002 declined after two role questions in run v0.2. "role" (nothing
     # known at all) still blocks.
     soft = ("goals", "budget", "role_confirm")
-    blocking = [n for n in rec.need if n == "role" or (n in soft and not soft_ok)]
+    # A soft slot asked once and left unanswered no longer blocks: the CRM prior stands
+    # (run v0.3: the persona never answered the role question, so we asked it forever).
+    blocking = [
+        n
+        for n in rec.need
+        if n == "role" or (n in soft and not soft_ok and n not in cv.asked_slots)
+    ]
     engaged = p.goals_stated or cv.hook_delivered or cv.asked_price or forced
     if blocking:
         return start, "need " + ", ".join(blocking)

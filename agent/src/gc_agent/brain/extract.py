@@ -1,5 +1,5 @@
 """Extract: customer text → ``engine.Observation`` (the engine never reads raw text).
-Prompt: ``agent/prompts/extract.v1.md``. On LLM failure returns a neutral observation,
+Prompt: ``agent/prompts/extract.v3.md``. On LLM failure returns a neutral observation,
 so the engine asks a clarifying question instead of guessing."""
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from gc_agent.orchestrator.ports import TalkContext
 
 log = logging.getLogger(__name__)
 PROMPTS = Path(__file__).resolve().parents[3] / "prompts"
-PROMPT_VERSION = "extract.v2"
+PROMPT_VERSION = "extract.v3"
 TIERS = ["pass_founder", "pass_investor", "pass_community", "pass_student"]
 
 SCHEMA = {
@@ -40,6 +40,8 @@ SCHEMA = {
         },
         "accepts": {"type": "boolean"},
         "asks_price": {"type": "boolean"},
+        "wants_details": {"type": "boolean"},
+        "closing": {"type": "boolean"},
         "language": {"type": "string", "enum": ["tr", "en", "mixed"]},
         "preferred_channel": {
             "type": ["string", "null"],

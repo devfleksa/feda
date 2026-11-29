@@ -1,5 +1,16 @@
 # Worklog: fleksa
 
+## 2026-11-29 (trace v0.3 review → 10/10, EXP-002)
+
+**Did:**
+- Reviewed `trace-02074f0b-v0.3-engine.md`. Main repeated actions: role question every turn (14 leads), thank-you ping-pong (15 back-to-back acks), stale replies to messages the persona had already moved past, "send me the details" ignored, pitch after "not for now", over-budget dead end (sc_07), digit-less price sentences rejected by Jev. Full list in EXP-002.
+- `extract.v3`: `closing` + `wants_details`; this message only (no copying from `recent`); `requested_tier` only for a stated choice. Replay on 174 logged inputs: `evals/reports/replay-02074f0b-extract.v3.md`.
+- Engine: `asked_slots`, `closing_acked`, `merge_pending`, defer handling, objection cap, cheapest feasible tier when over budget, eligibility right after a price question (waits 45 s for the decision). Worker: skip/drop stale written replies; quiet after a voice opt-out. Compose v2: bilingual e-mails/recaps, quoted amounts in price objections and booking confirmations. Guard: "bu kanaldan" = this channel.
+- `--scenario-personas sc_07,sc_08` (dev only): our call passes `scenario_id`, so the sandbox plays the scenario persona (api-notes).
+- Dev runs: v0.4 8/10 (sc_07 persona has a hard $100 budget; sc_08 per-message language), **v0.5 10/10**, v0.6 (final code) **10/10**. Orders 13 → 15. 239 tests.
+
+**Next:** hidden-run persona selection (does the run carry `scenario_id`?); more replay cases for `closing` / `wants_details`.
+
 ## 2026-11-29 (observations, extract v2)
 
 **Did:**

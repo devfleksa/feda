@@ -46,6 +46,7 @@ class Orchestrator:
         outreach: bool = True,
         outreach_leads: set[str] | None = None,  # only these get openers (None = all)
         tick_s: float = 2.0,
+        scenario_personas: dict[str, str] | None = None,
     ) -> None:
         self.api, self.store, self.guard = api, store, guard
         self.clock = clock or RunClock()
@@ -64,6 +65,7 @@ class Orchestrator:
             tuning=self.tuning,
             call_slots=asyncio.Semaphore(max_calls),
             llm_slots=asyncio.Semaphore(max_llm),
+            scenario_personas=scenario_personas,
         )
         self.lead_slots = asyncio.Semaphore(max_parallel_leads)
         self.workers: dict[str, LeadWorker] = {}

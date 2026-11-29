@@ -86,7 +86,14 @@ def _objection_facts(kind: str, state: LeadState, rec: Recommendation, cat: Cata
     if kind == "ticket_fit" and tier:
         return {"tier": tier.name, "includes": tier.includes, "excludes": tier.excludes}
     if kind == "price":
-        return {"price_source": "server quote only", "no_negotiation": True}
+        d: dict = {"price_source": "server quote only", "no_negotiation": True}
+        q = state.commerce.presented()
+        if q is not None and q.final_price is not None:
+            # A price sentence without digits is unverifiable for the guard (run v0.3:
+            # rejected 3×, then a "price in a moment" template): cite the real amount.
+            d["quoted_price_usd"] = str(q.final_price)
+            d["quoted_tier"] = cat.tiers[q.tier_id].name if q.tier_id in cat.tiers else None
+        return d
     if kind == "value_vs_online":
         return {
             "in_person": [cat.describe(s.id) for s in cat.sessions if tier and tier.id in s.access][
@@ -140,17 +147,18 @@ def _tier_facts(tier_id: str, cat: Catalog, cv) -> dict:
 
 def _next_question(state: LeadState, rec: Recommendation, cat: Catalog, t: Tuning) -> Move:
     p, cv = state.profile, state.convo
+    done = set(cv.asked_slots)  # asked once already: never ask the same thing twice
     if "role" in rec.need:
         return Move("ask", {"slot": "role"})
-    if "role_confirm" in rec.need:
+    if "role_confirm" in rec.need and "role_confirm" not in done:
         return Move("confirm_role", {"options": ROLE_OPTIONS})
-    if not p.goals_known and not cv.hook_delivered:
+    if not p.goals_known and not cv.hook_delivered and "goals" not in done:
         return Move("ask", {"slot": "goals", "hook": _hook_items(state, rec, cat, t)})
     if not p.goals_stated and not cv.hook_delivered:
         return Move("hook", {"items": _hook_items(state, rec, cat, t), "question": "which_matters"})
-    if "goals" in rec.need:
+    if "goals" in rec.need and "goals" not in done:
         return Move("ask", {"slot": "goals"})
-    if "budget" in rec.need:
+    if "budget" in rec.need and "budget" not in done:
         return Move("ask", {"slot": "budget"})
     if "evidence" in rec.need and not cv.evidence_asked:
         return Move("ask", {"slot": "evidence", "tier_id": rec.tier_id})
@@ -203,15 +211,33 @@ def build_plan(
         if pending.questions:
             prefix.append(Move("answer", {"questions": pending.questions}))
         for o in p.open_objections():
-            prefix.append(
-                Move("handle_objection", {"type": o, **_objection_facts(o, state, rec, cat)})
-            )
+            n = cv.objection_answers.get(o, 0)
+            if n >= t.max_objection_answers:
+                continue  # answered twice already: repeating it again reads robotic
+            args = {"type": o, **_objection_facts(o, state, rec, cat)}
+            if n:
+                args["again"] = True
+            prefix.append(Move("handle_objection", args))
 
     def follow_up_ok() -> bool:
         return tick and not owe and cv.touches < t.max_touches
 
     if phase == Phase.STOP:
         return Plan()
+
+    closing = owe and pending.closing and not pending.accepts and not pending.questions
+    if closing and phase not in (Phase.COMMIT, Phase.DONE):
+        # "Thanks, no more questions": one short, friendly acknowledgement, then quiet.
+        if not cv.closing_acked:
+            plan.moves = [Move("acknowledge", {"closing": True})]
+        return plan
+    deferring = owe and pending.intent == "defer" and not pending.accepts
+    if deferring and phase in (Phase.ENGAGE, Phase.DISCOVER, Phase.ELIGIBILITY):
+        # "Not right now": no more discovery questions, no pitch.
+        if not pending.wants_details:
+            plan.moves = prefix + [Move("acknowledge_defer", {})]
+            plan.follow_up_in_s = t.followup_delay_s
+            return plan
 
     if phase == Phase.DONE:
         o = c.order
@@ -220,7 +246,14 @@ def build_plan(
                 plan.moves = prefix + [Move("service")]
             return plan
         if not cv.booking_announced:
-            plan.moves = prefix + [Move("confirm_booking", o.model_dump(mode="json"))]
+            booked = o.model_dump(mode="json")
+            q = c.quotes.get(o.quote_id or "")
+            if q is not None and q.final_price is not None:
+                # "No payment taken" with no number is an unverifiable price claim for
+                # the guard (run v0.4: 3 rewrites, then a price template): cite it.
+                booked["final_price_usd"] = str(q.final_price)
+                booked["tier_name"] = cat.tiers[q.tier_id].name if q.tier_id in cat.tiers else None
+            plan.moves = prefix + [Move("confirm_booking", booked)]
             if (
                 o.tier_id in ("pass_founder", "pass_investor")
                 and FUNDRAISING_GOALS & set(p.goal_list())
@@ -268,15 +301,22 @@ def build_plan(
     if phase == Phase.OFFER:
         if tick and not owe and cv.touches >= t.max_touches:
             return plan  # a proactive offer is still a sales touch: respect the cap
+        if deferring and not pending.wants_details and c.presented_quote_id is None:
+            plan.moves = prefix + [Move("acknowledge_defer", {})]
+            plan.follow_up_in_s = t.followup_delay_s
+            return plan
         code = c.next_quote(rec.tier_id, seats, now, bv)
         if code is not False:
             plan.commands = [CreateQuote(lead, rec.tier_id, seats, code)]
             plan.rerun_after_commands = True
             return plan
         q = c.offer_quote(rec.tier_id, seats, now, bv)
+        ask = {"quote_id": q.quote_id}
+        if deferring:
+            ask["soft"] = True  # "talk to my team, send a summary": no pressure
         plan.moves = prefix + [
             Move("present_offer", _offer_args(q, state, rec, cat, t)),
-            Move("ask_for_yes", {"quote_id": q.quote_id}),
+            Move("ask_for_yes", ask),
         ]
         plan.follow_up_in_s = t.followup_delay_s
         return plan
@@ -284,7 +324,10 @@ def build_plan(
     if phase == Phase.ELIGIBILITY:
         status = c.eligibility.get(rec.tier_id)
         if status in (None, "required"):
-            if "evidence" in rec.need and not cv.evidence_asked:
+            # They asked for the price / the offer: request approval now instead of a
+            # separate evidence round-trip (the organiser decides within seconds).
+            ask_first = not cv.asked_price
+            if "evidence" in rec.need and not cv.evidence_asked and ask_first:
                 if owe or follow_up_ok() or cv.touches == 0:
                     plan.moves = prefix + [
                         Move("ask", {"slot": "evidence", **_tier_facts(rec.tier_id, cat, cv)})
@@ -296,6 +339,18 @@ def build_plan(
             plan.rerun_after_commands = True
             return plan
         if owe:  # requested, waiting for the organiser
+            at = c.eligibility_at.get(rec.tier_id)
+            waited = (now - at).total_seconds() if at else 1e9
+            if (
+                signal_kind != "tick"
+                and cv.last_channel != "voice"
+                and waited < t.eligibility_wait_s
+            ):
+                # The decision usually lands within seconds: answer once with the real
+                # quote instead of "pending" now and the offer a moment later (two
+                # messages the persona answers out of order). A tick is the fallback.
+                plan.follow_up_in_s = t.eligibility_wait_s
+                return plan
             plan.moves = prefix + [Move("eligibility_pending", _tier_facts(rec.tier_id, cat, cv))]
         return plan
 

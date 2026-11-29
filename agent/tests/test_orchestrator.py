@@ -620,3 +620,48 @@ async def test_idle_for_is_zero_while_work_is_due(tmp_path):
     assert orch.idle_for(120) >= 500
     orch.workers["lead_019"].follow_up_at = orch.clock.iso(orch.clock.now() + timedelta(seconds=30))
     assert orch.idle_for(120) == 0.0  # a retry due within the horizon keeps the run alive
+
+
+@sync
+async def test_two_queued_messages_get_one_reply_not_a_stale_one(tmp_path):
+    # Run v0.3: the persona replied in ~3 s while we took ~15 s, so we answered stale
+    # messages ("yes" got "shall I reserve it?" back). With a newer message waiting,
+    # the older one is folded into the reply to the newer one.
+    api, store, orch, comp = make(tmp_path, [(lead("lead_019"), "qualified", NO_VOICE)], {})
+    orch.outreach = False
+    await orch.start()
+    for text in (
+        "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?",
+        "Evet, kurucuyum. Yatırımcılarla tanışmak istiyorum.",
+    ):
+        api._event(
+            "lead_019",
+            "message.received",
+            channel="whatsapp",
+            message={"message_id": api._id("in_"), "direction": "inbound", "text": text},
+        )
+    await orch.poll_once()
+    await orch.pump()
+    assert len(api.sent) == 1
+    moves = comp.calls[-1][0]
+    assert moves[0] == "answer" and "handle_objection" in moves  # the first one's question
+
+
+@sync
+async def test_this_channel_opt_out_on_a_call_ends_it_without_a_written_pitch(tmp_path):
+    # Run v0.4: "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin" on a call was
+    # scoped to voice (right), but a WhatsApp offer followed straight away (pushy).
+    script = ["Lütfen bu kanaldan benimle bir daha iletişime geçmeyin."]
+    api, store, orch, comp = make(
+        tmp_path, [(lead("lead_014"), "contacted", ALL)], {"lead_014": script}
+    )
+    await orch.start()
+    await run_until_quiet(orch)
+
+    (sim,) = api.sims.values()
+    assert sim["ended"] == "not_interested"
+    assert [s for s in api.sent if s["channel"] != "voice"] == []
+    w = orch.workers["lead_014"]
+    assert w.state.convo.permissions.get("voice") is False
+    assert not w.state.convo.opted_out_all  # WhatsApp / e-mail stay consented
+    assert w.follow_up_at is None

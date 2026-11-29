@@ -189,7 +189,7 @@ class Executor:
                 in_reply_to=a.in_reply_to,
             )
         if isinstance(a, StartCall):
-            return await api.start_simulation(a.lead_id, key=key)
+            return await api.start_simulation(a.lead_id, key=key, scenario_id=a.scenario_id)
         if isinstance(a, VoiceTurn):
             return await api.simulation_turn(a.simulation_id, a.text, key=key)
         if isinstance(a, EndCall):

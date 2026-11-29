@@ -46,6 +46,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--no-outreach", action="store_true", help="only answer inbound, no openers")
     p.add_argument("--evaluate", action="store_true", help="POST /dev/evaluate when done")
     p.add_argument("--scenario", default=None, help="scenario id for --evaluate (default all)")
+    p.add_argument(
+        "--scenario-personas",
+        default="",
+        help="dev runs only: comma-separated open scenario ids (GET /scenarios); our call "
+        "to each scenario's lead asks the sandbox to play that scenario's persona "
+        "(the first id given wins when a lead has several)",
+    )
     p.add_argument("--max-calls", type=int, default=3, help="parallel voice calls")
     p.add_argument("--max-llm", type=int, default=10, help="parallel LLM calls (all leads)")
     p.add_argument("--max-leads", type=int, default=12, help="leads working at the same time")
@@ -75,6 +82,16 @@ async def run(args: argparse.Namespace) -> int:
             type(guard.classifier).__name__ if guard.classifier else "lexical only",
         )
         leads = {x.strip() for x in args.leads.split(",") if x.strip()} or None
+        personas: dict[str, str] = {}
+        wanted = [x.strip() for x in args.scenario_personas.split(",") if x.strip()]
+        if wanted:
+            if cur.get("kind") != "dev":
+                log.error("--scenario-personas only works on dev runs")
+                return 1
+            for sid in wanted:
+                sc = await api.scenario(sid)
+                personas.setdefault(sc["lead_id"], sid)
+            log.info("scenario personas: %s", personas)
         orch = Orchestrator(
             api,
             store,
@@ -86,6 +103,7 @@ async def run(args: argparse.Namespace) -> int:
             max_calls=args.max_calls,
             max_llm=args.max_llm,
             max_parallel_leads=args.max_leads,
+            scenario_personas=personas or None,
         )
         stop = asyncio.Event()
         loop = asyncio.get_running_loop()

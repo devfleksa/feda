@@ -1,5 +1,5 @@
 """Compose: engine moves → the text for one channel, in the customer's language.
-Prompt: ``agent/prompts/compose.v1.md``. The policy guard checks every draft; its
+Prompt: ``agent/prompts/compose.v2.md``. The policy guard checks every draft; its
 feedback comes back here for a rewrite, and a safe template is the last resort."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from gc_agent.orchestrator.ports import Composed, TalkContext
 
 log = logging.getLogger(__name__)
 PROMPTS = Path(__file__).resolve().parents[3] / "prompts"
-PROMPT_VERSION = "compose.v1"
+PROMPT_VERSION = "compose.v2"
 
 SCHEMA = {
     "type": "object",

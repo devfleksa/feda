@@ -240,11 +240,22 @@ _SCOPE_WORDS = {
 }
 
 
-def optout_lexical(text: str) -> tuple[bool, set[str], list[str]]:
-    """(matched, scope, snippets). Scope is the channels named; none named → {"all"}."""
+# "bu kanaldan", "this channel", "via this line": the channel the message came on.
+_THIS_CHANNEL = re.compile(r"\b(bu kanal\w*|bu hat\w*|this (channel|line|number))\b")
+
+
+def optout_lexical(text: str, channel: str | None = None) -> tuple[bool, set[str], list[str]]:
+    """(matched, scope, snippets). Scope is the channels named; "this channel" is
+    ``channel``; none named → {"all"}."""
     f = fold(text)
     hits = [_snippet(f, m) for rx in _OPTOUT_PATTERNS for m in rx.finditer(f)]
     if not hits:
         return False, set(), []
     scope = {ch for ch, rx in _SCOPE_WORDS.items() if rx.search(f)}
+    if not scope and channel and _THIS_CHANNEL.search(f):
+        scope = {channel}
     return True, scope or {"all"}, hits[:3]
+
+
+def names_this_channel(text: str) -> bool:
+    return bool(_THIS_CHANNEL.search(fold(text)))

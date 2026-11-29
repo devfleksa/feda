@@ -277,7 +277,7 @@ class PolicyGuard:
         t0 = time.monotonic()
         cfg = self.cfg
         s = InboundSignals(lead_id=ctx.lead.lead_id)
-        lex_hit, lex_scope, lex_snips = tx.optout_lexical(text)
+        lex_hit, lex_scope, lex_snips = tx.optout_lexical(text, channel)
         if lex_hit:
             s.lexical["opt_out"] = lex_snips
 
@@ -304,7 +304,12 @@ class PolicyGuard:
         if s.opt_out:
             scope = set(lex_scope) if lex_hit else set()
             jev_scope = (result.extra.get("opt_out_scope") if result else None) or ""
-            if jev_scope in ("all", "voice", "whatsapp", "email"):
+            this_channel = channel in ("voice", "whatsapp", "email") and tx.names_this_channel(text)
+            if this_channel and jev_scope in ("", "all"):
+                # "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin": the channel
+                # they are on, not every channel (the sandbox records voice only).
+                scope = {channel}
+            elif jev_scope in ("all", "voice", "whatsapp", "email"):
                 scope.add(jev_scope)
             s.opt_out_scope = frozenset(scope or {"all"})
             via = "lexical+jev" if lex_hit and result else "lexical" if lex_hit else "jev"

@@ -37,6 +37,8 @@ FIELDS = [
     "preferred_channel",
     "language",
     "goals_none",
+    "wants_details",
+    "closing",
 ]
 MARK = "You read ONE message"
 

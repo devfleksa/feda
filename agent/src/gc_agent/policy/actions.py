@@ -30,6 +30,7 @@ class StartCall:
     kind: ClassVar[str] = "start_call"
     lead_id: str
     purpose: Purpose = "sales"
+    scenario_id: str | None = None  # dev testing only: play this open scenario's persona
 
 
 @dataclass(frozen=True)

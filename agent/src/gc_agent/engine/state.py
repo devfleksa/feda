@@ -94,6 +94,7 @@ class Commerce(BaseModel):
     eligibility: dict[str, str] = Field(
         default_factory=dict
     )  # tier → required|requested|approved|rejected
+    eligibility_at: dict[str, datetime] = Field(default_factory=dict)  # tier → requested at
     sold_out: list[str] = Field(default_factory=list)
     matchmaking_suggested: bool = False
     matchmaking_requested: bool = False
@@ -164,6 +165,14 @@ class Conversation(BaseModel):
     discovery_turns: int = 0
     hook_delivered: bool = False
     evidence_asked: bool = False
+    # Slots we already asked (role_confirm, goals, budget, …): never ask the same one
+    # twice; the persona often ignores the question (run v0.3: "founder, investor,
+    # professional or student?" asked 3× to lead_001).
+    asked_slots: list[str] = Field(default_factory=list)
+    # We acknowledged a closing / defer and nothing new came since: stay quiet on the
+    # next "thanks, no more questions" (run v0.3: 13-message thank-you ping-pong).
+    closing_acked: bool = False
+    objection_answers: dict[str, int] = Field(default_factory=dict)  # type → times answered
     asked_price: bool = False  # asked about price / wants to buy → offer now
     booking_announced: bool = False
     closed_announced: bool = False  # close_politely sent once

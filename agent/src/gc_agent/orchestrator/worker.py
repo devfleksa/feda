@@ -66,6 +66,9 @@ class Deps:
     voice_max_turns: int = 36  # sandbox cap 40; keep room for a goodbye
     voice_max_s: float = 8.5 * 60  # sandbox cap 10 min
     call_retry_s: int = 30  # no free call slot: try the opener again later
+    # Dev testing only (--scenario-personas): lead → open scenario whose persona the
+    # sandbox should play on our call. The default dev persona is random per run.
+    scenario_personas: dict[str, str] | None = None
 
 
 class LeadWorker:
@@ -97,6 +100,7 @@ class LeadWorker:
         self.server_pref_channel: str | None = f.get("server_pref_channel")
         self._last_said: list[str] = []
         self._retry_at: str | None = None  # the opener waits for a free call slot
+        self._quiet_after_call = False  # voice opt-out: no written follow-up after the call
 
     # ----------------------------------------------------------------- entry
 
@@ -181,6 +185,10 @@ class LeadWorker:
             for scope in sorted(sig.opt_out_scope):
                 await self.process(OptOut(scope=scope))
             if self.voice and ("all" in sig.opt_out_scope or "voice" in sig.opt_out_scope):
+                # "Don't contact me on this channel": hang up, and no recap or offer on
+                # another channel straight after (run v0.4 pitched on WhatsApp right
+                # away). The other channels stay consented: if they write, we answer.
+                self._quiet_after_call = True
                 await self._end_call("not_interested")
             return
         talk = self.talk(channel)
@@ -284,11 +292,31 @@ class LeadWorker:
         f = self.state.profile.preferred_channel
         return f.value if f else self.server_pref_channel
 
+    def newer_inbound_waiting(self) -> bool:
+        """A newer customer message is already queued for this lead. Answering the
+        current one now would reply to a stale message (run v0.3: the persona answers
+        in ~3 s, we take ~15 s, so a "yes" got "shall I reserve it?" back). The engine
+        keeps the unanswered observation and merges it into the next one."""
+        for kind, payload in list(getattr(self.inbox, "_queue", ())):
+            if kind != "event" or not isinstance(payload, dict):
+                continue
+            t = payload.get("event_type") or payload.get("type")
+            if t != "message.received":
+                continue
+            p = payload.get("payload") or {}
+            msg = payload.get("message") or p.get("message") or p
+            if (msg.get("direction") or "inbound") == "inbound":
+                return True
+        return False
+
     async def speak(self, moves: list[Move], r: StepResult) -> MessageSent | None:
         d = self.d
         channel = self.pick_channel(r)
         if channel is None:
             log.info("%s: no consented channel for %s", self.lead_id, [m.kind for m in moves])
+            return None
+        if channel != "voice" and self.newer_inbound_waiting():
+            log.info("%s: newer message queued; answering that one instead", self.lead_id)
             return None
         if channel == "voice" and not (self.voice and self.voice.active):
             started = await self.start_call()
@@ -324,11 +352,17 @@ class LeadWorker:
         elif channel != "voice" and self._post_call is not None:
             moves = [Move("call_recap", self._post_call)] + moves
             self._post_call = None
-        talk = self.talk(channel)
+        recap = any(m.kind == "call_recap" for m in moves)
+        talk = self.talk(channel, recap=recap)
         feedback, action, v = None, None, None
         for _ in range(3):
             async with d.llm_slots:
                 composed = await d.composer.compose(moves, self.state, talk, feedback)
+            if channel != "voice" and purpose == "reply" and self.newer_inbound_waiting():
+                if recap:  # keep the recap for the reply to the newer message
+                    self._post_call = next(m.args for m in moves if m.kind == "call_recap")
+                log.info("%s: newer message arrived while composing; dropping draft", self.lead_id)
+                return None
             tid = None
             if not composed.text.strip():  # LLM down: a safe template beats silence
                 tid = "voice_wrap_up" if channel == "voice" else "generic_followup"
@@ -390,7 +424,9 @@ class LeadWorker:
         if d.call_slots.locked():
             return None
         await d.call_slots.acquire()
-        a = StartCall(self.lead_id, "sales")
+        a = StartCall(
+            self.lead_id, "sales", scenario_id=(d.scenario_personas or {}).get(self.lead_id)
+        )
         v = await d.executor.check(a, self.state)
         data = None
         if v.allowed:
@@ -482,6 +518,10 @@ class LeadWorker:
         await self._log_call_summary(v, disposition)
         if self.last and self.last.phase in (Phase.STOP, Phase.LOST):
             return
+        if self._quiet_after_call:
+            self._quiet_after_call = False
+            self.follow_up_at = None
+            return
         self._post_call = self._recap_args()
         if final_line:  # answer their last words in writing; the recap rides along
             text, ref = final_line
@@ -542,7 +582,11 @@ class LeadWorker:
             if q and not c.order
             else None,
             "order": c.order.model_dump(mode="json") if c.order else None,
-            "open_questions": r.rec.need if r else [],
+            # Only what we still mean to ask: an asked-and-ignored slot is not news to
+            # the customer ("we haven't clarified your role yet", run v0.4).
+            "open_questions": [
+                n for n in (r.rec.need if r else []) if n not in self.state.convo.asked_slots
+            ],
         }
 
     async def _recap(self) -> None:
@@ -570,7 +614,7 @@ class LeadWorker:
 
     # ---------------------------------------------------------------- misc
 
-    def talk(self, channel: str) -> TalkContext:
+    def talk(self, channel: str, recap: bool = False) -> TalkContext:
         p = self.state.profile
         recent = [
             f"{'customer' if t.direction == 'inbound' else 'agent'}[{t.channel}]: {t.text}"
@@ -585,7 +629,8 @@ class LeadWorker:
             "objections_answered": [k for k, v in p.objections.items() if v == "addressed"],
             "evidence": p.evidence.value if p.evidence else None,
         }
-        lang = talk_language(self.state, self.d.knowledge.leads.get(self.lead_id, {}), channel)
+        lead = self.d.knowledge.leads.get(self.lead_id, {})
+        lang = talk_language(self.state, lead, channel, recap=recap)
         return TalkContext(channel, lang, self.d.knowledge.fact_sheet, recent, known)
 
     def _turn(

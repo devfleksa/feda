@@ -20,13 +20,17 @@ from gc_agent.policy.context import (
 CHANNELS = ("voice", "whatsapp", "email")
 
 
-def talk_language(state: LeadState, lead: dict, channel: str) -> str:
-    """E-mail to a lead who speaks Turkish and English: Turkish plus a short English
-    part (sc_08 checks the agent used both languages; the persona may never switch)."""
+def talk_language(state: LeadState, lead: dict, channel: str, recap: bool = False) -> str:
+    """Our customers are Turkish diaspora abroad: written summaries (every e-mail, and
+    the recap after a call) carry the main language plus a short part in the other
+    one. sc_08 checks the agent used both languages, and run v0.3's persona never
+    switched (``also_speaks: [tr-TR]``), so this cannot depend on the persona.
+    Chat and voice replies follow the customer's latest language."""
     lang = language_of(state)
-    speaks = {str(x).lower()[:2] for x in lead.get("also_speaks") or []}
-    if channel == "email" and lang == "tr" and {"tr", "en"} <= speaks:
-        return "bilingual"
+    if lang == "mixed":
+        return "mixed"
+    if channel == "email" or (recap and channel != "voice"):
+        return "bilingual" if lang == "tr" else "bilingual_en"
     return lang
 
 

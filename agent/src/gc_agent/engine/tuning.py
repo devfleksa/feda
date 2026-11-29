@@ -136,6 +136,8 @@ class Tuning:
         default_factory=lambda: {"voice": 5, "whatsapp": 3, "email": 2}
     )
     max_yes_asks: int = 2
+    max_objection_answers: int = 2  # answer the same objection at most this often
+    eligibility_wait_s: int = 45  # wait this long for the organiser before "pending"
     max_touches: int = 2  # unanswered outbound sales messages; = guard max_unanswered
     followup_delay_s: int = 24 * 3600  # run-clock seconds until the next follow-up
     require_evidence: bool = True  # ask .edu / investor profile before eligibility

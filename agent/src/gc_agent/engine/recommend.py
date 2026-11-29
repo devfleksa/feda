@@ -4,7 +4,8 @@ unknowns could still change that answer.
   1 ELIGIBLE    role → tiers they may buy (rejected eligibility drops out)
   2 AVAILABLE   live seats ≥ seats wanted (sold out drops out)
   3 AFFORDABLE  ref price (server quote if we have one, else list) ≤ budget × (1 + stretch)
-  4 CHOOSE      customer's own pick > role default > best goal coverage (ties → cheaper)
+  4 CHOOSE      customer's own pick > role default > best goal coverage (ties → cheaper);
+                nothing affordable → the cheapest feasible tier, marked over budget
   5 CERTAIN?    could a plausible answer to an unknown slot change step 4?
 
 Pure: no I/O, no LLM, deterministic for a given profile + catalog. ADR-0008."""
@@ -117,13 +118,29 @@ def recommend(
     over = False
     asked = profile.requested()
     pick = next((r for r in feasible if r.tier_id == asked), None) if asked else None
+    rb, rt = profile.budget, profile.requested_tier
+    if (
+        pick
+        and pick.affordable is False
+        and rb is not None
+        and rt is not None
+        and rb.source == "customer"
+        and rb.seq > rt.seq
+    ):
+        # "I want X" and later "X is above my budget": the newer word wins.
+        reasons.append(f"{pick.tier_id} was asked for, but a later budget rules it out")
+        pick = None
     if pick:
         reasons.append(f"customer asked for {pick.tier_id}")
     else:
         pool = [r for r in feasible if r.affordable is not False]
         if not pool:
-            over, pool = True, feasible
-            reasons.append("no feasible tier within budget; best fit shown honestly")
+            # Nothing fits: the cheapest feasible tier is the closest honest alternative
+            # (run v0.3: a $100 founder kept hearing the $231.20 Founder Pass).
+            over = True
+            cheapest = min(r.ref_price for r in feasible)
+            pool = [r for r in feasible if r.ref_price == cheapest]
+            reasons.append("no feasible tier within budget; cheapest feasible shown honestly")
         pick = sorted(pool, key=lambda r: (-r.score, r.ref_price, r.tier_id))[0]
         if pick.is_default:
             reasons.append(f"{pick.tier_id} fits stated role {'/'.join(roles)}")

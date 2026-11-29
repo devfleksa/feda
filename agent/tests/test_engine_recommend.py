@@ -165,11 +165,11 @@ CASES = [
         {},
     ),
     (
-        "investor_nothing_affordable",
+        "investor_nothing_affordable",  # cheapest feasible = closest honest alternative
         dict(roles=["investor"], budget=100, evidence="angel"),
         None,
         {},
-        "pass_investor",
+        "pass_community",
         [],
         {"over_budget": True},
     ),

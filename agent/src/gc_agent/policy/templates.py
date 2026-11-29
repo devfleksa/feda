@@ -23,8 +23,12 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "tr": "Netleştirmek isterim: uçuş, konaklama ve vize hiçbir bilete dahil değildir.",
     },
     "price_from_system": {
-        "en": "I'll share the exact, current price from our booking system in a moment.",
-        "tr": "Güncel ve kesin fiyatı rezervasyon sistemimizden birazdan paylaşacağım.",
+        # No promise of a later message: run v0.3/v0.4 sent "the price in a moment" and
+        # nothing ever followed.
+        "en": "Our prices come straight from our booking system, so I can't change them "
+        "here. Happy to help with anything else.",
+        "tr": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. "
+        "Başka bir konuda memnuniyetle yardımcı olurum.",
     },
     "voice_wrap_up": {
         "en": "Thank you for your time! I'll follow up with the details in writing. Have a "
@@ -44,7 +48,8 @@ _FALLBACK_ORDER: list[tuple[set[str], str]] = [
 
 
 def _lang(language: str | None) -> str:
-    return "tr" if (language or "").lower().startswith("tr") else "en"
+    lang = (language or "").lower()
+    return "tr" if lang.startswith("tr") or lang in ("bilingual", "mixed") else "en"
 
 
 def render(template_id: str, language: str | None) -> str:

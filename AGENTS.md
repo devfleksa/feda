@@ -51,6 +51,7 @@ uv run python scripts/llm_check.py   # check LLM key + model latency
 uv run python scripts/dump_state.py  # inspect the local SQLite store
 uv run gc-agent --minutes 12 --leads lead_014,lead_002 --evaluate   # dev-run test + /dev/evaluate
 uv run gc-agent --minutes 30 --idle-exit 120 --evaluate              # all leads; stops when idle (--max-llm 10 --max-leads 12 --max-calls 3)
+uv run gc-agent --minutes 35 --idle-exit 120 --scenario-personas sc_07,sc_08 --evaluate  # dev only: our calls ask the sandbox for those scenarios' personas
 uv run python scripts/trace_report.py   # Markdown trace of the latest run → evals/reports/trace-*.md
 uv run python scripts/replay_extract.py # re-run logged extract inputs on the current prompt; diff then vs now
 uv run pytest                    # tests

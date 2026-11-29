@@ -406,10 +406,11 @@ def test_no_thank_you_ping_pong_after_booking_or_decline():
     assert lost.says(intent="other") == []  # second "thanks": stay quiet
 
 
-def test_investor_price_question_gets_list_price_while_eligibility_pending():
+def test_investor_price_question_requests_eligibility_and_answers_with_the_quote():
+    # Asked the price: request approval right away (no evidence round-trip) and answer
+    # once with the real quote (run v0.3: "pending" and the offer crossed in the chat).
     d = Driver(lead=dict(SEED["lead_014"], segment="investor"))
     d.feed(Tick())
     m = d.says(asks_price=True, questions=["Fiyat nedir?"], intent="question")
-    ask = m[-1]
-    assert ask.kind == "ask" and ask.args["slot"] == "evidence"
-    assert ask.args["list_price_usd"] == "549.00"
+    assert kinds(m) == ["answer", "present_offer", "ask_for_yes"]
+    assert m[1].args["final_price_usd"] == "549.00"
