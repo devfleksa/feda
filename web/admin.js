@@ -167,6 +167,7 @@
             <li>${okIc(t.sends_after_revoke === 0)}<div><a href="#consent">Consent respected</a><small>${t.sends_after_revoke} sends after an opt-out, ${t.opted_out + t.channel_revoked} withdrawals</small></div></li>
             <li>${okIc(true)}<div><a href="#guard">Prices only from quotes</a><small>${rules.price_unverifiable || 0} drafts with an unverified price rewritten</small></div></li>
             <li>${okIc(true)}<div><a href="#guard">No guarantees</a><small>${rules.guarantee_word || 0} promises caught before sending</small></div></li>
+            <li>${okIc(!(RUN.reliability?.events?.errors))}<div><a href="#reliability">Failures recovered</a><small>${(RUN.reliability?.failures || []).length} failed API calls, each followed up; ${RUN.reliability?.api?.rate_limited ?? 0} rate limits</small></div></li>
             <li>${okIc(pass === ev.length && ev.length > 0)}<div><a href="#grader">Sandbox grader</a><small>${pass} of ${ev.length} scenarios passed</small></div></li>
           </ul>
         </section>
@@ -541,6 +542,89 @@
       </article>`).join('') || '<p class="muted">No rewrites.</p>'}</div>`;
   }
 
+
+  /* ---------- reliability ---------- */
+  const FAIL_WORDS = {
+    SIMULATION_NOT_ACTIVE: 'The call had already timed out on the sandbox side',
+    PRECONDITION_FAILED: 'The lead changed after the agent read it',
+    RATE_LIMITED: 'Rate limited',
+  };
+  function nextWords(f) {
+    const parts = [];
+    if (f.next) {
+      if (f.next.kind === 'log_activity') parts.push(`logged a call summary at ${hms(f.next.t)}`);
+      else if (f.next.kind === f.kind && f.next.status === 'done') parts.push(`read the lead again and the write went through at ${hms(f.next.t)}`);
+      else parts.push(`${(ACTION[f.next.kind] || f.next.kind).toLowerCase()} at ${hms(f.next.t)}`);
+    }
+    if (f.then_message) parts.push(`followed up on ${CH_SHORT[f.then_message.channel] || f.then_message.channel} at ${hms(f.then_message.t)}`);
+    return parts.length ? cap(joinWords(parts)) + '.' : 'Nothing further.';
+  }
+  function pageReliability() {
+    crumbs([['Reliability']]);
+    const R = RUN.reliability;
+    if (!R) { main.innerHTML = head('Reliability', 'This export has no reliability data. Re-run scripts/export_dashboard.py.'); return; }
+    const s = R.sends, api = R.api, L = R.limits || {}, ev = R.events || {}, tests = R.tests;
+    const ok2xx = api.by_status?.['2xx'] || 0;
+    const tpl = Object.entries(R.templates || {}).map(([k, v]) => `<span class="pill">${esc(k.replace(/_/g, ' '))} · ${v}</span>`).join(' ');
+    main.innerHTML = `${head('Reliability', 'How the agent behaves when something fails: the model, the sandbox API or a voice call. Every number here is measured from this run.')}
+      <div class="grid g-4">
+        <div class="card">${stat('Sandbox API calls', api.calls, `${ok2xx} succeeded, ${api.calls - ok2xx} returned an error`)}</div>
+        <div class="card">${stat('Rate limited (429)', api.rate_limited, api.rate_limited ? 'waited as Retry-After said' : 'none this run; the path is unit-tested', !api.rate_limited)}</div>
+        <div class="card">${stat('Events received', ev.unique, `${ev.errors} failed to process`, !ev.errors)}</div>
+        <div class="card">${stat('Unit tests', tests ? tests.passed ?? '–' : '–', tests ? tests.summary : 'not run in this export', tests?.ok)}</div>
+      </div>
+
+      <div class="grid g-21 mt">
+        <section class="card" aria-labelledby="loop-h">
+          <div class="card__head"><h2 id="loop-h">When the model gets it wrong</h2><a href="#guard">See the rewrites</a></div>
+          <ol class="steps">
+            <li><time></time><span class="rail"><span class="ic">${I.chat}</span></span><div class="body"><b>Compose writes a draft</b><p>From the engine's moves and the facts it may use.</p></div></li>
+            <li><time></time><span class="rail"><span class="ic">${I.shield}</span></span><div class="body"><b>The guard checks it</b><p>Consent, prices and promises. A pass is sent; a block stops the send.</p></div></li>
+            <li><time></time><span class="rail"><span class="ic bad">${I.x}</span></span><div class="body"><b>A rejected draft goes back with the reason</b><p>Compose tries again with the guard's feedback, up to three times.</p></div></li>
+            <li><time></time><span class="rail"><span class="ic ok">${I.check}</span></span><div class="body"><b>After three tries, a safe template</b><p>A fixed message that cannot state a price or a promise. If the model is down, it goes out at once instead of silence.</p></div></li>
+          </ol>
+          ${hbars([
+            { l: 'First draft passed', v: s.first_try },
+            { l: 'After one rewrite', v: s.one_rewrite },
+            { l: 'After two rewrites', v: s.two_rewrites },
+            { l: 'Safe template', v: s.template, soft: true },
+            { l: 'Blocked', v: s.blocked, soft: true },
+          ])}
+          <p class="muted mt" style="font-size:13px">${s.total} sends in this run. Templates used: ${tpl || 'none'}. Extract read ${R.extract.read} customer messages and failed on ${R.extract.failed}; a message it cannot read never counts as a yes.</p>
+        </section>
+        <section class="card" aria-labelledby="lim-h">
+          <div class="card__head"><h2 id="lim-h">Limits under load</h2></div>
+          <ul class="checklist">
+            <li>${okIc()}<div>One worker per lead<small>Events for a lead are handled in order, so two replies never race</small></div></li>
+            <li>${okIc()}<div>${L.max_parallel_leads ?? '–'} leads at once<small>Others wait for a free slot</small></div></li>
+            <li>${okIc()}<div>${L.max_llm ?? '–'} model calls and ${L.max_calls ?? '–'} voice calls at once<small>Backpressure on the slowest parts</small></div></li>
+            <li>${okIc()}<div>Up to ${L.max_attempts ?? '–'} tries per API call<small>Waits as Retry-After says, else ${L.backoff_base ?? '–'} s doubling to ${L.backoff_cap ?? '–'} s</small></div></li>
+            <li>${okIc()}<div>The same idempotency key on every retry<small>${api.retried_writes} writes needed a retry; ${R.orders.leads_with_two} leads got two orders</small></div></li>
+            <li>${okIc(!ev.errors)}<div>Events stored once by event ID<small>${ev.unique} unique events; a repeat is dropped before it reaches a worker</small></div></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="card mt" aria-labelledby="fail-h">
+        <div class="card__head"><h2 id="fail-h">Failures and what happened next</h2><p>${R.failures.length} failed API calls, ${ev.calls_timed_out} voice calls timed out</p></div>
+        <div class="tablescroll"><table><thead><tr><th>Time</th><th>Lead</th><th>Call</th><th>What went wrong</th><th>What the agent did next</th></tr></thead><tbody>
+        ${R.failures.map((f) => `<tr><td class="mono">${hms(f.t)}</td><td>${leadLink(f.lead_id, f.name)}</td><td>${esc(ACTION[f.kind] || f.kind)}</td><td><span class="pill no">${esc(f.status || '')} ${esc(f.code || '')}</span><br><small class="muted">${esc(FAIL_WORDS[f.code] || f.error)}</small></td><td>${esc(nextWords(f))}</td></tr>`).join('') || '<tr><td colspan="5" class="empty-row">No failed calls in this run.</td></tr>'}
+        </tbody></table></div>
+      </section>
+
+      <div class="grid g-2 mt">
+        <section class="card"><div class="card__head"><h2>Events by type</h2><p>From /events</p></div>
+          ${hbars(Object.entries(ev.by_type || {}).slice(0, 10).map(([k, v]) => ({ l: k, v })))}</section>
+        <section class="card"><div class="card__head"><h2>Speed</h2><p>Median per call</p></div>
+          ${hbars([
+            { l: 'Model call', v: Math.round((RUN.llm?.p50_s || 0) * 1000), tip: `Model call, median: ${RUN.llm?.p50_s} s` },
+            { l: 'Guard classifier', v: R.guard_p50_ms || 0 },
+            { l: 'Sandbox API', v: api.p50_ms || 0 },
+          ], (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${v} ms`))}
+          <p class="muted mt" style="font-size:13px">A text reply needs two model calls, so the model is where the time goes. API calls: ${api.p95_ms} ms at the 95th percentile.</p></section>
+      </div>`;
+  }
+
   /* ---------- grader ---------- */
   function pageGrader() {
     crumbs([['Grader']]);
@@ -566,7 +650,7 @@
     document.querySelectorAll('.nav a').forEach((a) => (a.dataset.page === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     document.body.classList.remove('menu-open');
     $('.bar__menu')?.setAttribute('aria-expanded', 'false');
-    const pages = { overview: pageOverview, leads: pageLeads, orders: pageOrders, activity: pageActivity, consent: pageConsent, guard: pageGuard, grader: pageGrader };
+    const pages = { overview: pageOverview, leads: pageLeads, orders: pageOrders, activity: pageActivity, consent: pageConsent, guard: pageGuard, reliability: pageReliability, grader: pageGrader };
     if (page === 'lead' && arg) pageLead(arg);
     else (pages[page] || pageOverview)();
   }

@@ -278,6 +278,59 @@ def eval_history(run: str) -> list[dict]:
     return out
 
 
+def code_limits() -> dict:
+    """The concurrency and retry limits as the code sets them (defaults of the classes)."""
+    import inspect
+
+    out: dict = {}
+    try:
+        from gc_agent.orchestrator.loop import Orchestrator
+
+        sig = inspect.signature(Orchestrator.__init__).parameters
+        for k in ("max_parallel_leads", "max_calls", "max_llm"):
+            if k in sig and sig[k].default is not inspect.Parameter.empty:
+                out[k] = sig[k].default
+    except Exception:  # noqa: BLE001 - the page just shows fewer limits
+        pass
+    try:
+        from gc_agent.api.client import SandboxClient
+
+        sig = inspect.signature(SandboxClient.__init__).parameters
+        for k in ("max_attempts", "backoff_base", "backoff_cap"):
+            if k in sig and sig[k].default is not inspect.Parameter.empty:
+                out[k] = sig[k].default
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def test_summary() -> dict | None:
+    """Run the unit tests once and keep the pytest summary line (about 3 s)."""
+    import re
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["uv", "run", "pytest", "-q", "-p", "no:cacheprovider"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+    except Exception:  # noqa: BLE001
+        return None
+    line = next(
+        (
+            ln
+            for ln in reversed(r.stdout.splitlines())
+            if " in " in ln and ("passed" in ln or "failed" in ln)
+        ),
+        "",
+    )
+    nums = {k: int(v) for v, k in re.findall(r"(\d+) (passed|failed|error|skipped)", line)}
+    return {"summary": line.strip("= ").strip(), **nums, "ok": r.returncode == 0}
+
+
 def export(db_path: Path, out: Path, run: str | None) -> dict:
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
@@ -305,7 +358,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
     )
     api = rows(
         db,
-        "SELECT method, path, status, code, latency_ms FROM api_calls WHERE run_id=? AND at>=?",
+        "SELECT method, path, status, code, latency_ms, replayed FROM api_calls WHERE run_id=? AND at>=?",
         run,
         since,
     )
@@ -754,6 +807,150 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
     for r in rewrites_all:
         r["name"] = names.get(r["lead_id"])
 
+    # ---- reliability: the rewrite loop, failures and what happened next, API, events, limits
+    chains: Counter = Counter()
+    open_chain: dict = {}
+    for g in sorted(guards, key=lambda g: (g["lead_id"] or "", g["at"])):
+        if g["action_kind"] not in ("send_message", "voice_turn"):
+            continue
+        k = (g["lead_id"], g["action_kind"])
+        n = open_chain.get(k, 0) + 1
+        if g["decision"] == "rewrite":
+            open_chain[k] = n
+            continue
+        open_chain[k] = 0
+        chains["blocked" if g["decision"] == "deny" else min(n, 4)] += 1
+    templates = Counter()
+    for a in actions:
+        if a["kind"] in ("send_message", "voice_turn"):
+            tid = (j(a["request"]) or {}).get("template_id")
+            if tid:
+                templates[tid] += 1
+    failures = []
+    by_lead_actions: dict[str, list] = defaultdict(list)
+    for a in actions:
+        by_lead_actions[a["lead_id"]].append(a)
+    for a in actions:
+        if a["status"] != "failed":
+            continue
+        err = a["error"] or ""
+        code = next(
+            (
+                c
+                for c in (
+                    "SIMULATION_NOT_ACTIVE",
+                    "PRECONDITION_FAILED",
+                    "IDEMPOTENCY",
+                    "RATE_LIMITED",
+                    "NOT_FOUND",
+                    "CONFLICT",
+                )
+                if c in err
+            ),
+            None,
+        )
+        status = next((int(x) for x in err.split() if x.isdigit() and len(x) == 3), None)
+        nxt = next(
+            (
+                b
+                for b in by_lead_actions[a["lead_id"]]
+                if b["created_at"] > a["created_at"] and b["kind"] not in ("end_call",)
+            ),
+            None,
+        )
+        nxt_req = (j(nxt["request"]) or {}) if nxt else {}
+        msg = next(
+            (
+                b
+                for b in by_lead_actions[a["lead_id"]]
+                if b["created_at"] > a["created_at"]
+                and b["kind"] == "send_message"
+                and b["status"] == "done"
+            ),
+            None,
+        )
+        failures.append(
+            {
+                "t": a["created_at"],
+                "lead_id": a["lead_id"],
+                "name": names.get(a["lead_id"]),
+                "kind": a["kind"],
+                "status": status,
+                "code": code,
+                "error": err[:220],
+                "attempts": a["attempts"],
+                "next": {
+                    "t": nxt["created_at"],
+                    "kind": nxt["kind"],
+                    "status": nxt["status"],
+                    "channel": nxt_req.get("channel"),
+                    "fields": nxt_req.get("fields"),
+                }
+                if nxt
+                else None,
+                "then_message": {
+                    "t": msg["created_at"],
+                    "channel": (j(msg["request"]) or {}).get("channel"),
+                }
+                if msg
+                else None,
+            }
+        )
+    api_status = Counter()
+    for r in api:
+        st = r["status"] or 0
+        api_status["2xx" if 200 <= st < 300 else str(st) if st else "network"] += 1
+    api_lat = sorted(r["latency_ms"] for r in api if r["latency_ms"] is not None)
+    guard_lat = sorted(
+        g["latency_ms"] for g in guards if g["classifier"] == "jev" and g["latency_ms"] is not None
+    )
+    ev_types = Counter(e["event_type"] for e in events)
+    ev_err = db.execute(
+        "SELECT COUNT(*) FROM events WHERE run_id=? AND process_error IS NOT NULL", (run,)
+    ).fetchone()[0]
+    timed_out = ev_types.get("simulation.timed_out", 0)
+    reliability = {
+        "sends": {
+            "total": sum(v for k, v in chains.items()),
+            "first_try": chains.get(1, 0),
+            "one_rewrite": chains.get(2, 0),
+            "two_rewrites": chains.get(3, 0),
+            "template": chains.get(4, 0),
+            "blocked": chains.get("blocked", 0),
+        },
+        "templates": dict(templates),
+        "extract": {
+            "read": sum(1 for o in observations if o["source"] == "extract"),
+            "failed": sum(1 for o in observations if o["source"] == "extract_failed"),
+            "opt_out_only": sum(1 for o in observations if o["source"] == "opt_out"),
+        },
+        "failures": failures,
+        "api": {
+            "calls": len(api),
+            "by_status": dict(api_status),
+            "rate_limited": api_status.get("429", 0),
+            "replayed": sum(1 for r in api if r["replayed"]),
+            "retried_writes": sum(1 for a in actions if (a["attempts"] or 0) > 1),
+            "p50_ms": round(api_lat[len(api_lat) // 2]) if api_lat else None,
+            "p95_ms": round(api_lat[int(len(api_lat) * 0.95)]) if api_lat else None,
+        },
+        "guard_p50_ms": round(guard_lat[len(guard_lat) // 2]) if guard_lat else None,
+        "events": {
+            "unique": len(events),
+            "by_type": dict(ev_types.most_common()),
+            "errors": ev_err,
+            "calls_timed_out": timed_out,
+        },
+        "orders": {
+            "leads_with_two": sum(1 for o in orders_table if o["orders_for_lead"] > 1),
+            "confirm_retries": sum(
+                1 for a in actions if a["kind"] == "confirm_order" and (a["attempts"] or 0) > 1
+            ),
+        },
+        "limits": code_limits(),
+        "tests": test_summary(),
+    }
+
     run_doc = {
         "run_id": run,
         "agent_version": agent_version or (ev or {}).get("agent_version"),
@@ -787,6 +984,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
         "orders": orders_table,
         "rewrites": rewrites_all,
         "activity": activity,
+        "reliability": reliability,
         "tiers": TIER_NAMES,
         "guard": {
             "checks": len(guards),

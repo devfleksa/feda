@@ -1,7 +1,7 @@
 {
 "run_id": "02074f0b-bfad-40b1-bf1d-ba6b15b12caa",
 "agent_version": "v0.6-engine",
-"exported_at": "2026-11-29T06:59:44Z",
+"exported_at": "2026-11-29T08:27:23Z",
 "window": {
 "start": "2026-11-29T04:15:21.648Z",
 "end": "2026-11-29T04:26:37.673Z"
@@ -4384,6 +4384,191 @@
 "scenario": null
 }
 ],
+"reliability": {
+"sends": {
+"total": 113,
+"first_try": 90,
+"one_rewrite": 11,
+"two_rewrites": 2,
+"template": 10,
+"blocked": 0
+},
+"templates": {
+"price_from_system": 5,
+"generic_followup": 5
+},
+"extract": {
+"read": 129,
+"failed": 0,
+"opt_out_only": 4
+},
+"failures": [
+{
+"t": "2026-11-29T04:22:24.226Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "voice_turn",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_93c780ed4bfc1116/turns -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out; no more turns can be added. (request_id=req_00fcd86e-23f9-4efd-a842-80428fbe27ad, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:22:26.066Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:22:38.856Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:22:25.913Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "end_call",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_93c780ed4bfc1116/end -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out. (request_id=req_81e65a94-a6ce-497c-a694-a384142607c0, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:22:26.066Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:22:38.856Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:30.825Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": 412,
+"code": "PRECONDITION_FAILED",
+"error": "PATCH /leads/lead_017 -> 412 PRECONDITION_FAILED: The lead changed since you read it. Reload it and apply your change again. (request_id=req_f6b8ed8d-70b8-415a-ae2c-b55c9587b8bd, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:31.960Z",
+"kind": "patch_lead",
+"status": "done",
+"channel": null,
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 169.0
+}
+},
+"then_message": {
+"t": "2026-11-29T04:24:40.252Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:34.591Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "voice_turn",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_fe0a500b032b5938/turns -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out; no more turns can be added. (request_id=req_852141aa-424d-4066-9c2e-a5afedb14ebc, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:34.880Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:24:53.644Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:34.718Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "end_call",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_fe0a500b032b5938/end -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out. (request_id=req_b8e3bb9a-e763-4770-88ca-68c6e2fdb699, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:34.880Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:24:53.644Z",
+"channel": "whatsapp"
+}
+}
+],
+"api": {
+"calls": 1020,
+"by_status": {
+"2xx": 1015,
+"409": 4,
+"412": 1
+},
+"rate_limited": 0,
+"replayed": 0,
+"retried_writes": 0,
+"p50_ms": 137,
+"p95_ms": 937
+},
+"guard_p50_ms": 254,
+"events": {
+"unique": 598,
+"by_type": {
+"message.delivered": 115,
+"simulation.turn": 114,
+"lead.updated": 65,
+"message.queued": 65,
+"message.received": 65,
+"quote.created": 37,
+"simulation.started": 22,
+"persona.selected": 22,
+"simulation.completed": 20,
+"customer.approval_recorded": 14,
+"ticket_hold.created": 14,
+"order.confirmed_mock": 14,
+"eligibility.requested": 8,
+"eligibility.approved": 8,
+"evaluation.completed": 6,
+"consent.revoked": 4,
+"order.pending_approval": 3,
+"simulation.timed_out": 2
+},
+"errors": 0,
+"calls_timed_out": 2
+},
+"orders": {
+"leads_with_two": 0,
+"confirm_retries": 0
+},
+"limits": {
+"max_parallel_leads": 12,
+"max_calls": 3,
+"max_llm": 10,
+"max_attempts": 5,
+"backoff_base": 0.5,
+"backoff_cap": 30.0
+},
+"tests": {
+"summary": "239 passed in 2.97s",
+"passed": 239,
+"ok": true
+}
+},
 "tiers": {
 "pass_founder": "Founder Pass",
 "pass_investor": "Investor Pass",
