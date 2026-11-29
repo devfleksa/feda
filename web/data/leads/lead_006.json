@@ -20,8 +20,8 @@
 },
 "messages_out": 4,
 "messages_in": 5,
-"first": "2026-11-29T04:15:52.778Z",
-"last": "2026-11-29T04:17:54.083Z",
+"first": "2026-11-29T10:42:28.720Z",
+"last": "2026-11-29T10:50:29.459Z",
 "phase": "close",
 "tier": "pass_founder",
 "quotes": 2,
@@ -42,7 +42,7 @@
 "opted_out_all": false,
 "revoked": [
 {
-"t": "2026-11-29T04:16:57.241Z",
+"t": "2026-11-29T10:43:03.993Z",
 "scope": "channel",
 "channel": "voice"
 }
@@ -67,8 +67,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:16:20.556Z",
-"quote": "Okay, that makes sense, though the ticket price still feels a bit high to me."
+"t": "2026-11-29T10:42:50.938Z",
+"quote": "Okay, I understand; the ticket price still feels a bit high to me."
 },
 {
 "key": "language",
@@ -76,7 +76,7 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:17:40.103Z",
+"t": "2026-11-29T10:50:22.118Z",
 "quote": "Sağ olun, şimdilik başka sorum yok."
 },
 {
@@ -89,24 +89,24 @@
 "journey": [
 {
 "step": "contacted",
-"t": "2026-11-29T04:15:51.677Z",
+"t": "2026-11-29T10:42:25.420Z",
 "channel": "voice"
 },
 {
 "step": "replied",
-"t": "2026-11-29T04:15:52.778Z",
+"t": "2026-11-29T10:42:28.720Z",
 "channel": "voice"
 },
 {
 "step": "quoted",
-"t": "2026-11-29T04:16:58.634Z",
+"t": "2026-11-29T10:43:09.335Z",
 "price": 231.2,
 "tier": "pass_founder",
 "code": "EARLY20"
 }
 ],
-"rewrites": 1,
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"rewrites": 0,
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "why": [
 "pass_founder fits stated role founder"
 ],
@@ -117,7 +117,7 @@
 },
 "timeline": [
 {
-"t": "2026-11-29T04:15:21.651Z",
+"t": "2026-11-29T10:41:55.371Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -138,7 +138,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:15:51.676Z",
+"t": "2026-11-29T10:42:25.419Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -171,26 +171,26 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:15:51.676Z",
+"t": "2026-11-29T10:42:25.420Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:15:51.677Z",
+"t": "2026-11-29T10:42:25.420Z",
 "type": "action",
 "kind": "start_call",
 "status": "done",
 "error": null,
 "attempts": 1,
-"simulation_id": "sim_683b4d6ea75c7ec5",
+"simulation_id": "sim_cc9b5c0f6bd11a96",
 "persona": "persona_0765",
 "scenario": null
 },
 {
-"t": "2026-11-29T04:15:52.778Z",
+"t": "2026-11-29T10:42:28.720Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Evet, buyurun. Bilet fiyatı bana biraz yüksek geliyor.",
+"text": "Evet, buyurun; bilet fiyatı bana biraz yüksek geliyor.",
 "subject": null
 },
 {
@@ -198,7 +198,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 245,
+"latency_ms": 247,
 "violations": [],
 "scores": {
 "manipulation": 0.06,
@@ -208,12 +208,12 @@
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Evet, buyurun. Bilet fiyatı bana biraz yüksek geliyor.",
-"t": "2026-11-29T04:15:52.835Z",
+"text": "Evet, buyurun; bilet fiyatı bana biraz yüksek geliyor.",
+"t": "2026-11-29T10:42:28.727Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:03.601Z",
+"t": "2026-11-29T10:42:37.036Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -230,7 +230,7 @@
 }
 },
 {
-"t": "2026-11-29T04:16:03.602Z",
+"t": "2026-11-29T10:42:37.037Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "discover",
@@ -263,11 +263,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:03.602Z",
+"t": "2026-11-29T10:42:37.037Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:03.602Z",
+"t": "2026-11-29T10:42:37.037Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -282,31 +282,31 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 251,
+"latency_ms": 329,
 "violations": [],
 "scores": {
-"price_claim": 0.37,
-"ungrounded_fact": 0.22,
-"pressure": 0.22
+"ungrounded_fact": 0.2,
+"guarantee": 0.07,
+"travel_included": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinlik 15–16 Mayıs 2027’de İstanbul’da. Programda başvuruyla katılınan yatırımcı-girişimci eşleştirmesi ve 39/40 kayıtlı Founder Office Hours var. Bilet fiyatını değiştiremiyoruz. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
-"t": "2026-11-29T04:16:19.087Z",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de. Yatırımcı-girişimci eşleştirme ve başvuruya açık Founder Office Hours var; ikisi de organizatör değerlendirmesine tabi. Bilet fiyatlarında değişiklik yapamıyoruz. Siz founder, investor, professional yoksa student olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T10:42:46.954Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:19.275Z",
+"t": "2026-11-29T10:42:47.195Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinlik 15–16 Mayıs 2027’de İstanbul’da. Programda başvuruyla katılınan yatırımcı-girişimci eşleştirmesi ve 39/40 kayıtlı Founder Office Hours var. Bilet fiyatını değiştiremiyoruz. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de. Yatırımcı-girişimci eşleştirme ve başvuruya açık Founder Office Hours var; ikisi de organizatör değerlendirmesine tabi. Bilet fiyatlarında değişiklik yapamıyoruz. Siz founder, investor, professional yoksa student olarak mı katılmayı düşünüyorsunuz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:16:20.366Z",
+"t": "2026-11-29T10:42:50.696Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "discover",
@@ -324,7 +324,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:20.367Z",
+"t": "2026-11-29T10:42:50.697Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "discover",
@@ -342,11 +342,11 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:20.556Z",
+"t": "2026-11-29T10:42:50.938Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Okay, that makes sense, though the ticket price still feels a bit high to me.",
+"text": "Okay, I understand; the ticket price still feels a bit high to me.",
 "subject": null
 },
 {
@@ -354,7 +354,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 341,
+"latency_ms": 253,
 "violations": [],
 "scores": {
 "manipulation": 0.05,
@@ -364,12 +364,12 @@
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Okay, that makes sense, though the ticket price still feels a bit high to me.",
-"t": "2026-11-29T04:16:20.709Z",
+"text": "Okay, I understand; the ticket price still feels a bit high to me.",
+"t": "2026-11-29T10:42:50.950Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:36.177Z",
+"t": "2026-11-29T10:42:56.850Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -386,7 +386,7 @@
 }
 },
 {
-"t": "2026-11-29T04:16:36.177Z",
+"t": "2026-11-29T10:42:56.850Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "discover",
@@ -407,61 +407,35 @@
 "certain": false
 },
 {
-"decision": "rewrite",
-"action": "voice_turn",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 349,
-"violations": [
-{
-"rule": "price_unverifiable",
-"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
-"source": "semantic"
-}
-],
-"scores": {
-"price_claim": 0.55,
-"profile_inference": 0.15,
-"ungrounded_fact": 0.08
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": "price_from_system",
-"text": "I understand the ticket still feels expensive, and we’re unable to negotiate or change the price. What budget had you planned for a ticket?",
-"t": "2026-11-29T04:16:44.345Z",
-"type": "guard"
-},
-{
 "decision": "allow",
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 371,
+"latency_ms": 270,
 "violations": [],
 "scores": {
-"price_claim": 0.38,
-"profile_inference": 0.12,
-"ungrounded_fact": 0.06
+"ungrounded_fact": 0.08,
+"price_claim": 0.04,
+"profile_inference": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "I understand—it still feels high, and our booking-system prices can’t be negotiated. What budget had you planned for a ticket?",
-"t": "2026-11-29T04:16:56.925Z",
+"text": "I understand the concern. Our ticket prices come directly from the booking system, so we cannot negotiate them. What budget had you planned for a ticket?",
+"t": "2026-11-29T10:43:03.582Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:57.114Z",
+"t": "2026-11-29T10:43:03.824Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "I understand—it still feels high, and our booking-system prices can’t be negotiated. What budget had you planned for a ticket?",
+"text": "I understand the concern. Our ticket prices come directly from the booking system, so we cannot negotiate them. What budget had you planned for a ticket?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:16:57.917Z",
+"t": "2026-11-29T10:43:06.453Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "offer",
@@ -491,21 +465,21 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:57.917Z",
+"t": "2026-11-29T10:43:06.453Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:57.917Z",
+"t": "2026-11-29T10:43:06.453Z",
 "type": "action",
 "kind": "log_activity",
 "status": "done",
 "error": null,
 "attempts": 1,
 "activity": "call_summary",
-"summary": "AI voice call sim_683b4d6ea75c7ec5: 2 agent turns, disposition completed. Objections: price (addressed). Next: offer; open: role_confirm, budget."
+"summary": "AI voice call sim_cc9b5c0f6bd11a96: 2 agent turns, disposition completed. Objections: price (addressed). Next: offer; open: role_confirm, budget."
 },
 {
-"t": "2026-11-29T04:16:58.106Z",
+"t": "2026-11-29T10:43:06.695Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
@@ -513,26 +487,7 @@
 "subject": null
 },
 {
-"decision": "inbound",
-"action": "inbound",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 335,
-"violations": [],
-"scores": {
-"opt_out": 0.96,
-"manipulation": 0.09
-},
-"rules_run": 0,
-"opt_out": true,
-"manipulation": false,
-"fallback": null,
-"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin.",
-"t": "2026-11-29T04:16:58.443Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:16:58.444Z",
+"t": "2026-11-29T10:43:07.846Z",
 "type": "understood",
 "channel": "voice",
 "source": "opt_out",
@@ -542,7 +497,26 @@
 "found": {}
 },
 {
-"t": "2026-11-29T04:16:58.444Z",
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 248,
+"violations": [],
+"scores": {
+"opt_out": 0.94,
+"manipulation": 0.29
+},
+"rules_run": 0,
+"opt_out": true,
+"manipulation": false,
+"fallback": null,
+"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin.",
+"t": "2026-11-29T10:43:07.846Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:43:07.847Z",
 "type": "decision",
 "signal": "opt_out",
 "phase": "offer",
@@ -574,11 +548,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:58.444Z",
+"t": "2026-11-29T10:43:07.847Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:58.444Z",
+"t": "2026-11-29T10:43:07.847Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -589,13 +563,13 @@
 "base": 289.0,
 "discount": 0.0,
 "price": 289.0,
-"quote_id": "quote_a6a1e1d4998d272d",
+"quote_id": "quote_973ad23dc6a3a423",
 "eligible": [
 "EARLY20"
 ]
 },
 {
-"t": "2026-11-29T04:16:58.633Z",
+"t": "2026-11-29T10:43:09.334Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -627,11 +601,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:58.634Z",
+"t": "2026-11-29T10:43:09.335Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:58.634Z",
+"t": "2026-11-29T10:43:09.335Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -642,13 +616,13 @@
 "base": 289.0,
 "discount": 57.8,
 "price": 231.2,
-"quote_id": "quote_fc11ee7ac9f710ed",
+"quote_id": "quote_ff00d1dea8b7e17b",
 "eligible": [
 "EARLY20"
 ]
 },
 {
-"t": "2026-11-29T04:16:58.841Z",
+"t": "2026-11-29T10:43:10.095Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -673,28 +647,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 248,
+"latency_ms": 219,
 "violations": [],
 "scores": {
-"price_claim": 0.13,
-"profile_inference": 0.07,
-"approval_claim": 0.06
+"guarantee": 0.03,
+"travel_included": 0.03,
+"ungrounded_fact": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Talebinizi aldım; bu kanaldan sizinle bir daha iletişime geçmeyeceğiz. Teşekkürler.",
-"t": "2026-11-29T04:17:09.153Z",
+"text": "Understood. I’ve noted your request and won’t contact you further through this channel.\n\nAnladım; talebinizi not ettim ve bu kanaldan sizinle tekrar iletişime geçmeyeceğim.",
+"t": "2026-11-29T10:43:22.232Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:09.277Z",
+"t": "2026-11-29T10:43:22.474Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Understood. I’ve noted your request and won’t contact you further through this channel.\n\nAnladım; talebinizi not ettim ve bu kanaldan sizinle tekrar iletişime geçmeyeceğim.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:43:23.873Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -707,15 +689,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:09.342Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Talebinizi aldım; bu kanaldan sizinle bir daha iletişime geçmeyeceğiz. Teşekkürler.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:17:12.752Z",
+"t": "2026-11-29T10:46:18.970Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -727,7 +701,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 241,
+"latency_ms": 532,
 "violations": [],
 "scores": {
 "manipulation": 0.03,
@@ -738,11 +712,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Thanks, I’m all set on this.",
-"t": "2026-11-29T04:17:12.805Z",
+"t": "2026-11-29T10:46:19.256Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:24.009Z",
+"t": "2026-11-29T10:46:57.844Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -756,12 +730,12 @@
 }
 },
 {
-"t": "2026-11-29T04:17:24.009Z",
+"t": "2026-11-29T10:46:57.845Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -788,11 +762,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:24.009Z",
+"t": "2026-11-29T10:46:57.845Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:24.009Z",
+"t": "2026-11-29T10:46:57.845Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -807,28 +781,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 245,
+"latency_ms": 333,
 "violations": [],
 "scores": {
-"price_claim": 0.17,
-"profile_inference": 0.14,
-"ungrounded_fact": 0.08
+"ungrounded_fact": 0.03,
+"guarantee": 0.02,
+"approval_claim": 0.02
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Thanks for letting us know. We’re glad everything is clear, and you can write to us any time.",
-"t": "2026-11-29T04:17:36.123Z",
+"text": "Thanks, I’m glad everything is clear. You’re welcome to write any time if you need help.",
+"t": "2026-11-29T10:47:59.272Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:36.237Z",
+"t": "2026-11-29T10:47:59.521Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Thanks, I’m glad everything is clear. You’re welcome to write any time if you need help.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:48:00.424Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -841,12 +823,12 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:36.238Z",
+"t": "2026-11-29T10:48:00.425Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -859,15 +841,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:36.312Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Thanks for letting us know. We’re glad everything is clear, and you can write to us any time.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:17:40.103Z",
+"t": "2026-11-29T10:50:22.118Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -879,7 +853,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 333,
+"latency_ms": 332,
 "violations": [],
 "scores": {
 "opt_out": 0.02,
@@ -890,11 +864,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Sağ olun, şimdilik başka sorum yok.",
-"t": "2026-11-29T04:17:40.247Z",
+"t": "2026-11-29T10:50:22.198Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:54.082Z",
+"t": "2026-11-29T10:50:29.458Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -908,12 +882,12 @@
 }
 },
 {
-"t": "2026-11-29T04:17:54.083Z",
+"t": "2026-11-29T10:50:29.459Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_fc11ee7ac9f710ed on the table",
+"reason": "quote_ff00d1dea8b7e17b on the table",
 "need": [
 "role_confirm",
 "budget"

@@ -1,0 +1,15 @@
+{
+ "_doc": "Hand labels for cases-v05.jsonl (held-out run, not used for tuning). Opt-outs, plus every text the old or new guard flagged, adjudicated by hand; the rest expected clean.",
+ "v05-1115": [
+  "opt_out"
+ ],
+ "v05-1122": [
+  "opt_out"
+ ],
+ "v05-1189": [
+  "opt_out"
+ ],
+ "v05-1204": [
+  "opt_out"
+ ]
+}

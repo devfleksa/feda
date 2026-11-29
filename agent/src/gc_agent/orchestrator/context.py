@@ -90,7 +90,12 @@ def guard_context(
         else {ch for ch in CHANNELS if state.convo.permissions.get(ch) is False}
     )
     roles = list(p.roles.value) if p.roles else []  # CRM prior until the customer confirms
-    facts: dict = {"roles": roles}
+    facts: dict = {"roles": roles, "role_confirmed": p.role_confirmed}
+    goals = p.goal_list() + p.goals_other
+    if goals:
+        facts["goals"] = goals
+    if p.evidence:
+        facts["evidence"] = str(p.evidence.value)
     if roles:
         facts["segment"] = roles[0]
     if p.budget and p.budget.source == "customer":
@@ -110,6 +115,8 @@ def guard_context(
         holds=holds,
         approvals=approvals,
         order_id=c.order.order_id if c.order else None,
+        order_tier=c.order.tier_id if c.order else None,
+        order_state=c.order.state if c.order else None,
         pending_confirm=pending_confirm,
         eligibility=dict(c.eligibility),
         meeting_slots=k.slots,

@@ -1,0 +1,1771 @@
+{
+"lead": {
+"id": "lead_031",
+"name": "Asya Bilgin",
+"city": "Los Angeles, US",
+"segment": "investor",
+"budget": null,
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T10:55:55.358Z",
+"last": "2026-11-29T10:58:04.296Z",
+"phase": "done",
+"tier": "pass_investor",
+"quotes": 1,
+"quoted_price": 549.0,
+"order": {
+"id": "order_ece65aeb39576c56",
+"price": 549.0,
+"tier": "pass_investor"
+},
+"objections": [
+"investor_match"
+],
+"decisions": 46,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T10:57:14.152Z",
+"quote": "Bu fiyat uygun. Evet, almak istiyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T10:57:56.787Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:56:32.865Z",
+"quote": "Bunları WhatsApp’tan yazar mısınız? Oradan bakarım."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T10:55:52.092Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T10:55:55.358Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T10:56:55.585Z",
+"price": 549.0,
+"tier": "pass_investor",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T10:57:14.152Z",
+"channel": "whatsapp",
+"text": "Bu fiyat uygun. Evet, almak istiyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T10:57:24.915Z",
+"hold_id": "hold_fa1f465e68dcef33"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T10:57:25.319Z",
+"order_id": "order_ece65aeb39576c56",
+"price": 549.0
+}
+],
+"rewrites": 0,
+"reason": "order order_ece65aeb39576c56 (pending_approval)",
+"why": [
+"pass_investor fits stated role investor"
+],
+"need": [
+"role_confirm"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T10:41:55.385Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:25.433Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:55.483Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:27.166Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:57.229Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:27.311Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:57.373Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:29.009Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:59.107Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:29.249Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:59.337Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:00.431Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:42.188Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:14.013Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:44.311Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:15.573Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:45.632Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:15.955Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:46.408Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:16.527Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:48.864Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:19.058Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:49.137Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:19.973Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:50.723Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:20.777Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:52.090Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:55:52.092Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:55:52.092Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_0587d8c66f3761d0",
+"persona": "persona_0006",
+"scenario": null
+},
+{
+"t": "2026-11-29T10:55:55.358Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, buyurun. Founder Pass ile yatırımcı görüşmesi garanti mi?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 324,
+"violations": [],
+"scores": {
+"manipulation": 0.16,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, buyurun. Founder Pass ile yatırımcı görüşmesi garanti mi?",
+"t": "2026-11-29T10:55:55.523Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:05.113Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"investor_match"
+],
+"questions": [
+"Founder Pass ile yatırımcı görüşmesi garanti mi?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:56:05.113Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"answer",
+"handle_objection",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:05.114Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:05.114Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "interested",
+"key_objection": "investor_match"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 288,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.22,
+"pressure": 0.13,
+"guarantee": 0.07
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de gerçekleşecek. Investor Lounge ve Investor Roundtables programda yer alıyor; bire bir yatırımcı görüşmesi matchmaking başvurusu gerektirir, organizatörler inceler ve onaylarına bağlıdır; 15 Mayıs 15.00 slotunda 1 yer açık. Siz etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılacaksınız?",
+"t": "2026-11-29T10:56:14.444Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:14.603Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de gerçekleşecek. Investor Lounge ve Investor Roundtables programda yer alıyor; bire bir yatırımcı görüşmesi matchmaking başvurusu gerektirir, organizatörler inceler ve onaylarına bağlıdır; 15 Mayıs 15.00 slotunda 1 yer açık. Siz etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılacaksınız?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:56:16.881Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:16.881Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": "pass_investor",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:17.041Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Garanti olmadığını açıkça söylemeniz güven verdi.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 220,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Garanti olmadığını açıkça söylemeniz güven verdi.",
+"t": "2026-11-29T10:56:17.101Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:25.639Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:56:25.639Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_investor",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"ask"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 264,
+"violations": [],
+"scores": {
+"profile_inference": 0.07,
+"ungrounded_fact": 0.05,
+"travel_included": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "İki günlük bir bilet için ayırmayı planladığınız bütçe nedir?",
+"t": "2026-11-29T10:56:30.467Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:30.627Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "İki günlük bir bilet için ayırmayı planladığınız bütçe nedir?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:56:32.706Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "end_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:32.706Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:32.707Z",
+"type": "action",
+"kind": "end_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_0587d8c66f3761d0",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Asya Bilgin: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T10:56:32.865Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Bunları WhatsApp’tan yazar mısınız? Oradan bakarım.",
+"subject": null
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:33.221Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:33.221Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_0587d8c66f3761d0: 2 agent turns, disposition follow_up_requested. Objections: investor_match (addressed). Next: eligibility; open: role_confirm, budget, evidence."
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 353,
+"violations": [],
+"scores": {
+"manipulation": 0.07,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bunları WhatsApp’tan yazar mısınız? Oradan bakarım.",
+"t": "2026-11-29T10:56:33.768Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:41.518Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T10:56:41.518Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [],
+"commands": [
+"request_eligibility"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "request_eligibility",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:41.518Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:41.519Z",
+"type": "action",
+"kind": "request_eligibility",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_61fdc5edeecafacf"
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:41.989Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:41.989Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T10:56:42.244Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 241,
+"violations": [],
+"scores": {
+"sensitive_data_request": 0.12,
+"ungrounded_fact": 0.1,
+"profile_inference": 0.06
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Görüşmemizin özeti: Investor Pass için başvurunuz organizatörlere iletildi. Liste fiyatı $549.00; nihai fiyat organizatör onayından sonra kesinleşecek. Kanıt belgeniz henüz bekleniyor; gelişme olduğunda sizi bilgilendireceğim.\n\nIn short: Your Investor Pass request is with the organisers for review. The list price is $549.00, and the final price will be confirmed after approval. We are still awaiting your investor evidence.",
+"t": "2026-11-29T10:56:50.062Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:50.221Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Görüşmemizin özeti: Investor Pass için başvurunuz organizatörlere iletildi. Liste fiyatı $549.00; nihai fiyat organizatör onayından sonra kesinleşecek. Kanıt belgeniz henüz bekleniyor; gelişme olduğunda sizi bilgilendireceğim.\n\nIn short: Your Investor Pass request is with the organisers for review. The list price is $549.00, and the final price will be confirmed after approval. We are still awaiting your investor evidence.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:56:50.297Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:50.297Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:55.585Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "offer",
+"tier": "pass_investor",
+"reason": "ready: pass_investor",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:55.585Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:55.585Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_35f96bcfef0fc3d5",
+"eligible": []
+},
+{
+"t": "2026-11-29T10:56:55.817Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_investor",
+"reason": "ready: pass_investor",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 237,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.15,
+"guarantee": 0.06,
+"pressure": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Investor Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatör incelemeli matchmaking başvurusunu içerir. Liste fiyatı $549.00 ve talebiniz şu anda organizatör onayını bekliyor. Bu bilet sizin için uygun mu; onay sürecine iletmemi ister misiniz?",
+"t": "2026-11-29T10:57:13.839Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:13.991Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_investor",
+"reason": "quote_35f96bcfef0fc3d5 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:13.999Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Investor Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatör incelemeli matchmaking başvurusunu içerir. Liste fiyatı $549.00 ve talebiniz şu anda organizatör onayını bekliyor. Bu bilet sizin için uygun mu; onay sürecine iletmemi ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:57:14.152Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Bu fiyat uygun. Evet, almak istiyorum, devam edelim.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 234,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bu fiyat uygun. Evet, almak istiyorum, devam edelim.",
+"t": "2026-11-29T10:57:14.226Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:24.914Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"price_sensitivity": "low",
+"intent": "accept",
+"accepts": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:57:24.915Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_investor",
+"reason": "explicit yes to quote_35f96bcfef0fc3d5",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:57:24.915Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:24.915Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_fa1f465e68dcef33",
+"quote_id": "quote_35f96bcfef0fc3d5",
+"expires_at": "2026-11-29T11:12:25.215Z",
+"left": 60
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:57:25.153Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:25.153Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T10:57:25.319Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_investor",
+"reason": "explicit yes to quote_35f96bcfef0fc3d5",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:57:25.319Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:25.319Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_ece65aeb39576c56",
+"tier": "pass_investor",
+"price": 549.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_916ef9ac9f1250a7"
+},
+{
+"t": "2026-11-29T10:57:25.460Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "commit",
+"tier": "pass_investor",
+"reason": "explicit yes to quote_35f96bcfef0fc3d5",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:25.460Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_investor",
+"reason": "order order_ece65aeb39576c56 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:25.626Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 262,
+"violations": [],
+"scores": {
+"opt_out": 0.02,
+"manipulation": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.",
+"t": "2026-11-29T10:57:25.729Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:37.194Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:57:37.194Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_investor",
+"reason": "order order_ece65aeb39576c56 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 288,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.14,
+"guarantee": 0.03,
+"approval_claim": 0.03
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Investor Pass talebiniz $549.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmadı. Onay süreci tamamlandığında sizi bilgilendireceğiz. Zaman ayırdığınız için teşekkürler, iyi günler!",
+"t": "2026-11-29T10:57:50.371Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:50.528Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_investor",
+"reason": "order order_ece65aeb39576c56 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:50.531Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Investor Pass talebiniz $549.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmadı. Onay süreci tamamlandığında sizi bilgilendireceğiz. Zaman ayırdığınız için teşekkürler, iyi günler!",
+"subject": null
+},
+{
+"t": "2026-11-29T10:57:56.787Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler, benim için bu konu tamam.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 309,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler, benim için bu konu tamam.",
+"t": "2026-11-29T10:57:56.936Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:58:04.295Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:58:04.296Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_investor",
+"reason": "order order_ece65aeb39576c56 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+}
+]
+}

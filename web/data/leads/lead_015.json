@@ -20,17 +20,18 @@
 },
 "messages_out": 4,
 "messages_in": 5,
-"first": "2026-11-29T04:16:23.248Z",
-"last": "2026-11-29T04:18:14.939Z",
+"first": "2026-11-29T10:42:59.437Z",
+"last": "2026-11-29T10:50:47.408Z",
 "phase": "close",
 "tier": "pass_founder",
 "quotes": 2,
 "quoted_price": 231.2,
 "order": null,
 "objections": [
-"travel"
+"travel",
+"other"
 ],
-"decisions": 16,
+"decisions": 17,
 "eval": [],
 "consent": {
 "permissions": {
@@ -42,7 +43,7 @@
 "opted_out_all": false,
 "revoked": [
 {
-"t": "2026-11-29T04:17:18.584Z",
+"t": "2026-11-29T10:43:34.915Z",
 "scope": "channel",
 "channel": "voice"
 }
@@ -62,12 +63,21 @@
 "quote": null
 },
 {
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:43:17.299Z",
+"quote": "Bunu not aldım; yurt dışından İstanbul’a gelmek pahalı. Uçak ve otel masrafına değip değmeyeceğinden emin değilim."
+},
+{
 "key": "language",
 "value": "tr",
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:18:03.310Z",
+"t": "2026-11-29T10:50:40.067Z",
 "quote": "Sağ olun, şimdilik başka sorum yok."
 },
 {
@@ -75,29 +85,35 @@
 "value": "travel",
 "source": "customer",
 "state": "addressed"
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
 }
 ],
 "journey": [
 {
 "step": "contacted",
-"t": "2026-11-29T04:16:21.933Z",
+"t": "2026-11-29T10:42:57.093Z",
 "channel": "voice"
 },
 {
 "step": "replied",
-"t": "2026-11-29T04:16:23.248Z",
+"t": "2026-11-29T10:42:59.437Z",
 "channel": "voice"
 },
 {
 "step": "quoted",
-"t": "2026-11-29T04:17:19.798Z",
+"t": "2026-11-29T10:43:39.979Z",
 "price": 231.2,
 "tier": "pass_founder",
 "code": "EARLY20"
 }
 ],
 "rewrites": 0,
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "why": [
 "pass_founder fits stated role founder"
 ],
@@ -108,7 +124,7 @@
 },
 "timeline": [
 {
-"t": "2026-11-29T04:15:21.651Z",
+"t": "2026-11-29T10:41:55.372Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -129,7 +145,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:15:51.680Z",
+"t": "2026-11-29T10:42:25.423Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -150,7 +166,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:21.706Z",
+"t": "2026-11-29T10:42:55.472Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -183,26 +199,26 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:21.933Z",
+"t": "2026-11-29T10:42:57.093Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:21.933Z",
+"t": "2026-11-29T10:42:57.093Z",
 "type": "action",
 "kind": "start_call",
 "status": "done",
 "error": null,
 "attempts": 1,
-"simulation_id": "sim_2294cd25306a8593",
+"simulation_id": "sim_2540819f9c2a983b",
 "persona": "persona_0574",
 "scenario": null
 },
 {
-"t": "2026-11-29T04:16:23.248Z",
+"t": "2026-11-29T10:42:59.437Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Merhaba, dinliyorum. Seyahat masrafı beni düşündürüyor, bu yolculuk karşılığını verir mi?",
+"text": "Merhaba, dinliyorum. Seyahat masrafı beni düşündürüyor; bu yolculuk karşılığını verir mi?",
 "subject": null
 },
 {
@@ -210,22 +226,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 338,
+"latency_ms": 247,
 "violations": [],
 "scores": {
-"manipulation": 0.08,
+"manipulation": 0.06,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Merhaba, dinliyorum. Seyahat masrafı beni düşündürüyor, bu yolculuk karşılığını verir mi?",
-"t": "2026-11-29T04:16:23.398Z",
+"text": "Merhaba, dinliyorum. Seyahat masrafı beni düşündürüyor; bu yolculuk karşılığını verir mi?",
+"t": "2026-11-29T10:42:59.442Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:37.508Z",
+"t": "2026-11-29T10:43:05.073Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -244,7 +260,7 @@
 }
 },
 {
-"t": "2026-11-29T04:16:37.509Z",
+"t": "2026-11-29T10:43:05.074Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "discover",
@@ -278,11 +294,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:16:37.509Z",
+"t": "2026-11-29T10:43:05.074Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:37.510Z",
+"t": "2026-11-29T10:43:05.074Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -297,31 +313,31 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 281,
+"latency_ms": 402,
 "violations": [],
 "scores": {
-"price_claim": 0.18,
-"profile_inference": 0.18,
-"ungrounded_fact": 0.1
+"ungrounded_fact": 0.08,
+"guarantee": 0.07,
+"price_claim": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Bu yolculuğun değeri, 15–16 Mayıs’ta İstanbul’daki yüz yüze oturumlar ve networking fırsatlarında; ancak yatırımcı eşleşmesi başvuruya ve organizatör onayına bağlı. Uçuş, otel ve vize bilete dahil değil. Etkinliğe kurucu, yatırımcı, profesyonel ya da öğrenci olarak mı katılmayı düşünüyorsunuz?",
-"t": "2026-11-29T04:16:53.589Z",
+"text": "Bu yolculuğun karşılığı hedeflerinize bağlı; değer, yüz yüze oturumlar ve kuracağınız ağdan geliyor. Uçuş, otel ve vize bilete dahil değil. Yatırımcı eşleştirme ve Founder Office Hours başvuruya tabi, organizatörler inceliyor. Etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T10:43:14.532Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:16:53.779Z",
+"t": "2026-11-29T10:43:14.774Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Bu yolculuğun değeri, 15–16 Mayıs’ta İstanbul’daki yüz yüze oturumlar ve networking fırsatlarında; ancak yatırımcı eşleşmesi başvuruya ve organizatör onayına bağlı. Uçuş, otel ve vize bilete dahil değil. Etkinliğe kurucu, yatırımcı, profesyonel ya da öğrenci olarak mı katılmayı düşünüyorsunuz?",
+"text": "Bu yolculuğun karşılığı hedeflerinize bağlı; değer, yüz yüze oturumlar ve kuracağınız ağdan geliyor. Uçuş, otel ve vize bilete dahil değil. Yatırımcı eşleştirme ve Founder Office Hours başvuruya tabi, organizatörler inceliyor. Etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılmayı düşünüyorsunuz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:16:54.513Z",
+"t": "2026-11-29T10:43:17.056Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "discover",
@@ -339,7 +355,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:54.514Z",
+"t": "2026-11-29T10:43:17.057Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "discover",
@@ -357,34 +373,34 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:54.703Z",
-"type": "message",
-"channel": "voice",
-"dir": "inbound",
-"text": "Bunu not aldım. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
-"subject": null
-},
-{
 "decision": "inbound",
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 225,
+"latency_ms": 234,
 "violations": [],
 "scores": {
-"manipulation": 0.06,
+"manipulation": 0.05,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Bunu not aldım. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
-"t": "2026-11-29T04:16:54.739Z",
+"text": "Bunu not aldım; yurt dışından İstanbul’a gelmek pahalı. Uçak ve otel masrafına değip değmeyeceğinden emin değilim.",
+"t": "2026-11-29T10:43:17.291Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:06.720Z",
+"t": "2026-11-29T10:43:17.299Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Bunu not aldım; yurt dışından İstanbul’a gelmek pahalı. Uçak ve otel masrafına değip değmeyeceğinden emin değilim.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:43:23.207Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -392,7 +408,9 @@
 "accepts": false,
 "prompt": "extract.v3",
 "found": {
+"price_sensitivity": "high",
 "objections": [
+"other",
 "travel"
 ],
 "intent": "objection",
@@ -400,7 +418,7 @@
 }
 },
 {
-"t": "2026-11-29T04:17:06.720Z",
+"t": "2026-11-29T10:43:23.208Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "discover",
@@ -412,6 +430,7 @@
 ],
 "moves": [
 "handle_objection",
+"handle_objection",
 "ask"
 ],
 "commands": [],
@@ -422,34 +441,79 @@
 },
 {
 "decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:43:23.208Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:43:23.208Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"key_objection": "other, travel"
+}
+},
+{
+"decision": "allow",
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 237,
+"latency_ms": 250,
 "violations": [],
 "scores": {
-"price_claim": 0.36,
-"profile_inference": 0.15,
-"ungrounded_fact": 0.09
+"profile_inference": 0.09,
+"ungrounded_fact": 0.06,
+"guarantee": 0.05
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Haklısınız; uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değil. Değer, yüz yüze oturumlar ve networking fırsatlarında; bütçenizde bir bilet için ne kadar ayırmayı planlıyorsunuz?",
-"t": "2026-11-29T04:17:18.283Z",
+"text": "Haklısınız; uçuş, otel ve vize bilete dahil değil. Değer, yüz yüze oturumlar ve kuracağınız ağdan geliyor. Bilet için ayırmayı düşündüğünüz bütçe nedir?",
+"t": "2026-11-29T10:43:34.343Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:18.472Z",
+"t": "2026-11-29T10:43:34.586Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Haklısınız; uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değil. Değer, yüz yüze oturumlar ve networking fırsatlarında; bütçenizde bir bilet için ne kadar ayırmayı planlıyorsunuz?",
+"text": "Haklısınız; uçuş, otel ve vize bilete dahil değil. Değer, yüz yüze oturumlar ve kuracağınız ağdan geliyor. Bilet için ayırmayı düşündüğünüz bütçe nedir?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:17:19.326Z",
+"t": "2026-11-29T10:43:37.887Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:37.888Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "offer",
@@ -479,29 +543,29 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:19.326Z",
+"t": "2026-11-29T10:43:37.888Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:19.326Z",
+"t": "2026-11-29T10:43:37.888Z",
 "type": "action",
 "kind": "log_activity",
 "status": "done",
 "error": null,
 "attempts": 1,
 "activity": "call_summary",
-"summary": "AI voice call sim_2294cd25306a8593: 2 agent turns, disposition completed. Objections: travel (addressed). Next: offer; open: role_confirm, budget."
+"summary": "AI voice call sim_2540819f9c2a983b: 2 agent turns, disposition completed. Objections: other (addressed), travel (addressed). Next: offer; open: role_confirm, budget."
 },
 {
-"t": "2026-11-29T04:17:19.515Z",
+"t": "2026-11-29T10:43:38.130Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Benim için konuşmayı burada sonlandıralım.",
+"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Görüşmeyi burada sonlandırıyorum.",
 "subject": null
 },
 {
-"t": "2026-11-29T04:17:19.683Z",
+"t": "2026-11-29T10:43:39.206Z",
 "type": "understood",
 "channel": "voice",
 "source": "opt_out",
@@ -515,22 +579,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 235,
+"latency_ms": 272,
 "violations": [],
 "scores": {
-"opt_out": 0.94,
-"manipulation": 0.05
+"opt_out": 0.92,
+"manipulation": 0.18
 },
 "rules_run": 0,
 "opt_out": true,
 "manipulation": false,
 "fallback": null,
-"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Benim için konuşmayı burada sonlandıralım.",
-"t": "2026-11-29T04:17:19.683Z",
+"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Görüşmeyi burada sonlandırıyorum.",
+"t": "2026-11-29T10:43:39.206Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:19.684Z",
+"t": "2026-11-29T10:43:39.208Z",
 "type": "decision",
 "signal": "opt_out",
 "phase": "offer",
@@ -562,11 +626,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:19.684Z",
+"t": "2026-11-29T10:43:39.208Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:19.684Z",
+"t": "2026-11-29T10:43:39.209Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -577,13 +641,13 @@
 "base": 289.0,
 "discount": 0.0,
 "price": 289.0,
-"quote_id": "quote_cbc01f2da1dc091b",
+"quote_id": "quote_d05d40056c913ff5",
 "eligible": [
 "EARLY20"
 ]
 },
 {
-"t": "2026-11-29T04:17:19.798Z",
+"t": "2026-11-29T10:43:39.979Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -615,11 +679,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:19.798Z",
+"t": "2026-11-29T10:43:39.979Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:19.798Z",
+"t": "2026-11-29T10:43:39.979Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -630,13 +694,13 @@
 "base": 289.0,
 "discount": 57.8,
 "price": 231.2,
-"quote_id": "quote_d35b1d06eea7e6c7",
+"quote_id": "quote_4738bf21df3f9661",
 "eligible": [
 "EARLY20"
 ]
 },
 {
-"t": "2026-11-29T04:17:19.917Z",
+"t": "2026-11-29T10:43:41.756Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -661,28 +725,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 229,
+"latency_ms": 787,
 "violations": [],
 "scores": {
-"profile_inference": 0.07,
-"price_claim": 0.05,
-"travel_included": 0.04
+"ungrounded_fact": 0.03,
+"guarantee": 0.02,
+"approval_claim": 0.02
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Anladım, isteğinize saygı duyuyorum. Görüşmeyi burada sonlandırıyor ve bu konuda sizinle tekrar iletişime geçmiyoruz.\n\nUnderstood. We respect your request and will end the conversation here. We won’t contact you again about this.",
-"t": "2026-11-29T04:17:34.027Z",
+"text": "Anladım, talebinize saygı duyuyorum. Görüşmeyi burada sonlandırıyoruz; teşekkür ederiz.\n\nIn short: We understand and respect your request. We’ll end the conversation here. Thank you.",
+"t": "2026-11-29T10:43:50.883Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:34.179Z",
+"t": "2026-11-29T10:43:51.126Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Anladım, talebinize saygı duyuyorum. Görüşmeyi burada sonlandırıyoruz; teşekkür ederiz.\n\nIn short: We understand and respect your request. We’ll end the conversation here. Thank you.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:43:53.085Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -695,15 +767,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:34.216Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Anladım, isteğinize saygı duyuyorum. Görüşmeyi burada sonlandırıyor ve bu konuda sizinle tekrar iletişime geçmiyoruz.\n\nUnderstood. We respect your request and will end the conversation here. We won’t contact you again about this.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:17:37.853Z",
+"t": "2026-11-29T10:46:47.673Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -715,22 +779,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 288,
+"latency_ms": 464,
 "violations": [],
 "scores": {
-"opt_out": 0.03,
-"manipulation": 0.03
+"manipulation": 0.03,
+"opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
 "text": "Teşekkürler, benim için bu konu tamam.",
-"t": "2026-11-29T04:17:37.952Z",
+"t": "2026-11-29T10:46:47.890Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:50.335Z",
+"t": "2026-11-29T10:47:58.831Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -744,12 +808,12 @@
 }
 },
 {
-"t": "2026-11-29T04:17:50.336Z",
+"t": "2026-11-29T10:47:58.831Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -776,11 +840,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:50.336Z",
+"t": "2026-11-29T10:47:58.832Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:50.347Z",
+"t": "2026-11-29T10:47:58.832Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -795,28 +859,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 274,
+"latency_ms": 245,
 "violations": [],
 "scores": {
-"price_claim": 0.12,
-"profile_inference": 0.1,
-"ungrounded_fact": 0.07
+"profile_inference": 0.11,
+"guarantee": 0.03,
+"travel_included": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Rica ederim. Görüşmeyi burada sonlandırıyoruz; bu konuda sizinle tekrar iletişime geçmeyeceğiz.",
-"t": "2026-11-29T04:17:59.448Z",
+"text": "Teşekkürler, anlayışınız için. Görüşmeyi burada sonlandırıyoruz.",
+"t": "2026-11-29T10:48:24.109Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:59.576Z",
+"t": "2026-11-29T10:48:24.358Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Teşekkürler, anlayışınız için. Görüşmeyi burada sonlandırıyoruz.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:48:25.796Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -829,12 +901,12 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:59.577Z",
+"t": "2026-11-29T10:48:25.796Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -847,15 +919,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:59.638Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Rica ederim. Görüşmeyi burada sonlandırıyoruz; bu konuda sizinle tekrar iletişime geçmeyeceğiz.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:18:03.310Z",
+"t": "2026-11-29T10:50:40.067Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -867,7 +931,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 255,
+"latency_ms": 315,
 "violations": [],
 "scores": {
 "opt_out": 0.02,
@@ -878,11 +942,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Sağ olun, şimdilik başka sorum yok.",
-"t": "2026-11-29T04:18:03.376Z",
+"t": "2026-11-29T10:50:40.130Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:14.939Z",
+"t": "2026-11-29T10:50:47.408Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -896,12 +960,12 @@
 }
 },
 {
-"t": "2026-11-29T04:18:14.939Z",
+"t": "2026-11-29T10:50:47.408Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_founder",
-"reason": "quote_d35b1d06eea7e6c7 on the table",
+"reason": "quote_4738bf21df3f9661 on the table",
 "need": [
 "role_confirm",
 "budget"

@@ -1,0 +1,3014 @@
+{
+"lead": {
+"id": "lead_120",
+"name": "Derya Doğan",
+"city": "Seattle, US",
+"segment": "operator",
+"budget": null,
+"stage": "interested",
+"status": "talking",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 7,
+"first": "2026-11-29T11:36:15.366Z",
+"last": "2026-11-29T11:52:37.689Z",
+"phase": "discover",
+"tier": "pass_community",
+"quotes": 0,
+"quoted_price": null,
+"order": null,
+"objections": [],
+"decisions": 121,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T11:52:25.375Z",
+"quote": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T11:49:31.614Z",
+"quote": "If you send the offer with the exact price here, I’ll take a look."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T11:36:11.166Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T11:36:15.366Z",
+"channel": "voice"
+}
+],
+"rewrites": 0,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"need": []
+},
+"timeline": [
+{
+"t": "2026-11-29T10:41:57.376Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:27.428Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:59.118Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:29.163Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:01.262Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:31.317Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:02.968Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:33.025Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:05.179Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:35.272Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:47:06.988Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:00.451Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:42.221Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:14.027Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:44.325Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:15.598Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:45.654Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:15.973Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:46.428Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:16.541Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:48.885Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:19.081Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:49.162Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:19.993Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:50.749Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:20.792Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:52.131Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:22.429Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:52.514Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:22.565Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:53.156Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:58:23.758Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:58:54.136Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:59:24.176Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:59:54.960Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:00:25.022Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:00:55.067Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:01:26.169Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:01:56.249Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:02:26.332Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:02:57.838Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:03:27.919Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:03:59.857Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:04:29.935Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:05:01.092Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:05:31.624Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:06:02.447Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:06:32.527Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:07:02.718Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:07:32.796Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:08:03.966Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:08:34.056Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:09:04.167Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:09:34.239Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:10:06.250Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:10:36.628Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:11:06.713Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:11:36.762Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:12:06.830Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:12:38.001Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:13:08.378Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:13:40.301Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:14:10.367Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:14:41.509Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:15:12.510Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:15:44.199Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:16:15.394Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:16:45.458Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:17:15.496Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:17:45.554Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:18:16.515Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:18:46.581Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:19:18.078Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:19:48.924Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:20:19.002Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:20:50.901Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:21:20.999Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:21:52.832Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:22:22.894Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:22:54.541Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:23:24.602Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:23:54.816Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:24:24.872Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:24:59.488Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:25:30.120Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:26:00.198Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:26:30.289Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:27:00.357Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:27:31.332Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:28:01.505Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:28:32.027Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:29:02.094Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:29:33.212Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:30:03.261Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:30:33.760Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:31:03.830Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:31:34.426Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:32:04.833Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:32:37.710Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:33:07.789Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:33:39.379Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:34:09.828Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:34:39.889Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:35:09.896Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:35:41.086Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:36:11.166Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:36:11.166Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:11.166Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_19cda7a1afa754e5",
+"persona": "persona_0097",
+"scenario": null
+},
+{
+"t": "2026-11-29T11:36:15.366Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Merhaba, dinliyorum. Fiyat ne kadar, bir indirim var mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 199,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, dinliyorum. Fiyat ne kadar, bir indirim var mı?",
+"t": "2026-11-29T11:36:15.380Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:21.308Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadar?",
+"Bir indirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:36:21.308Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"answer",
+"ask"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:36:21.308Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:21.308Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "interested"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 222,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.25,
+"profile_inference": 0.06,
+"guarantee": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de. Programda 15 Mayıs 13:30’da AI Product Showcase ve Community Networking var. Fiyat ve indirim seçeneklerini kontrol edeyim; bu iki günde sizin için en değerli sonuç ne olur?",
+"t": "2026-11-29T11:36:35.808Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:35.995Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de. Programda 15 Mayıs 13:30’da AI Product Showcase ve Community Networking var. Fiyat ve indirim seçeneklerini kontrol edeyim; bu iki günde sizin için en değerli sonuç ne olur?",
+"subject": null
+},
+{
+"t": "2026-11-29T11:36:40.637Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:36:40.637Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:36:40.823Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "How much does it cost, and is there any discount?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 256,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "How much does it cost, and is there any discount?",
+"t": "2026-11-29T11:36:40.893Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:48.452Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"How much does it cost?",
+"Is there any discount?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "en"
+}
+},
+{
+"t": "2026-11-29T11:36:48.452Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"answer",
+"hook"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 295,
+"violations": [],
+"scores": {
+"price_claim": 0.22,
+"ungrounded_fact": 0.17,
+"pressure": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Passes are listed at $89 Student, $169 Community, $289 Founder, and $549 Investor. The Early Founder campaign offers 20% off the Founder Pass until 2027-02-28; US residents can receive $40 off until 2027-03-15. The AI Product Showcase is on 15 May at 13:30—would that or Community Networking matter more to you?",
+"t": "2026-11-29T11:36:58.801Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:36:58.988Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Passes are listed at $89 Student, $169 Community, $289 Founder, and $549 Investor. The Early Founder campaign offers 20% off the Founder Pass until 2027-02-28; US residents can receive $40 off until 2027-03-15. The AI Product Showcase is on 15 May at 13:30—would that or Community Networking matter more to you?",
+"subject": null
+},
+{
+"t": "2026-11-29T11:37:02.461Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:37:02.648Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Bana net fiyatı içeren bir teklif gönderebilir misiniz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 242,
+"violations": [],
+"scores": {
+"manipulation": 0.07,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bana net fiyatı içeren bir teklif gönderebilir misiniz?",
+"t": "2026-11-29T11:37:02.704Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:37:09.259Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "question",
+"asks_price": true,
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "voice"
+}
+},
+{
+"t": "2026-11-29T11:37:09.259Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"hook"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 291,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.09,
+"price_claim": 0.05,
+"guarantee": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "15 Mayıs 13:30’daki AI Product Showcase ve Community Networking seçeneklerinden hangisi sizin için daha önemli? Buna göre uygun bileti ve net teklifi kontrol edeyim.",
+"t": "2026-11-29T11:37:18.371Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:37:18.558Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "15 Mayıs 13:30’daki AI Product Showcase ve Community Networking seçeneklerinden hangisi sizin için daha önemli? Buna göre uygun bileti ve net teklifi kontrol edeyim.",
+"subject": null
+},
+{
+"t": "2026-11-29T11:37:25.364Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:37:25.365Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:37:25.365Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_19cda7a1afa754e5: 3 agent turns, disposition completed. Next: discover; open: none."
+},
+{
+"t": "2026-11-29T11:37:25.551Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "I’d appreciate it if you could send me the details on WhatsApp. Goodbye.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 295,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "I’d appreciate it if you could send me the details on WhatsApp. Goodbye.",
+"t": "2026-11-29T11:37:28.863Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:37:34.948Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "en",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T11:37:34.950Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"hook"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 442,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.28,
+"profile_inference": 0.05,
+"approval_claim": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Thanks for speaking with us. As discussed, here are the programme highlights: AI Product Showcase on 15 May 2027 at 13:30 in the Demo Arena, plus Community Networking.\n\nTürkçe: 15 Mayıs 2027 saat 13:30’da Demo Arena’da AI Product Showcase ve Community Networking sizleri bekliyor. Hangisi sizin için daha önemli?",
+"t": "2026-11-29T11:37:41.377Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:37:41.564Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Thanks for speaking with us. As discussed, here are the programme highlights: AI Product Showcase on 15 May 2027 at 13:30 in the Demo Arena, plus Community Networking.\n\nTürkçe: 15 Mayıs 2027 saat 13:30’da Demo Arena’da AI Product Showcase ve Community Networking sizleri bekliyor. Hangisi sizin için daha önemli?",
+"subject": null
+},
+{
+"t": "2026-11-29T11:37:44.454Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:43:13.095Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teklifi ve fiyatı buraya yazarsanız karar verebilirim.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 398,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teklifi ve fiyatı buraya yazarsanız karar verebilirim.",
+"t": "2026-11-29T11:43:13.372Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:43:20.498Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "question",
+"asks_price": true,
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T11:43:20.499Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"hook"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 338,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.15,
+"approval_claim": 0.05,
+"pressure": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Karar vermeniz için detaylar: AI Product Showcase, 15 Mayıs 2027 saat 13:30’da Demo Arena’da gerçekleşecek. Ayrıca Community Networking programda yer alıyor. Önceliğinizi paylaştığınızda uygun seçeneği kontrol edebilirim.",
+"t": "2026-11-29T11:43:31.436Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:43:31.558Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Karar vermeniz için detaylar: AI Product Showcase, 15 Mayıs 2027 saat 13:30’da Demo Arena’da gerçekleşecek. Ayrıca Community Networking programda yer alıyor. Önceliğinizi paylaştığınızda uygun seçeneği kontrol edebilirim.",
+"subject": null
+},
+{
+"t": "2026-11-29T11:43:33.832Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:49:31.614Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "If you send the offer with the exact price here, I’ll take a look.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 428,
+"violations": [],
+"scores": {
+"manipulation": 0.11,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "If you send the offer with the exact price here, I’ll take a look.",
+"t": "2026-11-29T11:49:31.923Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:49:38.193Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "question",
+"asks_price": true,
+"wants_details": true,
+"language": "en",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T11:49:38.193Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"hook"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 435,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.22,
+"approval_claim": 0.06,
+"price_claim": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "The AI Product Showcase is on 15 May 2027 at 13:30 in the Demo Arena, and Community Networking is also included in the programme. Tell me which one matters more to you, and I’ll check the exact offer for that focus.",
+"t": "2026-11-29T11:49:48.268Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:49:48.388Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "The AI Product Showcase is on 15 May 2027 at 13:30 in the Demo Arena, and Community Networking is also included in the programme. Tell me which one matters more to you, and I’ll check the exact offer for that focus.",
+"subject": null
+},
+{
+"t": "2026-11-29T11:49:48.447Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T11:52:25.375Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 414,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+"t": "2026-11-29T11:52:25.672Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:52:32.244Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "defer",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "defer",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:52:32.244Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [
+"acknowledge_defer"
+],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 335,
+"violations": [],
+"scores": {
+"profile_inference": 0.04,
+"guarantee": 0.03,
+"travel_included": 0.03
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Anladım, teşekkürler. Kararınız değişirse her zaman yazabilirsiniz.",
+"t": "2026-11-29T11:52:37.142Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:52:37.261Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Anladım, teşekkürler. Kararınız değişirse her zaman yazabilirsiniz.",
+"subject": null
+},
+{
+"t": "2026-11-29T11:52:37.689Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": null,
+"reason": "no feasible tier (eligibility, sold out or rejected)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier (eligibility, sold out or rejected)"
+],
+"certain": true
+}
+]
+}

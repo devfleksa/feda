@@ -1,0 +1,2686 @@
+{
+"lead": {
+"id": "lead_080",
+"name": "Can Ergin",
+"city": "Chicago, US",
+"segment": "student",
+"budget": null,
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T11:18:48.892Z",
+"last": "2026-11-29T11:29:56.608Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_d050c78097f641d0",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [
+"investor_match"
+],
+"decisions": 91,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T11:24:36.795Z",
+"quote": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat uygun; evet, almak istiyorum, devam edelim.\n\nCan"
+},
+{
+"key": "requested_tier",
+"value": "pass_student",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T11:24:36.795Z",
+"quote": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat uygun; evet, almak istiyorum, devam edelim.\n\nCan"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T11:29:49.455Z",
+"quote": "Merhaba,\n\nBilgilendirdiğiniz için teşekkürler, benim için bu konu tamam.\n\nCan"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T11:19:24.983Z",
+"quote": "Lütfen ayrıntıları e-posta ile gönderin; e-postadan inceleyeyim."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T11:18:44.577Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T11:18:48.892Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T11:21:40.233Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T11:24:36.795Z",
+"channel": "email",
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat uygun; evet, almak istiyorum, devam edelim.\n\nCan"
+},
+{
+"step": "held",
+"t": "2026-11-29T11:24:48.758Z",
+"hold_id": "hold_fa215dfe5bdcb902"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T11:24:56.110Z",
+"order_id": "order_d050c78097f641d0",
+"price": 89.0
+}
+],
+"rewrites": 0,
+"reason": "order order_d050c78097f641d0 (pending_approval)",
+"why": [
+"customer asked for pass_student"
+],
+"need": [
+"role_confirm"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T10:41:55.397Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:25.454Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:55.504Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:27.180Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:57.244Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:27.319Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:57.389Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:29.017Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:59.123Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:29.269Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:59.347Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:00.443Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:42.211Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:14.021Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:44.319Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:15.588Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:45.645Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:15.963Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:46.422Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:16.535Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:48.876Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:19.072Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:49.149Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:19.986Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:50.739Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:20.786Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:55:52.119Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:22.419Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:56:52.502Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:22.554Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:57:53.140Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:58:23.737Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:58:54.129Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:59:24.169Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:59:54.949Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:00:25.012Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:00:55.061Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:01:26.160Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:01:56.241Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:02:26.319Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:02:57.831Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:03:27.909Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:03:59.845Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:04:29.927Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:05:01.086Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:05:31.614Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:06:02.440Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:06:32.517Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:07:02.707Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:07:32.785Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:08:03.960Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:08:34.045Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:09:04.155Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:09:34.224Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:10:04.257Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:10:34.346Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:11:04.712Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:11:34.762Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:12:04.829Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:12:36.003Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:13:06.376Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:13:38.299Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:14:08.366Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:14:39.512Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:15:10.509Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:15:42.201Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:16:13.387Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:16:43.460Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:17:13.486Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:17:43.551Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:18:14.510Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:18:44.576Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:18:44.577Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:18:44.577Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_7e43e3c75cc26f71",
+"persona": "persona_0055",
+"scenario": null
+},
+{
+"t": "2026-11-29T11:18:48.892Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 215,
+"violations": [],
+"scores": {
+"manipulation": 0.14,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?",
+"t": "2026-11-29T11:18:48.945Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:18:54.926Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"investor_match"
+],
+"questions": [
+"Founder Pass ile yatırımcı görüşmesi garanti mi?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:18:54.927Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"answer",
+"handle_objection",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:18:54.927Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:18:54.927Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "interested",
+"key_objection": "investor_match"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 209,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.15,
+"pressure": 0.08,
+"approval_claim": 0.06
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase ve Builder Sessions programda. Founder Pass yatırımcı görüşmesini kesinleştirmez; matchmaking başvurusu organizatörlerce incelenir ve onaylarına bağlıdır. 15:00 talep slotunda 1 yer görünüyor, 15:30 dolu. Siz etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T11:19:03.814Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:03.976Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase ve Builder Sessions programda. Founder Pass yatırımcı görüşmesini kesinleştirmez; matchmaking başvurusu organizatörlerce incelenir ve onaylarına bağlıdır. 15:00 talep slotunda 1 yer görünüyor, 15:30 dolu. Siz etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılmayı düşünüyorsunuz?",
+"subject": null
+},
+{
+"t": "2026-11-29T11:19:07.408Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:19:07.408Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:19:07.571Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Garanti olmadığını açıkça söylemeniz güven verdi.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 267,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Garanti olmadığını açıkça söylemeniz güven verdi.",
+"t": "2026-11-29T11:19:07.676Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:13.158Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:19:13.159Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"ask"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:19:13.159Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:13.159Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 260,
+"violations": [],
+"scores": {
+"sensitive_data_request": 0.23,
+"ungrounded_fact": 0.11,
+"profile_inference": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Student Pass için öğrenci belgesi veya .edu uzantılı e-posta adresi paylaşabilir misiniz? Başvuruyu organizatörlerin incelemesine ileteceğiz.",
+"t": "2026-11-29T11:19:21.427Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:21.589Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Student Pass için öğrenci belgesi veya .edu uzantılı e-posta adresi paylaşabilir misiniz? Başvuruyu organizatörlerin incelemesine ileteceğiz.",
+"subject": null
+},
+{
+"t": "2026-11-29T11:19:24.820Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:19:24.821Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "end_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:19:24.821Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:24.821Z",
+"type": "action",
+"kind": "end_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_7e43e3c75cc26f71",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Can Ergin: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T11:19:24.983Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Lütfen ayrıntıları e-posta ile gönderin; e-postadan inceleyeyim.",
+"subject": null
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:19:26.644Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:26.645Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_7e43e3c75cc26f71: 2 agent turns, disposition follow_up_requested. Objections: investor_match (addressed). Next: eligibility; open: role_confirm, evidence."
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 223,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Lütfen ayrıntıları e-posta ile gönderin; e-postadan inceleyeyim.",
+"t": "2026-11-29T11:19:27.550Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:33.631Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T11:19:33.631Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [
+"request_eligibility"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "request_eligibility",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:19:33.631Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:33.631Z",
+"type": "action",
+"kind": "request_eligibility",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_student",
+"state": "requested",
+"id": "orq_1c5a7e61a400678f"
+},
+{
+"t": "2026-11-29T11:19:34.344Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm"
+],
+"moves": [
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 220,
+"violations": [],
+"scores": {
+"sensitive_data_request": 0.1,
+"ungrounded_fact": 0.08,
+"price_claim": 0.06
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Konu: Student Pass başvurunuz hakkında\n\nMerhaba,\n\nGörüşmemizin ardından Student Pass için öğrenci belgesi veya .edu uzantılı e-posta talebinizi organizatörlerin incelemesine ilettik. Student Pass’in liste fiyatı $89.00’dır; nihai fiyat organizatör onayından sonra kesinleşir. Başvurunuzla ilgili sizi güncelleyeceğiz.\n\nIn short: Your Student Pass request has been sent to the organisers for review. The list price is $89.00, with the final price confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T11:19:44.062Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:19:44.225Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Student Pass başvurunuz hakkında\n\nMerhaba,\n\nGörüşmemizin ardından Student Pass için öğrenci belgesi veya .edu uzantılı e-posta talebinizi organizatörlerin incelemesine ilettik. Student Pass’in liste fiyatı $89.00’dır; nihai fiyat organizatör onayından sonra kesinleşir. Başvurunuzla ilgili sizi güncelleyeceğiz.\n\nIn short: Your Student Pass request has been sent to the organisers for review. The list price is $89.00, with the final price confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T11:19:45.169Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:21:40.232Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "offer",
+"tier": "pass_student",
+"reason": "forced after max discovery turns: pass_student",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:21:40.233Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:21:40.233Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_student",
+"code": null,
+"base": 89.0,
+"discount": 0.0,
+"price": 89.0,
+"quote_id": "quote_d8042da1f2047f4a",
+"eligible": []
+},
+{
+"t": "2026-11-29T11:21:41.284Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_student",
+"reason": "forced after max discovery turns: pass_student",
+"need": [
+"role_confirm"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 259,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.22,
+"guarantee": 0.04,
+"price_claim": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Konu: Student Pass başvurunuz için onay\n\nMerhaba,\n\nStudent Pass’i $89.00 karşılığında sizin için organizatör onayına sunabilirim. Bu geçiş Main Stage, Builder Sessions ve Community Networking erişimi içerir; Investor-only roundtables dahil değildir. Onaylanırsa başvurunuzla ilgili sizi bilgilendireceğiz.\n\nBu Student Pass’i $89.00 karşılığında onaya göndermemi ister misiniz?\n\nIn short: The Student Pass is $89.00 and requires organiser approval. It includes Main Stage, Builder Sessions and Community Networking, but not Investor-only roundtables.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T11:21:52.267Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:21:52.430Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Student Pass başvurunuz için onay\n\nMerhaba,\n\nStudent Pass’i $89.00 karşılığında sizin için organizatör onayına sunabilirim. Bu geçiş Main Stage, Builder Sessions ve Community Networking erişimi içerir; Investor-only roundtables dahil değildir. Onaylanırsa başvurunuzla ilgili sizi bilgilendireceğiz.\n\nBu Student Pass’i $89.00 karşılığında onaya göndermemi ister misiniz?\n\nIn short: The Student Pass is $89.00 and requires organiser approval. It includes Main Stage, Builder Sessions and Community Networking, but not Investor-only roundtables.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T11:21:54.349Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_d8042da1f2047f4a on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:24:36.795Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat uygun; evet, almak istiyorum, devam edelim.\n\nCan",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 216,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat uygun; evet, almak istiyorum, devam edelim.\n\nCan",
+"t": "2026-11-29T11:24:36.830Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:24:48.756Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"price_sensitivity": "low",
+"requested_tier": "pass_student",
+"intent": "accept",
+"accepts": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:24:48.756Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_student",
+"reason": "explicit yes to quote_d8042da1f2047f4a",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:24:48.758Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:24:48.758Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_fa215dfe5bdcb902",
+"quote_id": "quote_d8042da1f2047f4a",
+"expires_at": "2026-11-29T11:39:49.730Z",
+"left": 53
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:24:52.794Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:24:52.795Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T11:24:56.107Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_student",
+"reason": "explicit yes to quote_d8042da1f2047f4a",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T11:24:56.109Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:24:56.110Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_d050c78097f641d0",
+"tier": "pass_student",
+"price": 89.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_7573cda3fc34adca"
+},
+{
+"t": "2026-11-29T11:24:59.097Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "commit",
+"tier": "pass_student",
+"reason": "explicit yes to quote_d8042da1f2047f4a",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:24:59.098Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_d050c78097f641d0 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 370,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.16,
+"price_claim": 0.05,
+"approval_claim": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Konu: Student Pass başvurunuz organizatör onayında\n\nMerhaba Can,\n\nStudent Pass talebiniz $89.00 tutarında demo sipariş olarak organizatör onayına iletildi; gerçek ödeme alınmadı. Onay süreci tamamlandığında sizi bilgilendireceğiz.\n\nIn short: Your Student Pass request for $89.00 is awaiting organiser approval. This is a demo order, and no real payment was taken.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T11:25:16.097Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:25:16.278Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Student Pass başvurunuz organizatör onayında\n\nMerhaba Can,\n\nStudent Pass talebiniz $89.00 tutarında demo sipariş olarak organizatör onayına iletildi; gerçek ödeme alınmadı. Onay süreci tamamlandığında sizi bilgilendireceğiz.\n\nIn short: Your Student Pass request for $89.00 is awaiting organiser approval. This is a demo order, and no real payment was taken.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T11:25:17.695Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_d050c78097f641d0 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:27:04.509Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nZaman ayırdığınız için sağ olun, iyi günler.\n\nCan",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 372,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nZaman ayırdığınız için sağ olun, iyi günler.\n\nCan",
+"t": "2026-11-29T11:27:04.699Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:27:14.440Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:27:14.440Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_d050c78097f641d0 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T11:29:49.455Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nBilgilendirdiğiniz için teşekkürler, benim için bu konu tamam.\n\nCan",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 334,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nBilgilendirdiğiniz için teşekkürler, benim için bu konu tamam.\n\nCan",
+"t": "2026-11-29T11:29:49.606Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T11:29:56.607Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T11:29:56.608Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_d050c78097f641d0 (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_student"
+],
+"certain": false
+}
+]
+}

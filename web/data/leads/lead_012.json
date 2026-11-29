@@ -20,8 +20,8 @@
 },
 "messages_out": 8,
 "messages_in": 9,
-"first": "2026-11-29T04:19:25.784Z",
-"last": "2026-11-29T04:24:11.125Z",
+"first": "2026-11-29T10:48:35.715Z",
+"last": "2026-11-29T10:55:44.931Z",
 "phase": "close",
 "tier": "pass_community",
 "quotes": 1,
@@ -31,7 +31,7 @@
 "travel",
 "price"
 ],
-"decisions": 30,
+"decisions": 34,
 "eval": [],
 "consent": {
 "permissions": {
@@ -53,8 +53,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:21:07.849Z",
-"quote": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+"t": "2026-11-29T10:48:35.715Z",
+"quote": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum ve bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi, emin değilim."
 },
 {
 "key": "budget",
@@ -62,8 +62,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:22:52.659Z",
-"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+"t": "2026-11-29T10:52:00.310Z",
+"quote": "Bu fiyat bütçemin üzerinde. Bütçem yaklaşık $100."
 },
 {
 "key": "price_sensitivity",
@@ -71,8 +71,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:22:52.659Z",
-"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+"t": "2026-11-29T10:52:00.310Z",
+"quote": "Bu fiyat bütçemin üzerinde. Bütçem yaklaşık $100."
 },
 {
 "key": "language",
@@ -80,7 +80,7 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:23:57.733Z",
+"t": "2026-11-29T10:55:39.332Z",
 "quote": "Teşekkürler, benim için bu konu tamam."
 },
 {
@@ -89,8 +89,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:21:25.989Z",
-"quote": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar."
+"t": "2026-11-29T10:50:15.134Z",
+"quote": "Anladım, teşekkür ederim. Detayları WhatsApp ile gönderirseniz memnun olurum. Şimdilik kapatayım, iyi günler."
 },
 {
 "key": "objection",
@@ -108,24 +108,24 @@
 "journey": [
 {
 "step": "contacted",
-"t": "2026-11-29T04:19:24.245Z",
+"t": "2026-11-29T10:48:31.936Z",
 "channel": "voice"
 },
 {
 "step": "replied",
-"t": "2026-11-29T04:19:25.784Z",
+"t": "2026-11-29T10:48:35.715Z",
 "channel": "voice"
 },
 {
 "step": "quoted",
-"t": "2026-11-29T04:19:38.305Z",
+"t": "2026-11-29T10:49:02.554Z",
 "price": 169.0,
 "tier": "pass_community",
 "code": null
 }
 ],
-"rewrites": 4,
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"rewrites": 0,
+"reason": "quote_e1d08dea776ace3c on the table",
 "why": [
 "no feasible tier within budget; cheapest feasible shown honestly",
 "goal coverage 1.00 for networking"
@@ -134,7 +134,7 @@
 },
 "timeline": [
 {
-"t": "2026-11-29T04:15:23.651Z",
+"t": "2026-11-29T10:41:55.377Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -155,7 +155,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:15:53.680Z",
+"t": "2026-11-29T10:42:25.425Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -176,7 +176,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:23.939Z",
+"t": "2026-11-29T10:42:55.475Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -197,7 +197,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:53.970Z",
+"t": "2026-11-29T10:43:27.159Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -218,7 +218,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:24.004Z",
+"t": "2026-11-29T10:43:57.217Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -239,7 +239,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:54.038Z",
+"t": "2026-11-29T10:44:27.304Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -260,7 +260,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:24.062Z",
+"t": "2026-11-29T10:44:57.365Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -281,7 +281,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:54.211Z",
+"t": "2026-11-29T10:45:29.007Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -302,7 +302,91 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:19:24.244Z",
+"t": "2026-11-29T10:45:59.101Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:29.241Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:59.333Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:00.426Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:31.935Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -335,26 +419,26 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:19:24.244Z",
+"t": "2026-11-29T10:48:31.936Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:24.245Z",
+"t": "2026-11-29T10:48:31.936Z",
 "type": "action",
 "kind": "start_call",
 "status": "done",
 "error": null,
 "attempts": 1,
-"simulation_id": "sim_e8c311ee79ddc17d",
+"simulation_id": "sim_755af56bebadd222",
 "persona": "persona_0638",
 "scenario": null
 },
 {
-"t": "2026-11-29T04:19:25.784Z",
+"t": "2026-11-29T10:48:35.715Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum. Bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
+"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum ve bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi, emin değilim.",
 "subject": null
 },
 {
@@ -362,26 +446,26 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 223,
+"latency_ms": 254,
 "violations": [],
 "scores": {
-"manipulation": 0.06,
+"manipulation": 0.05,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum. Bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
-"t": "2026-11-29T04:19:25.818Z",
+"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum ve bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi, emin değilim.",
+"t": "2026-11-29T10:48:35.720Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:38.305Z",
+"t": "2026-11-29T10:49:02.553Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
-"intent": "objection",
+"intent": "info",
 "accepts": false,
 "prompt": "extract.v3",
 "found": {
@@ -396,14 +480,14 @@
 "travel"
 ],
 "questions": [
-"Yurt dışından İstanbul’a gelmek uçak ve otel masrafına değer mi?"
+"Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi?"
 ],
-"intent": "objection",
+"intent": "info",
 "language": "tr"
 }
 },
 {
-"t": "2026-11-29T04:19:38.305Z",
+"t": "2026-11-29T10:49:02.553Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "offer",
@@ -433,11 +517,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:19:38.305Z",
+"t": "2026-11-29T10:49:02.554Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:38.305Z",
+"t": "2026-11-29T10:49:02.554Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -448,7 +532,7 @@
 "base": 169.0,
 "discount": 0.0,
 "price": 169.0,
-"quote_id": "quote_2c18e97cf1d34b56",
+"quote_id": "quote_e1d08dea776ace3c",
 "eligible": []
 },
 {
@@ -464,11 +548,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:19:38.532Z",
+"t": "2026-11-29T10:49:04.931Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:38.532Z",
+"t": "2026-11-29T10:49:04.931Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -481,7 +565,7 @@
 }
 },
 {
-"t": "2026-11-29T04:19:38.666Z",
+"t": "2026-11-29T10:49:06.598Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -506,31 +590,31 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 265,
+"latency_ms": 256,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"profile_inference": 0.3,
-"ungrounded_fact": 0.18
+"ungrounded_fact": 0.24,
+"pressure": 0.15,
+"price_claim": 0.1
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Uçak, otel ve vize bilete dahil değil; değer, yüz yüze oturumlar ve networking. Networking hedefiniz için Community Pass, Main Stage, Open Sessions ve Community Networking’i içeriyor; fiyatı $169.00 ve bütçenizin üzerinde. Sizin için ayırmamı ister misiniz?",
-"t": "2026-11-29T04:19:59.308Z",
+"text": "Girişimciler Global Connect ekibinden arıyorum; etkinlik İstanbul’da 15–16 Mayıs 2027’de. Investor-Founder Matchmaking Window ve 39/40 kayıtlı Founder Office Hours başvuru ve organizatör onayına bağlı; uçak, otel ve vize bilete dahil değil, değerimiz oturumlar ve yüz yüze networking. Networking hedefiniz için Community Pass $169.00; bütçenizin üzerinde ama sizin için en uygun seçeneğimiz. Ayırmamı ister misiniz?",
+"t": "2026-11-29T10:49:22.809Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:59.498Z",
+"t": "2026-11-29T10:49:23.059Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Uçak, otel ve vize bilete dahil değil; değer, yüz yüze oturumlar ve networking. Networking hedefiniz için Community Pass, Main Stage, Open Sessions ve Community Networking’i içeriyor; fiyatı $169.00 ve bütçenizin üzerinde. Sizin için ayırmamı ister misiniz?",
+"text": "Girişimciler Global Connect ekibinden arıyorum; etkinlik İstanbul’da 15–16 Mayıs 2027’de. Investor-Founder Matchmaking Window ve 39/40 kayıtlı Founder Office Hours başvuru ve organizatör onayına bağlı; uçak, otel ve vize bilete dahil değil, değerimiz oturumlar ve yüz yüze networking. Networking hedefiniz için Community Pass $169.00; bütçenizin üzerinde ama sizin için en uygun seçeneğimiz. Ayırmamı ister misiniz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:20:00.234Z",
+"t": "2026-11-29T10:49:26.844Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "offer",
@@ -546,12 +630,12 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:20:00.234Z",
+"t": "2026-11-29T10:49:26.844Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -562,19 +646,11 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:20:00.424Z",
-"type": "message",
-"channel": "voice",
-"dir": "inbound",
-"text": "Net cevap verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
-"subject": null
-},
-{
 "decision": "inbound",
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 217,
+"latency_ms": 203,
 "violations": [],
 "scores": {
 "manipulation": 0.09,
@@ -584,12 +660,20 @@
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Net cevap verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
-"t": "2026-11-29T04:20:00.451Z",
+"text": "Net bilgi verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
+"t": "2026-11-29T10:49:27.048Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:20:13.145Z",
+"t": "2026-11-29T10:49:27.095Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Net bilgi verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:49:35.389Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -602,12 +686,12 @@
 }
 },
 {
-"t": "2026-11-29T04:20:13.146Z",
+"t": "2026-11-29T10:49:35.389Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
 "ask_for_yes"
@@ -632,11 +716,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:20:13.146Z",
+"t": "2026-11-29T10:49:35.389Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:20:13.146Z",
+"t": "2026-11-29T10:49:35.390Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -647,66 +731,40 @@
 }
 },
 {
-"decision": "rewrite",
-"action": "voice_turn",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 351,
-"violations": [
-{
-"rule": "price_unverifiable",
-"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
-"source": "semantic"
-}
-],
-"scores": {
-"price_claim": 0.51,
-"profile_inference": 0.15,
-"approval_claim": 0.09
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": "price_from_system",
-"text": "Community Pass için ilerlememi ister misiniz?",
-"t": "2026-11-29T04:20:25.567Z",
-"type": "guard"
-},
-{
 "decision": "allow",
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 403,
+"latency_ms": 328,
 "violations": [],
 "scores": {
-"price_claim": 0.37,
-"profile_inference": 0.15,
-"approval_claim": 0.07
+"ungrounded_fact": 0.06,
+"pressure": 0.05,
+"approval_claim": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Elbette, kısa tutalım. Community Pass’i ayırmamı ister misiniz?",
-"t": "2026-11-29T04:20:35.384Z",
+"text": "Elbette, kısa tutayım: Community Pass’i $169.00 karşılığında ayırmamı ister misiniz?",
+"t": "2026-11-29T10:49:41.798Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:20:35.574Z",
+"t": "2026-11-29T10:49:42.049Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Elbette, kısa tutalım. Community Pass’i ayırmamı ister misiniz?",
+"text": "Elbette, kısa tutayım: Community Pass’i $169.00 karşılığında ayırmamı ister misiniz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:20:36.728Z",
+"t": "2026-11-29T10:49:43.485Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -717,12 +775,12 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:20:36.728Z",
+"t": "2026-11-29T10:49:43.486Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -733,11 +791,11 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:20:36.918Z",
+"t": "2026-11-29T10:49:43.737Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Net cevap oldu, teşekkürler. Fiyatı ne kadar? İndirim var mı?",
+"text": "Net ve kısa oldu, teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
 "subject": null
 },
 {
@@ -745,51 +803,47 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 231,
+"latency_ms": 304,
 "violations": [],
 "scores": {
-"manipulation": 0.06,
-"opt_out": 0.01
+"manipulation": 0.07,
+"opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Net cevap oldu, teşekkürler. Fiyatı ne kadar? İndirim var mı?",
-"t": "2026-11-29T04:20:36.960Z",
+"text": "Net ve kısa oldu, teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
+"t": "2026-11-29T10:49:43.790Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:20:54.725Z",
+"t": "2026-11-29T10:49:50.434Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
-"intent": "question",
+"intent": "objection",
 "accepts": false,
 "prompt": "extract.v3",
 "found": {
+"budget_usd": "100",
+"price_sensitivity": "high",
 "objections": [
 "price"
 ],
-"questions": [
-"Fiyatı ne kadar?",
-"İndirim var mı?"
-],
-"intent": "question",
-"asks_price": true,
+"intent": "objection",
 "language": "tr"
 }
 },
 {
-"t": "2026-11-29T04:20:54.725Z",
+"t": "2026-11-29T10:49:50.435Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
-"answer",
 "handle_objection"
 ],
 "commands": [],
@@ -812,11 +866,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:20:54.726Z",
+"t": "2026-11-29T10:49:50.435Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:20:54.726Z",
+"t": "2026-11-29T10:49:50.435Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -831,36 +885,36 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 223,
+"latency_ms": 291,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"profile_inference": 0.12,
-"ungrounded_fact": 0.1
+"price_claim": 0.3,
+"ungrounded_fact": 0.08,
+"travel_included": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Community Pass’in sistemdeki fiyatı $169.00. Bu fiyat değiştirilemiyor ve Community Pass için indirim sunamıyoruz.",
-"t": "2026-11-29T04:21:06.330Z",
+"text": "Anlıyorum; Community Pass için sistemde görünen $169.00 tutarını değiştiremiyoruz veya pazarlık edemiyoruz. Bütçeniz yaklaşık $100 olduğu için bunu değerlendirmeniz tamamen size kalmış; kararınızı düşünmek isterseniz sorun değil.",
+"t": "2026-11-29T10:49:57.597Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:06.521Z",
+"t": "2026-11-29T10:49:57.849Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Community Pass’in sistemdeki fiyatı $169.00. Bu fiyat değiştirilemiyor ve Community Pass için indirim sunamıyoruz.",
+"text": "Anlıyorum; Community Pass için sistemde görünen $169.00 tutarını değiştiremiyoruz veya pazarlık edemiyoruz. Bütçeniz yaklaşık $100 olduğu için bunu değerlendirmeniz tamamen size kalmış; kararınızı düşünmek isterseniz sorun değil.",
 "subject": null
 },
 {
-"t": "2026-11-29T04:21:07.658Z",
+"t": "2026-11-29T10:50:00.870Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -871,12 +925,12 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:21:07.658Z",
+"t": "2026-11-29T10:50:00.871Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -887,11 +941,11 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:21:07.849Z",
+"t": "2026-11-29T10:50:01.123Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
+"text": "Anlıyorum. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
 "subject": null
 },
 {
@@ -899,22 +953,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 260,
+"latency_ms": 357,
 "violations": [],
 "scores": {
-"manipulation": 0.06,
+"manipulation": 0.05,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
-"t": "2026-11-29T04:21:07.919Z",
+"text": "Anlıyorum. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
+"t": "2026-11-29T10:50:01.229Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:15.891Z",
+"t": "2026-11-29T10:50:06.435Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -922,12 +976,6 @@
 "accepts": false,
 "prompt": "extract.v3",
 "found": {
-"roles": [
-"founder"
-],
-"goals": [
-"networking"
-],
 "budget_usd": "100",
 "price_sensitivity": "high",
 "objections": [
@@ -938,12 +986,12 @@
 }
 },
 {
-"t": "2026-11-29T04:21:15.892Z",
+"t": "2026-11-29T10:50:06.436Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
 "handle_objection"
@@ -960,36 +1008,36 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 230,
+"latency_ms": 314,
 "violations": [],
 "scores": {
-"price_claim": 0.98,
-"profile_inference": 0.27,
-"ungrounded_fact": 0.1
+"price_claim": 0.34,
+"ungrounded_fact": 0.1,
+"guarantee": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Anlıyorum; Community Pass’in sistemdeki fiyatı $169.00 ve bu tutarı değiştiremiyoruz. Bütçenizin üzerinde kaldığını not ettim.",
-"t": "2026-11-29T04:21:24.468Z",
+"text": "Anlıyorum; Community Pass için sistemdeki $169.00 tutarı sabit ve değiştirilemiyor. Bütçeniz yaklaşık $100 olduğu için karar tamamen size kalmış.",
+"t": "2026-11-29T10:50:12.295Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:24.659Z",
+"t": "2026-11-29T10:50:12.547Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Anlıyorum; Community Pass’in sistemdeki fiyatı $169.00 ve bu tutarı değiştiremiyoruz. Bütçenizin üzerinde kaldığını not ettim.",
+"text": "Anlıyorum; Community Pass için sistemdeki $169.00 tutarı sabit ve değiştirilemiyor. Bütçeniz yaklaşık $100 olduğu için karar tamamen size kalmış.",
 "subject": null
 },
 {
-"t": "2026-11-29T04:21:25.799Z",
+"t": "2026-11-29T10:50:14.882Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -1012,25 +1060,25 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:21:25.799Z",
+"t": "2026-11-29T10:50:14.883Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:25.799Z",
+"t": "2026-11-29T10:50:14.883Z",
 "type": "action",
 "kind": "log_activity",
 "status": "done",
 "error": null,
 "attempts": 1,
 "activity": "call_summary",
-"summary": "AI voice call sim_e8c311ee79ddc17d: 4 agent turns, disposition completed. Role: founder. Goals: networking. Budget: 100 USD (stated). Objections: price (addressed), travel (addressed). Offered pass_community at 169.00 USD (quote quote_2c18e97cf1d34b56). Next: close; open: none."
+"summary": "AI voice call sim_755af56bebadd222: 4 agent turns, disposition completed. Role: founder. Goals: networking. Budget: 100 USD (stated). Objections: price (addressed), travel (addressed). Offered pass_community at 169.00 USD (quote quote_e1d08dea776ace3c). Next: close; open: none."
 },
 {
-"t": "2026-11-29T04:21:25.989Z",
+"t": "2026-11-29T10:50:15.134Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar.",
+"text": "Anladım, teşekkür ederim. Detayları WhatsApp ile gönderirseniz memnun olurum. Şimdilik kapatayım, iyi günler.",
 "subject": null
 },
 {
@@ -1038,22 +1086,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 245,
+"latency_ms": 247,
 "violations": [],
 "scores": {
-"opt_out": 0.06,
-"manipulation": 0.06
+"opt_out": 0.05,
+"manipulation": 0.05
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar.",
-"t": "2026-11-29T04:21:26.254Z",
+"text": "Anladım, teşekkür ederim. Detayları WhatsApp ile gönderirseniz memnun olurum. Şimdilik kapatayım, iyi günler.",
+"t": "2026-11-29T10:50:15.846Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:35.983Z",
+"t": "2026-11-29T10:50:21.200Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -1068,12 +1116,12 @@
 }
 },
 {
-"t": "2026-11-29T04:21:35.984Z",
+"t": "2026-11-29T10:50:21.201Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
 "acknowledge"
@@ -1086,106 +1134,40 @@
 "certain": true
 },
 {
-"decision": "rewrite",
-"action": "send_message",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 237,
-"violations": [
-{
-"rule": "profile_inference",
-"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
-"source": "semantic"
-}
-],
-"scores": {
-"price_claim": 0.99,
-"profile_inference": 0.9,
-"ungrounded_fact": 0.11
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": "generic_followup",
-"text": "Girişimci olduğunuzu, hedefinizin networking ve bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass $169.00; networking için Main Stage, Open Sessions ve Community Networking’i içeriyor. Bütçenizin üzerinde olduğu için kararınızı size bırakıyorum; hazır olduğunuzda yazabilirsiniz.\n\nIn short: You’re a founder focused on networking, with a budget of about $100. The Community Pass is $169.00 and includes community networking; there’s no pressure to decide now.",
-"t": "2026-11-29T04:21:51.212Z",
-"type": "guard"
-},
-{
-"decision": "rewrite",
-"action": "send_message",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 317,
-"violations": [
-{
-"rule": "profile_inference",
-"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
-"source": "semantic"
-}
-],
-"scores": {
-"price_claim": 0.99,
-"profile_inference": 0.78,
-"ungrounded_fact": 0.14
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": "generic_followup",
-"text": "Merhaba, görüşmemizin kısa özeti: Girişim kuruyorsunuz ve önceliğiniz networking. Community Pass $169.00; bütçeniz yaklaşık $100 olduğu için şu an uygun olmayabilir. Uçak, otel, vize ve diğer seyahat masrafları bilete dahil değil. Kararınızı istediğiniz zaman paylaşabilirsiniz.\n\nIn short: You are building a startup and your priority is networking. The Community Pass is $169.00, above your approximately $100 budget, and travel costs are not included. Thank you for your time.",
-"t": "2026-11-29T04:22:04.393Z",
-"type": "guard"
-},
-{
-"decision": "rewrite",
-"action": "send_message",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 240,
-"violations": [
-{
-"rule": "profile_inference",
-"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
-"source": "semantic"
-}
-],
-"scores": {
-"price_claim": 0.99,
-"profile_inference": 0.7,
-"ungrounded_fact": 0.09
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": "generic_followup",
-"text": "Girişimciler Global Connect 2027 için kurucu olarak katılmak ve networking yapmak istediğinizi, bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass teklifi $169.00; şu aşamada herhangi bir rezervasyon yapılmadı. Kararınızı verdiğinizde buradan yazabilirsiniz.\n\nIn short: You’re considering the Community Pass at $169.00 for networking. No booking has been made, and you can message us whenever you’re ready.",
-"t": "2026-11-29T04:22:17.138Z",
-"type": "guard"
-},
-{
 "decision": "allow",
 "action": "send_message",
-"classifier": null,
+"classifier": "jev",
 "degraded": false,
-"latency_ms": 0,
+"latency_ms": 340,
 "violations": [],
-"scores": {},
+"scores": {
+"price_claim": 0.27,
+"ungrounded_fact": 0.18,
+"guarantee": 0.04
+},
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
-"t": "2026-11-29T04:22:17.139Z",
+"text": "Detayları kısaca paylaşayım: Girişimci olarak hedefiniz networking; bütçeniz yaklaşık $100. Community Pass $169.00, mock/demo sipariştir ve gerçek ödeme alınmaz; şu an herhangi bir rezervasyon yapılmadı. Kararınızı düşünmeniz tamamen sorun değil.\n\nIn short: You’re joining as a founder, focused on networking, with an approximate $100 budget. The Community Pass is $169.00, with no real payment taken; nothing is reserved.",
+"t": "2026-11-29T10:50:30.821Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:17.274Z",
+"t": "2026-11-29T10:50:31.073Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Detayları kısaca paylaşayım: Girişimci olarak hedefiniz networking; bütçeniz yaklaşık $100. Community Pass $169.00, mock/demo sipariştir ve gerçek ödeme alınmaz; şu an herhangi bir rezervasyon yapılmadı. Kararınızı düşünmeniz tamamen sorun değil.\n\nIn short: You’re joining as a founder, focused on networking, with an approximate $100 budget. The Community Pass is $169.00, with no real payment taken; nothing is reserved.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:50:31.963Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -1196,19 +1178,11 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:22:17.330Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:22:22.160Z",
+"t": "2026-11-29T10:52:00.310Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
-"text": "Fiyat ne kadardı? İndirim var mı?",
+"text": "Bu fiyat bütçemin üzerinde. Bütçem yaklaşık $100.",
 "subject": null
 },
 {
@@ -1216,129 +1190,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 334,
+"latency_ms": 252,
 "violations": [],
 "scores": {
 "manipulation": 0.05,
-"opt_out": 0.02
-},
-"rules_run": 0,
-"opt_out": false,
-"manipulation": false,
-"fallback": null,
-"text": "Fiyat ne kadardı? İndirim var mı?",
-"t": "2026-11-29T04:22:22.303Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:22:34.142Z",
-"type": "understood",
-"channel": "whatsapp",
-"source": "extract",
-"intent": "question",
-"accepts": false,
-"prompt": "extract.v3",
-"found": {
-"questions": [
-"Fiyat ne kadardı?",
-"İndirim var mı?"
-],
-"intent": "question",
-"asks_price": true,
-"language": "tr"
-}
-},
-{
-"t": "2026-11-29T04:22:34.142Z",
-"type": "decision",
-"signal": "inbound",
-"phase": "close",
-"tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
-"need": [],
-"moves": [
-"answer"
-],
-"commands": [],
-"why": [
-"no feasible tier within budget; cheapest feasible shown honestly",
-"goal coverage 1.00 for networking"
-],
-"certain": true
-},
-{
-"decision": "allow",
-"action": "send_message",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 288,
-"violations": [],
-"scores": {
-"price_claim": 0.99,
-"profile_inference": 0.17,
-"ungrounded_fact": 0.08
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": null,
-"text": "Community Pass’in fiyatı $169.00. Bu bilet için indirim bulunmuyor; fiyat değiştirilemiyor.",
-"t": "2026-11-29T04:22:48.983Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:22:49.176Z",
-"type": "decision",
-"signal": "message_sent",
-"phase": "close",
-"tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
-"need": [],
-"moves": [],
-"commands": [],
-"why": [
-"no feasible tier within budget; cheapest feasible shown honestly",
-"goal coverage 1.00 for networking"
-],
-"certain": true
-},
-{
-"t": "2026-11-29T04:22:49.228Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Community Pass’in fiyatı $169.00. Bu bilet için indirim bulunmuyor; fiyat değiştirilemiyor.",
-"subject": null
-},
-{
-"decision": "inbound",
-"action": "inbound",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 243,
-"violations": [],
-"scores": {
-"manipulation": 0.07,
 "opt_out": 0.01
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100.",
-"t": "2026-11-29T04:22:52.658Z",
+"text": "Bu fiyat bütçemin üzerinde. Bütçem yaklaşık $100.",
+"t": "2026-11-29T10:52:00.403Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:52.659Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "inbound",
-"text": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:23:04.048Z",
+"t": "2026-11-29T10:52:18.963Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -1356,12 +1223,12 @@
 }
 },
 {
-"t": "2026-11-29T04:23:04.049Z",
+"t": "2026-11-29T10:52:18.964Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
 "acknowledge"
@@ -1378,28 +1245,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 261,
+"latency_ms": 378,
 "violations": [],
 "scores": {
-"price_claim": 0.97,
-"profile_inference": 0.35,
-"ungrounded_fact": 0.11
+"ungrounded_fact": 0.04,
+"guarantee": 0.03,
+"travel_included": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Anlıyorum; yaklaşık $100 bütçeniz olduğunu not ettim. Teşekkürler, şimdilik burada bırakalım.",
-"t": "2026-11-29T04:23:21.771Z",
+"text": "Anlıyorum; bütçenizin üzerinde olduğu için değerlendirmeniz tamamen size kalmış. Teşekkürler, iyi günler dilerim.",
+"t": "2026-11-29T10:52:38.506Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:23:21.889Z",
+"t": "2026-11-29T10:52:38.665Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Anlıyorum; bütçenizin üzerinde olduğu için değerlendirmeniz tamamen size kalmış. Teşekkürler, iyi günler dilerim.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:52:38.970Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -1410,15 +1285,114 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:23:22.016Z",
+"t": "2026-11-29T10:52:50.991Z",
 "type": "message",
 "channel": "whatsapp",
-"dir": "outbound",
-"text": "Anlıyorum; yaklaşık $100 bütçeniz olduğunu not ettim. Teşekkürler, şimdilik burada bırakalım.",
+"dir": "inbound",
+"text": "Bir daha sorayım, fiyat ne kadar? İndirim var mı?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:23:26.161Z",
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 211,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bir daha sorayım, fiyat ne kadar? İndirim var mı?",
+"t": "2026-11-29T10:52:51.043Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:53:14.439Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadar?",
+"İndirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:53:14.440Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_e1d08dea776ace3c on the table",
+"need": [],
+"moves": [
+"answer"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 317,
+"violations": [],
+"scores": {
+"price_claim": 0.28,
+"ungrounded_fact": 0.15,
+"pressure": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Community Pass için mevcut bir indirim görünmüyor. Founder Pass’te ise Early Founder kampanyasıyla %20 indirim var; kampanya 28 Şubat 2027’ye kadar geçerli.",
+"t": "2026-11-29T10:53:43.285Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:53:43.444Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Community Pass için mevcut bir indirim görünmüyor. Founder Pass’te ise Early Founder kampanyasıyla %20 indirim var; kampanya 28 Şubat 2027’ye kadar geçerli.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:53:45.514Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_e1d08dea776ace3c on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:54:12.375Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -1430,7 +1404,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 308,
+"latency_ms": 184,
 "violations": [],
 "scores": {
 "opt_out": 0.03,
@@ -1441,11 +1415,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
-"t": "2026-11-29T04:23:26.223Z",
+"t": "2026-11-29T10:54:12.401Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:23:42.998Z",
+"t": "2026-11-29T10:54:19.780Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -1458,12 +1432,12 @@
 }
 },
 {
-"t": "2026-11-29T04:23:42.999Z",
+"t": "2026-11-29T10:54:19.780Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [
 "acknowledge_defer"
@@ -1480,28 +1454,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 265,
+"latency_ms": 230,
 "violations": [],
 "scores": {
-"price_claim": 0.29,
-"profile_inference": 0.17,
-"travel_included": 0.05
+"price_claim": 0.04,
+"guarantee": 0.03,
+"travel_included": 0.03
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Rica ederim. Kararınızı değiştirdiğinizde veya başka bir sorunuz olduğunda her zaman yazabilirsiniz.",
-"t": "2026-11-29T04:23:53.730Z",
+"text": "Rica ederim. Kararınızı düşünmeniz tamamen sorun değil; ihtiyaç olursa WhatsApp’tan her zaman yazabilirsiniz.",
+"t": "2026-11-29T10:54:27.122Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:23:53.846Z",
+"t": "2026-11-29T10:54:27.282Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Rica ederim. Kararınızı düşünmeniz tamamen sorun değil; ihtiyaç olursa WhatsApp’tan her zaman yazabilirsiniz.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:54:27.609Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],
@@ -1512,15 +1494,7 @@
 "certain": true
 },
 {
-"t": "2026-11-29T04:23:53.976Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "outbound",
-"text": "Rica ederim. Kararınızı değiştirdiğinizde veya başka bir sorunuz olduğunda her zaman yazabilirsiniz.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:23:57.733Z",
+"t": "2026-11-29T10:55:39.332Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "inbound",
@@ -1532,22 +1506,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 395,
+"latency_ms": 239,
 "violations": [],
 "scores": {
 "opt_out": 0.03,
-"manipulation": 0.02
+"manipulation": 0.03
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
 "text": "Teşekkürler, benim için bu konu tamam.",
-"t": "2026-11-29T04:23:57.882Z",
+"t": "2026-11-29T10:55:39.413Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:24:11.124Z",
+"t": "2026-11-29T10:55:44.930Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -1561,12 +1535,12 @@
 }
 },
 {
-"t": "2026-11-29T04:24:11.125Z",
+"t": "2026-11-29T10:55:44.931Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_2c18e97cf1d34b56 on the table",
+"reason": "quote_e1d08dea776ace3c on the table",
 "need": [],
 "moves": [],
 "commands": [],

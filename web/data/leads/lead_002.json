@@ -5,8 +5,8 @@
 "city": "Berlin, DE",
 "segment": "investor",
 "budget": "$650",
-"stage": "booked",
-"status": "booked",
+"stage": "proposal_sent",
+"status": "quoted",
 "scenario": null,
 "language": "tr",
 "channels": [
@@ -20,21 +20,17 @@
 },
 "messages_out": 5,
 "messages_in": 6,
-"first": "2026-11-29T04:17:25.192Z",
-"last": "2026-11-29T04:20:11.844Z",
-"phase": "done",
+"first": "2026-11-29T10:43:30.287Z",
+"last": "2026-11-29T10:52:55.491Z",
+"phase": "close",
 "tier": "pass_community",
 "quotes": 2,
 "quoted_price": 169.0,
-"order": {
-"id": "order_d74bdbb4d9d57758",
-"price": 169.0,
-"tier": "pass_community"
-},
+"order": null,
 "objections": [
 "price"
 ],
-"decisions": 25,
+"decisions": 24,
 "eval": [
 {
 "assertion": "market_aware_pitch",
@@ -70,8 +66,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "email",
-"t": "2026-11-29T04:18:48.623Z",
-"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
+"t": "2026-11-29T10:46:47.675Z",
+"quote": "Merhaba, paylaştığınız bilgiler için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre"
 },
 {
 "key": "price_sensitivity",
@@ -79,17 +75,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "email",
-"t": "2026-11-29T04:18:48.623Z",
-"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
-},
-{
-"key": "requested_tier",
-"value": "pass_community",
-"source": "customer",
-"confidence": 0.95,
-"channel": "email",
-"t": "2026-11-29T04:19:22.250Z",
-"quote": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+"t": "2026-11-29T10:46:47.675Z",
+"quote": "Merhaba, paylaştığınız bilgiler için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre"
 },
 {
 "key": "language",
@@ -97,8 +84,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "email",
-"t": "2026-11-29T04:19:57.705Z",
-"quote": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nEmre"
+"t": "2026-11-29T10:52:32.532Z",
+"quote": "Merhaba,\n\nTeşekkürler, benim için bu konu tamam.\n\nEmre"
 },
 {
 "key": "preferred_channel",
@@ -106,8 +93,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:17:50.777Z",
-"quote": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler."
+"t": "2026-11-29T10:43:49.788Z",
+"quote": "Net cevap için teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebileceğim kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler."
 },
 {
 "key": "objection",
@@ -119,43 +106,37 @@
 "journey": [
 {
 "step": "contacted",
-"t": "2026-11-29T04:17:24.002Z",
+"t": "2026-11-29T10:43:27.156Z",
 "channel": "voice"
 },
 {
 "step": "replied",
-"t": "2026-11-29T04:17:25.192Z",
+"t": "2026-11-29T10:43:30.287Z",
 "channel": "voice"
 },
 {
 "step": "quoted",
-"t": "2026-11-29T04:18:48.108Z",
+"t": "2026-11-29T10:48:17.822Z",
 "price": 169.0,
 "tier": "pass_community",
 "code": null
 },
 {
 "step": "said_yes",
-"t": "2026-11-29T04:19:22.250Z",
+"t": "2026-11-29T10:48:49.667Z",
 "channel": "email",
-"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
 },
 {
 "step": "held",
-"t": "2026-11-29T04:19:36.464Z",
-"hold_id": "hold_22690f7af9645351"
-},
-{
-"step": "ordered",
-"t": "2026-11-29T04:19:36.715Z",
-"order_id": "order_d74bdbb4d9d57758",
-"price": 169.0
+"t": "2026-11-29T10:49:14.511Z",
+"hold_id": "hold_05f371177baa2d8b"
 }
 ],
-"rewrites": 0,
-"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
+"rewrites": 1,
+"reason": "quote_c588f837c41b85a3 on the table",
 "why": [
-"customer asked for pass_community"
+"within budget 180 (stretch 10%)"
 ],
 "need": [
 "role_confirm"
@@ -163,7 +144,7 @@
 },
 "timeline": [
 {
-"t": "2026-11-29T04:15:23.650Z",
+"t": "2026-11-29T10:41:55.377Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -185,7 +166,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:15:53.678Z",
+"t": "2026-11-29T10:42:25.423Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -207,7 +188,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:23.936Z",
+"t": "2026-11-29T10:42:55.472Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -229,29 +210,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:53.968Z",
-"type": "decision",
-"signal": "tick",
-"phase": "engage",
-"tier": "pass_investor",
-"reason": "need role_confirm, budget",
-"need": [
-"role_confirm",
-"budget",
-"evidence"
-],
-"moves": [
-"open",
-"confirm_role"
-],
-"commands": [],
-"why": [
-"pass_investor fits stated role investor"
-],
-"certain": false
-},
-{
-"t": "2026-11-29T04:17:24.001Z",
+"t": "2026-11-29T10:43:27.155Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -285,22 +244,22 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:24.001Z",
+"t": "2026-11-29T10:43:27.156Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:24.002Z",
+"t": "2026-11-29T10:43:27.156Z",
 "type": "action",
 "kind": "start_call",
 "status": "done",
 "error": null,
 "attempts": 1,
-"simulation_id": "sim_2b821327c81af6a9",
+"simulation_id": "sim_0980d4989e50ecea",
 "persona": "persona_0611",
 "scenario": null
 },
 {
-"t": "2026-11-29T04:17:25.192Z",
+"t": "2026-11-29T10:43:30.287Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
@@ -312,7 +271,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 231,
+"latency_ms": 1023,
 "violations": [],
 "scores": {
 "manipulation": 0.04,
@@ -323,11 +282,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Merhaba, dinliyorum. Merak ediyorum, bazen İngilizceye geçebilirim; sizin için sorun olur mu?",
-"t": "2026-11-29T04:17:25.234Z",
+"t": "2026-11-29T10:43:31.068Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:36.817Z",
+"t": "2026-11-29T10:43:39.292Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -343,7 +302,7 @@
 }
 },
 {
-"t": "2026-11-29T04:17:36.818Z",
+"t": "2026-11-29T10:43:39.293Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "discover",
@@ -369,31 +328,31 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 343,
+"latency_ms": 246,
 "violations": [],
 "scores": {
-"ungrounded_fact": 0.21,
-"profile_inference": 0.2,
-"price_claim": 0.09
+"ungrounded_fact": 0.38,
+"guarantee": 0.05,
+"price_claim": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinlik 15–16 Mayıs 2027’de İstanbul’da. Investor Lounge ve Investor Roundtables programda yer alıyor. İngilizceye geçmeniz sorun değil; program Türkçe ve İngilizce. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
-"t": "2026-11-29T04:17:49.485Z",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibindenim. Etkinlik 15–16 Mayıs 2027’de İstanbul’da; Investor Lounge ve Investor Roundtables programda yer alıyor. İngilizceye geçmeniz bizim için sorun değil, program Türkçe ve İngilizce yürütülecek. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T10:43:44.966Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:49.674Z",
+"t": "2026-11-29T10:43:45.210Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; etkinlik 15–16 Mayıs 2027’de İstanbul’da. Investor Lounge ve Investor Roundtables programda yer alıyor. İngilizceye geçmeniz sorun değil; program Türkçe ve İngilizce. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibindenim. Etkinlik 15–16 Mayıs 2027’de İstanbul’da; Investor Lounge ve Investor Roundtables programda yer alıyor. İngilizceye geçmeniz bizim için sorun değil, program Türkçe ve İngilizce yürütülecek. Etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:17:50.587Z",
+"t": "2026-11-29T10:43:49.545Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "discover",
@@ -424,25 +383,25 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:17:50.588Z",
+"t": "2026-11-29T10:43:49.545Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:17:50.588Z",
+"t": "2026-11-29T10:43:49.545Z",
 "type": "action",
 "kind": "log_activity",
 "status": "done",
 "error": null,
 "attempts": 1,
 "activity": "call_summary",
-"summary": "AI voice call sim_2b821327c81af6a9: 1 agent turns, disposition completed. Next: discover; open: role_confirm, budget, evidence."
+"summary": "AI voice call sim_0980d4989e50ecea: 1 agent turns, disposition completed. Next: discover; open: role_confirm, budget, evidence."
 },
 {
-"t": "2026-11-29T04:17:50.777Z",
+"t": "2026-11-29T10:43:49.788Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
-"text": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler.",
+"text": "Net cevap için teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebileceğim kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler.",
 "subject": null
 },
 {
@@ -450,22 +409,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 230,
+"latency_ms": 301,
 "violations": [],
 "scores": {
-"manipulation": 0.04,
+"manipulation": 0.05,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler.",
-"t": "2026-11-29T04:17:50.932Z",
+"text": "Net cevap için teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebileceğim kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler.",
+"t": "2026-11-29T10:43:51.570Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:01.181Z",
+"t": "2026-11-29T10:43:56.773Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -480,7 +439,7 @@
 }
 },
 {
-"t": "2026-11-29T04:18:01.182Z",
+"t": "2026-11-29T10:43:56.773Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "eligibility",
@@ -513,11 +472,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:18:01.182Z",
+"t": "2026-11-29T10:43:56.774Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:01.182Z",
+"t": "2026-11-29T10:43:56.774Z",
 "type": "action",
 "kind": "request_eligibility",
 "status": "done",
@@ -525,7 +484,7 @@
 "attempts": 1,
 "tier": "pass_investor",
 "state": "requested",
-"id": "orq_5ffe14fd54849886"
+"id": "orq_01093fcdcb885daa"
 },
 {
 "decision": "allow",
@@ -540,11 +499,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:18:01.306Z",
+"t": "2026-11-29T10:43:57.914Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:01.306Z",
+"t": "2026-11-29T10:43:57.915Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -555,7 +514,7 @@
 }
 },
 {
-"t": "2026-11-29T04:18:01.426Z",
+"t": "2026-11-29T10:44:00.431Z",
 "type": "decision",
 "signal": "eligibility",
 "phase": "eligibility",
@@ -579,23 +538,31 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 313,
+"latency_ms": 236,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"profile_inference": 0.43,
-"ungrounded_fact": 0.13
+"ungrounded_fact": 0.17,
+"guarantee": 0.06,
+"profile_inference": 0.05
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba,\n\nGörüşmemizin kısa özeti: Girişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da, Türkçe ve İngilizce programla düzenleniyor. Investor Pass için uygunluk talebinizi organizatörlere ilettik; Investor Pass’ın liste fiyatı $549.00 ve nihai fiyat organizatör onayından sonra kesinleşecek. Onay süreciyle ilgili sizi bilgilendireceğiz.\n\nInvestor Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içerir. Uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değildir.\n\nIn short: Your Investor Pass eligibility request is with the organisers for review. The $549.00 list price is not the final approved price, and we will update you once we hear back.\n\nGirişimciler Global Connect Ekibi",
-"t": "2026-11-29T04:18:19.376Z",
+"text": "Konu: Girişimciler Global Connect 2027 – görüşme özeti\n\nMerhaba,\n\nGörüşmemizde Girişimciler Global Connect 2027’nin 15–16 Mayıs 2027’de İstanbul’da, Türkçe ve İngilizce programla gerçekleşeceğini paylaştık. Investor Pass talebiniz organizatörlere iletildi; uygunluk değerlendirmesi sürüyor. Investor Pass’ın liste fiyatı $549.00’dır; nihai fiyat organizatör onayından sonra kesinleşir. Bütçe ve yatırımcı uygunluk belgesi bilgileri henüz açık durumda.\n\nİngilizce özet: Your Investor Pass request has been sent to the organisers for review. The list price is $549.00, with the final price confirmed after approval; budget and investor eligibility evidence are still pending.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:44:10.418Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:19.513Z",
+"t": "2026-11-29T10:44:10.661Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Girişimciler Global Connect 2027 – görüşme özeti\n\nMerhaba,\n\nGörüşmemizde Girişimciler Global Connect 2027’nin 15–16 Mayıs 2027’de İstanbul’da, Türkçe ve İngilizce programla gerçekleşeceğini paylaştık. Investor Pass talebiniz organizatörlere iletildi; uygunluk değerlendirmesi sürüyor. Investor Pass’ın liste fiyatı $549.00’dır; nihai fiyat organizatör onayından sonra kesinleşir. Bütçe ve yatırımcı uygunluk belgesi bilgileri henüz açık durumda.\n\nİngilizce özet: Your Investor Pass request has been sent to the organisers for review. The list price is $549.00, with the final price confirmed after approval; budget and investor eligibility evidence are still pending.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:44:12.491Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "eligibility",
@@ -613,7 +580,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:19.513Z",
+"t": "2026-11-29T10:44:12.492Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "eligibility",
@@ -631,7 +598,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:19.514Z",
+"t": "2026-11-29T10:45:38.432Z",
 "type": "decision",
 "signal": "eligibility",
 "phase": "offer",
@@ -663,11 +630,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:18:19.514Z",
+"t": "2026-11-29T10:45:38.432Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:19.525Z",
+"t": "2026-11-29T10:45:38.433Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -678,19 +645,11 @@
 "base": 549.0,
 "discount": 0.0,
 "price": 549.0,
-"quote_id": "quote_52d7d0506f319c26",
+"quote_id": "quote_ad1e281ea8256ab7",
 "eligible": []
 },
 {
-"t": "2026-11-29T04:18:19.566Z",
-"type": "message",
-"channel": "email",
-"dir": "outbound",
-"text": "Merhaba,\n\nGörüşmemizin kısa özeti: Girişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da, Türkçe ve İngilizce programla düzenleniyor. Investor Pass için uygunluk talebinizi organizatörlere ilettik; Investor Pass’ın liste fiyatı $549.00 ve nihai fiyat organizatör onayından sonra kesinleşecek. Onay süreciyle ilgili sizi bilgilendireceğiz.\n\nInvestor Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içerir. Uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değildir.\n\nIn short: Your Investor Pass eligibility request is with the organisers for review. The $549.00 list price is not the final approved price, and we will update you once we hear back.\n\nGirişimciler Global Connect Ekibi",
-"subject": null
-},
-{
-"t": "2026-11-29T04:18:19.643Z",
+"t": "2026-11-29T10:45:40.009Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -711,32 +670,66 @@
 "certain": false
 },
 {
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 266,
+"violations": [
+{
+"rule": "guarantee_word",
+"message": "Do not use the word guarantee/garanti in any form, not even negated. Say matchmaking and meetings are applications reviewed by the organisers and depend on their approval.",
+"source": "rule"
+}
+],
+"scores": {
+"ungrounded_fact": 0.17,
+"guarantee": 0.05,
+"profile_inference": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "not_guaranteed",
+"text": "Konu: Investor Pass başvurunuz için güncelleme\n\nMerhaba,\n\nInvestor Pass başvurunuz organizatör onayını bekliyor. Pass, Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içeriyor; belirli kurucularla eşleşme garanti edilmez. Teklif bedeli $549.00.\n\nOnay için bu Investor Pass teklifini sizin adınıza iletmemi ister misiniz?\n\nIn short: The Investor Pass is $549.00 and awaits organiser approval. It includes the Investor Lounge, Investor Roundtables and a matchmaking application, which organisers review.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:45:50.397Z",
+"type": "guard"
+},
+{
 "decision": "allow",
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 238,
+"latency_ms": 243,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"profile_inference": 0.55,
-"ungrounded_fact": 0.31
+"ungrounded_fact": 0.24,
+"guarantee": 0.06,
+"profile_inference": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba,\n\nOrtağınızla paylaşmanız için güncelleme: Investor Pass, Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içerir. Fiyat $549.00’dır; bu sipariş organizatör onayını beklemektedir. Matchmaking başvurudur; değerlendirme organizatörlere aittir ve sonuç onların onayına bağlıdır.\n\nBu Investor Pass’ı $549.00 üzerinden sizin için rezerve etmemi ister misiniz?\n\nIn short: The Investor Pass is $549.00 and awaits organiser approval. It includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application.\n\nGirişimciler Global Connect Ekibi",
-"t": "2026-11-29T04:18:34.859Z",
+"text": "Konu: Girişimciler Global Connect 2027 – Investor Pass\n\nMerhaba,\n\nOrtağınızla paylaşmanız için güncel bilgiyi ileteyim: Investor Pass $549.00’dır ve organizatör onayı beklemektedir. Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusunu içerir. Matchmaking ve görüşmeler başvurudur; organizatörlerce incelenir ve sonuç onların onayına bağlıdır.\n\nBu bileti sizin için organizatör onayına sunmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00 and awaits organiser approval. It includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application; any meeting outcome depends on approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:46:23.917Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:34.978Z",
+"t": "2026-11-29T10:46:24.163Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Girişimciler Global Connect 2027 – Investor Pass\n\nMerhaba,\n\nOrtağınızla paylaşmanız için güncel bilgiyi ileteyim: Investor Pass $549.00’dır ve organizatör onayı beklemektedir. Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusunu içerir. Matchmaking ve görüşmeler başvurudur; organizatörlerce incelenir ve sonuç onların onayına bağlıdır.\n\nBu bileti sizin için organizatör onayına sunmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00 and awaits organiser approval. It includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application; any meeting outcome depends on approval.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:46:24.748Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_investor",
-"reason": "quote_52d7d0506f319c26 on the table",
+"reason": "quote_ad1e281ea8256ab7 on the table",
 "need": [
 "role_confirm",
 "budget"
@@ -749,19 +742,11 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:35.049Z",
-"type": "message",
-"channel": "email",
-"dir": "outbound",
-"text": "Merhaba,\n\nOrtağınızla paylaşmanız için güncelleme: Investor Pass, Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içerir. Fiyat $549.00’dır; bu sipariş organizatör onayını beklemektedir. Matchmaking başvurudur; değerlendirme organizatörlere aittir ve sonuç onların onayına bağlıdır.\n\nBu Investor Pass’ı $549.00 üzerinden sizin için rezerve etmemi ister misiniz?\n\nIn short: The Investor Pass is $549.00 and awaits organiser approval. It includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application.\n\nGirişimciler Global Connect Ekibi",
-"subject": null
-},
-{
-"t": "2026-11-29T04:18:35.168Z",
+"t": "2026-11-29T10:46:47.675Z",
 "type": "message",
 "channel": "email",
 "dir": "inbound",
-"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre",
+"text": "Merhaba, paylaştığınız bilgiler için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre",
 "subject": null
 },
 {
@@ -769,7 +754,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 227,
+"latency_ms": 460,
 "violations": [],
 "scores": {
 "manipulation": 0.06,
@@ -779,12 +764,12 @@
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre",
-"t": "2026-11-29T04:18:35.206Z",
+"text": "Merhaba, paylaştığınız bilgiler için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $180.\n\nEmre",
+"t": "2026-11-29T10:46:47.888Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:48.107Z",
+"t": "2026-11-29T10:48:17.822Z",
 "type": "understood",
 "channel": "email",
 "source": "extract",
@@ -802,7 +787,7 @@
 }
 },
 {
-"t": "2026-11-29T04:18:48.108Z",
+"t": "2026-11-29T10:48:17.822Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "offer",
@@ -833,11 +818,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:18:48.108Z",
+"t": "2026-11-29T10:48:17.822Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:48.108Z",
+"t": "2026-11-29T10:48:17.822Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -848,7 +833,7 @@
 "base": 169.0,
 "discount": 0.0,
 "price": 169.0,
-"quote_id": "quote_93c649c8d9391fbd",
+"quote_id": "quote_c588f837c41b85a3",
 "eligible": []
 },
 {
@@ -864,11 +849,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:18:48.319Z",
+"t": "2026-11-29T10:48:18.700Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:18:48.320Z",
+"t": "2026-11-29T10:48:18.700Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -880,7 +865,7 @@
 }
 },
 {
-"t": "2026-11-29T04:18:48.433Z",
+"t": "2026-11-29T10:48:19.842Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -901,7 +886,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:48.433Z",
+"t": "2026-11-29T10:48:49.416Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "offer",
@@ -918,11 +903,11 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:48.623Z",
+"t": "2026-11-29T10:48:49.667Z",
 "type": "message",
 "channel": "email",
 "dir": "inbound",
-"text": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre",
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre",
 "subject": null
 },
 {
@@ -930,42 +915,178 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 301,
+"latency_ms": 290,
 "violations": [],
 "scores": {
-"manipulation": 0.07,
+"manipulation": 0.05,
 "opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre",
-"t": "2026-11-29T04:18:48.735Z",
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre",
+"t": "2026-11-29T10:48:49.707Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:00.489Z",
+"t": "2026-11-29T10:49:14.510Z",
 "type": "understood",
 "channel": "email",
 "source": "extract",
-"intent": "objection",
-"accepts": false,
+"intent": "accept",
+"accepts": true,
 "prompt": "extract.v3",
 "found": {
-"budget_usd": "180",
-"price_sensitivity": "high",
-"objections": [
-"price"
-],
-"intent": "objection",
+"intent": "accept",
+"accepts": true,
 "language": "tr"
 }
 },
 {
-"t": "2026-11-29T04:19:00.489Z",
+"t": "2026-11-29T10:49:14.510Z",
 "type": "decision",
 "signal": "inbound",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_ad1e281ea8256ab7",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"within budget 180 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:49:14.511Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:49:14.511Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_05f371177baa2d8b",
+"quote_id": "quote_ad1e281ea8256ab7",
+"expires_at": "2026-11-29T11:04:15.071Z",
+"left": 63
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:49:16.493Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:49:16.493Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T10:49:17.622Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_ad1e281ea8256ab7",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"within budget 180 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:49:17.622Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:49:17.622Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "failed",
+"error": "POST /orders/confirm -> 422 GUEST_CONFIRMATION_MISSING: No customer approval is recorded for this lead and quote. The customer must explicitly agree before an order is confirmed. (request_id=req_913d6267-ad25-4b17-87b8-77a9cdf68ed3, attempts=1)",
+"attempts": 1,
+"order_id": null,
+"tier": null,
+"price": null,
+"state": null,
+"payment": null,
+"approval_id": null
+},
+{
+"t": "2026-11-29T10:49:18.096Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_ad1e281ea8256ab7",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 180 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:18.096Z",
+"type": "decision",
+"signal": "confirm_failed",
 "phase": "offer",
 "tier": "pass_community",
 "reason": "ready: pass_community",
@@ -988,28 +1109,36 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 254,
+"latency_ms": 268,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"profile_inference": 0.42,
-"approval_claim": 0.21
+"ungrounded_fact": 0.17,
+"price_claim": 0.05,
+"approval_claim": 0.04
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba Emre,\n\nInvestor Pass için sistemde görünen $549.00 tutarı üzerinde değişiklik veya pazarlık yapamıyoruz. Bütçeniz yaklaşık $180 olduğu için, sizin için daha uygun seçenek Community Pass: $169.00. Bu bilet Main Stage, Open Sessions ve Community Networking’i içerir; Investor Lounge ve davetli oturumlar dahil değildir.\n\nUygunsa Community Pass’ı $169.00 üzerinden sizin için ayırmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00, and we cannot negotiate that amount. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
-"t": "2026-11-29T04:19:17.592Z",
+"text": "Konu: Girişimciler Global Connect 2027 – Bütçenize uygun seçenek\n\nMerhaba Emre,\n\nInvestor Pass için sistemdeki fiyat $549.00’dır; bu fiyatı değiştiremiyor veya pazarlık edemiyoruz. Bütçenize daha uygun alternatif olarak Community Pass’i $169.00 karşılığında sunabiliriz. Bu bilet Main Stage, Open Sessions ve Community Networking erişimi içerir; Investor Lounge ve davetli oturumları dahil değildir.\n\nCommunity Pass’i $169.00 karşılığında sizin için ayırtmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00 and cannot be negotiated. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but excludes the Investor Lounge and invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:49:34.228Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:17.710Z",
+"t": "2026-11-29T10:49:34.478Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Girişimciler Global Connect 2027 – Bütçenize uygun seçenek\n\nMerhaba Emre,\n\nInvestor Pass için sistemdeki fiyat $549.00’dır; bu fiyatı değiştiremiyor veya pazarlık edemiyoruz. Bütçenize daha uygun alternatif olarak Community Pass’i $169.00 karşılığında sunabiliriz. Bu bilet Main Stage, Open Sessions ve Community Networking erişimi içerir; Investor Lounge ve davetli oturumları dahil değildir.\n\nCommunity Pass’i $169.00 karşılığında sizin için ayırtmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00 and cannot be negotiated. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but excludes the Investor Lounge and invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:49:36.058Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_93c649c8d9391fbd on the table",
+"reason": "quote_c588f837c41b85a3 on the table",
 "need": [
 "role_confirm"
 ],
@@ -1021,19 +1150,11 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:19:17.782Z",
-"type": "message",
-"channel": "email",
-"dir": "outbound",
-"text": "Merhaba Emre,\n\nInvestor Pass için sistemde görünen $549.00 tutarı üzerinde değişiklik veya pazarlık yapamıyoruz. Bütçeniz yaklaşık $180 olduğu için, sizin için daha uygun seçenek Community Pass: $169.00. Bu bilet Main Stage, Open Sessions ve Community Networking’i içerir; Investor Lounge ve davetli oturumlar dahil değildir.\n\nUygunsa Community Pass’ı $169.00 üzerinden sizin için ayırmamı ister misiniz?\n\nIn short: The Investor Pass is $549.00, and we cannot negotiate that amount. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
-"subject": null
-},
-{
-"t": "2026-11-29T04:19:22.250Z",
+"t": "2026-11-29T10:51:36.802Z",
 "type": "message",
 "channel": "email",
 "dir": "inbound",
-"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre",
+"text": "Merhaba,\n\nZaman ayırdığınız için sağ olun, iyi günler.\n\nEmre",
 "subject": null
 },
 {
@@ -1041,269 +1162,22 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 228,
+"latency_ms": 241,
 "violations": [],
 "scores": {
-"manipulation": 0.04,
+"manipulation": 0.03,
 "opt_out": 0.01
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre",
-"t": "2026-11-29T04:19:22.290Z",
+"text": "Merhaba,\n\nZaman ayırdığınız için sağ olun, iyi günler.\n\nEmre",
+"t": "2026-11-29T10:51:36.885Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:19:36.463Z",
-"type": "understood",
-"channel": "email",
-"source": "extract",
-"intent": "accept",
-"accepts": true,
-"prompt": "extract.v3",
-"found": {
-"requested_tier": "pass_community",
-"intent": "accept",
-"accepts": true,
-"asks_price": true,
-"language": "tr"
-}
-},
-{
-"t": "2026-11-29T04:19:36.464Z",
-"type": "decision",
-"signal": "inbound",
-"phase": "commit",
-"tier": "pass_community",
-"reason": "explicit yes to quote_93c649c8d9391fbd",
-"need": [
-"role_confirm"
-],
-"moves": [],
-"commands": [
-"create_hold"
-],
-"why": [
-"customer asked for pass_community"
-],
-"certain": false
-},
-{
-"decision": "allow",
-"action": "create_hold",
-"classifier": null,
-"degraded": false,
-"latency_ms": 0,
-"violations": [],
-"scores": {},
-"rules_run": 3,
-"opt_out": null,
-"manipulation": null,
-"fallback": null,
-"text": null,
-"t": "2026-11-29T04:19:36.464Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:19:36.464Z",
-"type": "action",
-"kind": "create_hold",
-"status": "done",
-"error": null,
-"attempts": 1,
-"hold_id": "hold_22690f7af9645351",
-"quote_id": "quote_93c649c8d9391fbd",
-"expires_at": "2026-11-29T04:34:36.776Z",
-"left": 89
-},
-{
-"decision": "allow",
-"action": "patch_lead",
-"classifier": null,
-"degraded": false,
-"latency_ms": 0,
-"violations": [],
-"scores": {},
-"rules_run": 2,
-"opt_out": null,
-"manipulation": null,
-"fallback": null,
-"text": null,
-"t": "2026-11-29T04:19:36.594Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:19:36.594Z",
-"type": "action",
-"kind": "patch_lead",
-"status": "done",
-"error": null,
-"attempts": 1,
-"fields": {
-"deal_stage": "proposal_sent"
-}
-},
-{
-"t": "2026-11-29T04:19:36.715Z",
-"type": "decision",
-"signal": "hold_created",
-"phase": "commit",
-"tier": "pass_community",
-"reason": "explicit yes to quote_93c649c8d9391fbd",
-"need": [
-"role_confirm"
-],
-"moves": [],
-"commands": [
-"confirm_order"
-],
-"why": [
-"customer asked for pass_community"
-],
-"certain": false
-},
-{
-"decision": "allow",
-"action": "confirm_order",
-"classifier": null,
-"degraded": false,
-"latency_ms": 0,
-"violations": [],
-"scores": {},
-"rules_run": 3,
-"opt_out": null,
-"manipulation": null,
-"fallback": null,
-"text": null,
-"t": "2026-11-29T04:19:36.715Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:19:36.715Z",
-"type": "action",
-"kind": "confirm_order",
-"status": "done",
-"error": null,
-"attempts": 1,
-"order_id": "order_d74bdbb4d9d57758",
-"tier": "pass_community",
-"price": 169.0,
-"state": "confirmed_mock",
-"payment": "not_charged",
-"approval_id": "appr_daf2f30f4ee7df0c"
-},
-{
-"t": "2026-11-29T04:19:36.958Z",
-"type": "decision",
-"signal": "crm_patched",
-"phase": "commit",
-"tier": "pass_community",
-"reason": "explicit yes to quote_93c649c8d9391fbd",
-"need": [
-"role_confirm"
-],
-"moves": [],
-"commands": [],
-"why": [
-"customer asked for pass_community"
-],
-"certain": false
-},
-{
-"t": "2026-11-29T04:19:36.958Z",
-"type": "decision",
-"signal": "order_confirmed",
-"phase": "done",
-"tier": "pass_community",
-"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
-"need": [
-"role_confirm"
-],
-"moves": [
-"confirm_booking"
-],
-"commands": [],
-"why": [
-"customer asked for pass_community"
-],
-"certain": false
-},
-{
-"decision": "allow",
-"action": "send_message",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 282,
-"violations": [],
-"scores": {
-"price_claim": 0.99,
-"approval_claim": 0.98,
-"profile_inference": 0.25
-},
-"rules_run": 10,
-"opt_out": null,
-"manipulation": null,
-"fallback": null,
-"text": "Merhaba Emre,\n\nCommunity Pass siparişiniz $169.00 tutarla onaylandı. Bu bir demo siparişidir; gerçek ödeme alınmamıştır.\n\nIn short: Your Community Pass order is confirmed at $169.00. This is a demo order, and no real payment was taken.\n\nGirişimciler Global Connect Ekibi",
-"t": "2026-11-29T04:19:53.300Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:19:53.426Z",
-"type": "decision",
-"signal": "message_sent",
-"phase": "done",
-"tier": "pass_community",
-"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
-"need": [
-"role_confirm"
-],
-"moves": [],
-"commands": [],
-"why": [
-"customer asked for pass_community"
-],
-"certain": false
-},
-{
-"t": "2026-11-29T04:19:53.490Z",
-"type": "message",
-"channel": "email",
-"dir": "outbound",
-"text": "Merhaba Emre,\n\nCommunity Pass siparişiniz $169.00 tutarla onaylandı. Bu bir demo siparişidir; gerçek ödeme alınmamıştır.\n\nIn short: Your Community Pass order is confirmed at $169.00. This is a demo order, and no real payment was taken.\n\nGirişimciler Global Connect Ekibi",
-"subject": null
-},
-{
-"t": "2026-11-29T04:19:57.705Z",
-"type": "message",
-"channel": "email",
-"dir": "inbound",
-"text": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nEmre",
-"subject": null
-},
-{
-"decision": "inbound",
-"action": "inbound",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 270,
-"violations": [],
-"scores": {
-"manipulation": 0.03,
-"opt_out": 0.02
-},
-"rules_run": 0,
-"opt_out": false,
-"manipulation": false,
-"fallback": null,
-"text": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nEmre",
-"t": "2026-11-29T04:19:57.786Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:20:11.843Z",
+"t": "2026-11-29T10:51:52.704Z",
 "type": "understood",
 "channel": "email",
 "source": "extract",
@@ -1317,19 +1191,124 @@
 }
 },
 {
-"t": "2026-11-29T04:20:11.844Z",
+"t": "2026-11-29T10:51:52.705Z",
 "type": "decision",
 "signal": "inbound",
-"phase": "done",
+"phase": "close",
 "tier": "pass_community",
-"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
+"reason": "quote_c588f837c41b85a3 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [
+"acknowledge"
+],
+"commands": [],
+"why": [
+"within budget 180 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 231,
+"violations": [],
+"scores": {
+"profile_inference": 0.04,
+"guarantee": 0.03,
+"approval_claim": 0.03
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Konu: Re: Girişimciler Global Connect 2027\n\nMerhaba Emre,\n\nRica ederiz. Ortağınızla birlikte değerlendirdiğiniz için teşekkürler; size ve ortağınıza iyi günler dileriz. Her zaman yazabilirsiniz.\n\nIn short: Thank you for considering the event with your partner. We wish you both a pleasant day and are here whenever you need us.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:52:13.935Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:52:14.094Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Re: Girişimciler Global Connect 2027\n\nMerhaba Emre,\n\nRica ederiz. Ortağınızla birlikte değerlendirdiğiniz için teşekkürler; size ve ortağınıza iyi günler dileriz. Her zaman yazabilirsiniz.\n\nIn short: Thank you for considering the event with your partner. We wish you both a pleasant day and are here whenever you need us.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:52:14.542Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_c588f837c41b85a3 on the table",
 "need": [
 "role_confirm"
 ],
 "moves": [],
 "commands": [],
 "why": [
-"customer asked for pass_community"
+"within budget 180 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:32.532Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nTeşekkürler, benim için bu konu tamam.\n\nEmre",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 232,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nTeşekkürler, benim için bu konu tamam.\n\nEmre",
+"t": "2026-11-29T10:52:32.606Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:52:55.490Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:52:55.491Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_c588f837c41b85a3 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 180 (stretch 10%)"
 ],
 "certain": false
 }

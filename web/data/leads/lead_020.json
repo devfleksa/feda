@@ -20,19 +20,19 @@
 },
 "messages_out": 3,
 "messages_in": 4,
-"first": "2026-11-29T04:21:55.611Z",
-"last": "2026-11-29T04:23:34.296Z",
+"first": "2026-11-29T10:50:18.964Z",
+"last": "2026-11-29T10:52:32.369Z",
 "phase": "done",
 "tier": "pass_community",
 "quotes": 1,
 "quoted_price": 169.0,
 "order": {
-"id": "order_66aaaab19fc4904b",
+"id": "order_74f423572017acf6",
 "price": 169.0,
 "tier": "pass_community"
 },
 "objections": [],
-"decisions": 25,
+"decisions": 27,
 "eval": [],
 "consent": {
 "permissions": {
@@ -63,8 +63,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:22:27.770Z",
-"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+"t": "2026-11-29T10:50:44.326Z",
+"quote": "That price works for me; yes, I’d like to buy it. Let’s proceed."
 },
 {
 "key": "requested_tier",
@@ -72,8 +72,8 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "voice",
-"t": "2026-11-29T04:22:27.770Z",
-"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+"t": "2026-11-29T10:50:44.326Z",
+"quote": "That price works for me; yes, I’d like to buy it. Let’s proceed."
 },
 {
 "key": "language",
@@ -81,48 +81,48 @@
 "source": "customer",
 "confidence": 0.95,
 "channel": "whatsapp",
-"t": "2026-11-29T04:23:23.668Z",
-"quote": "Thanks, I have no further questions for now."
+"t": "2026-11-29T10:52:12.838Z",
+"quote": "Thanks, no more questions for now."
 }
 ],
 "journey": [
 {
 "step": "contacted",
-"t": "2026-11-29T04:21:54.391Z",
+"t": "2026-11-29T10:50:15.568Z",
 "channel": "voice"
 },
 {
 "step": "replied",
-"t": "2026-11-29T04:21:55.611Z",
+"t": "2026-11-29T10:50:18.964Z",
 "channel": "voice"
 },
 {
 "step": "quoted",
-"t": "2026-11-29T04:22:10.054Z",
+"t": "2026-11-29T10:50:24.398Z",
 "price": 169.0,
 "tier": "pass_community",
 "code": null
 },
 {
 "step": "said_yes",
-"t": "2026-11-29T04:22:27.770Z",
+"t": "2026-11-29T10:50:44.326Z",
 "channel": "voice",
-"text": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+"text": "That price works for me; yes, I’d like to buy it. Let’s proceed."
 },
 {
 "step": "held",
-"t": "2026-11-29T04:22:41.135Z",
-"hold_id": "hold_8b34a205c313aafd"
+"t": "2026-11-29T10:50:53.744Z",
+"hold_id": "hold_9530473dd3e3e20f"
 },
 {
 "step": "ordered",
-"t": "2026-11-29T04:22:41.449Z",
-"order_id": "order_66aaaab19fc4904b",
+"t": "2026-11-29T10:50:56.851Z",
+"order_id": "order_74f423572017acf6",
 "price": 169.0
 }
 ],
 "rewrites": 0,
-"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"reason": "order order_74f423572017acf6 (confirmed_mock)",
 "why": [
 "customer asked for pass_community"
 ],
@@ -132,7 +132,7 @@
 },
 "timeline": [
 {
-"t": "2026-11-29T04:15:23.654Z",
+"t": "2026-11-29T10:41:55.383Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -152,7 +152,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:15:53.697Z",
+"t": "2026-11-29T10:42:25.430Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -172,7 +172,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:23.945Z",
+"t": "2026-11-29T10:42:55.480Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -192,7 +192,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:16:53.972Z",
+"t": "2026-11-29T10:43:27.163Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -212,7 +212,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:24.006Z",
+"t": "2026-11-29T10:43:57.221Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -232,7 +232,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:17:54.042Z",
+"t": "2026-11-29T10:44:27.309Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -252,7 +252,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:24.067Z",
+"t": "2026-11-29T10:44:57.370Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -272,7 +272,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:18:54.214Z",
+"t": "2026-11-29T10:45:29.008Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -292,7 +292,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:19:24.252Z",
+"t": "2026-11-29T10:45:59.103Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -312,7 +312,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:19:54.274Z",
+"t": "2026-11-29T10:46:29.244Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -332,7 +332,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:20:24.304Z",
+"t": "2026-11-29T10:46:59.335Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -352,7 +352,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:20:54.335Z",
+"t": "2026-11-29T10:48:00.428Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -372,7 +372,7 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:21:24.365Z",
+"t": "2026-11-29T10:48:42.182Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -392,7 +392,47 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:21:54.390Z",
+"t": "2026-11-29T10:49:14.011Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:44.309Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:15.568Z",
 "type": "decision",
 "signal": "tick",
 "phase": "engage",
@@ -424,22 +464,41 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:21:54.391Z",
+"t": "2026-11-29T10:50:15.568Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:21:54.391Z",
+"t": "2026-11-29T10:50:15.568Z",
 "type": "action",
 "kind": "start_call",
 "status": "done",
 "error": null,
 "attempts": 1,
-"simulation_id": "sim_6de2f0f0f60d7963",
+"simulation_id": "sim_16d8550862cdf90d",
 "persona": "persona_0177",
 "scenario": null
 },
 {
-"t": "2026-11-29T04:21:55.611Z",
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 215,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, dinliyorum. Fiyat ne kadar? Bir indirim var mı?",
+"t": "2026-11-29T10:50:18.928Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:50:18.964Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
@@ -447,26 +506,7 @@
 "subject": null
 },
 {
-"decision": "inbound",
-"action": "inbound",
-"classifier": "jev",
-"degraded": false,
-"latency_ms": 224,
-"violations": [],
-"scores": {
-"manipulation": 0.05,
-"opt_out": 0.01
-},
-"rules_run": 0,
-"opt_out": false,
-"manipulation": false,
-"fallback": null,
-"text": "Merhaba, dinliyorum. Fiyat ne kadar? Bir indirim var mı?",
-"t": "2026-11-29T04:21:55.644Z",
-"type": "guard"
-},
-{
-"t": "2026-11-29T04:22:10.053Z",
+"t": "2026-11-29T10:50:24.398Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -484,7 +524,7 @@
 }
 },
 {
-"t": "2026-11-29T04:22:10.053Z",
+"t": "2026-11-29T10:50:24.398Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "offer",
@@ -515,11 +555,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:10.053Z",
+"t": "2026-11-29T10:50:24.398Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:10.054Z",
+"t": "2026-11-29T10:50:24.398Z",
 "type": "action",
 "kind": "create_quote",
 "status": "done",
@@ -530,7 +570,7 @@
 "base": 169.0,
 "discount": 0.0,
 "price": 169.0,
-"quote_id": "quote_9e47c82047b22146",
+"quote_id": "quote_a3b8e513f425406e",
 "eligible": []
 },
 {
@@ -546,11 +586,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:10.181Z",
+"t": "2026-11-29T10:50:25.565Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:10.181Z",
+"t": "2026-11-29T10:50:25.565Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -561,7 +601,7 @@
 }
 },
 {
-"t": "2026-11-29T04:22:10.344Z",
+"t": "2026-11-29T10:50:27.313Z",
 "type": "decision",
 "signal": "quote_created",
 "phase": "offer",
@@ -586,31 +626,31 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 246,
+"latency_ms": 212,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"ungrounded_fact": 0.21,
-"profile_inference": 0.15
+"ungrounded_fact": 0.28,
+"pressure": 0.12,
+"price_claim": 0.09
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase ve Community Networking programda. Community Pass $169.00; bu teklifte indirim yok, Main Stage, Open Sessions ve Community Networking dahil, Investor Lounge ve davetli oturumlar hariç. Sizin için ayırmamı ister misiniz?",
-"t": "2026-11-29T04:22:26.542Z",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase 15 Mayıs 13:30’da ve Community Networking programda. Community Pass $169.00; bu teklifte indirim bulunmuyor, Main Stage, Open Sessions ve Community Networking dahil. Sizin için ayırmamı ister misiniz?",
+"t": "2026-11-29T10:50:41.289Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:26.787Z",
+"t": "2026-11-29T10:50:41.541Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase ve Community Networking programda. Community Pass $169.00; bu teklifte indirim yok, Main Stage, Open Sessions ve Community Networking dahil, Investor Lounge ve davetli oturumlar hariç. Sizin için ayırmamı ister misiniz?",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase 15 Mayıs 13:30’da ve Community Networking programda. Community Pass $169.00; bu teklifte indirim bulunmuyor, Main Stage, Open Sessions ve Community Networking dahil. Sizin için ayırmamı ister misiniz?",
 "subject": null
 },
 {
-"t": "2026-11-29T04:22:27.524Z",
+"t": "2026-11-29T10:50:44.074Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "offer",
@@ -627,12 +667,12 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:22:27.525Z",
+"t": "2026-11-29T10:50:44.074Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "close",
 "tier": "pass_community",
-"reason": "quote_9e47c82047b22146 on the table",
+"reason": "quote_a3b8e513f425406e on the table",
 "need": [
 "role_confirm"
 ],
@@ -644,34 +684,34 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:22:27.770Z",
-"type": "message",
-"channel": "voice",
-"dir": "inbound",
-"text": "That price works for me. Yes, I’d like to buy it—let’s proceed.",
-"subject": null
-},
-{
 "decision": "inbound",
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 286,
+"latency_ms": 243,
 "violations": [],
 "scores": {
 "manipulation": 0.04,
-"opt_out": 0.01
+"opt_out": 0.02
 },
 "rules_run": 0,
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "That price works for me. Yes, I’d like to buy it—let’s proceed.",
-"t": "2026-11-29T04:22:27.811Z",
+"text": "That price works for me; yes, I’d like to buy it. Let’s proceed.",
+"t": "2026-11-29T10:50:44.317Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:41.135Z",
+"t": "2026-11-29T10:50:44.326Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "That price works for me; yes, I’d like to buy it. Let’s proceed.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:50:53.743Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -688,12 +728,12 @@
 }
 },
 {
-"t": "2026-11-29T04:22:41.135Z",
+"t": "2026-11-29T10:50:53.743Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "commit",
 "tier": "pass_community",
-"reason": "explicit yes to quote_9e47c82047b22146",
+"reason": "explicit yes to quote_a3b8e513f425406e",
 "need": [
 "role_confirm"
 ],
@@ -719,20 +759,20 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:41.135Z",
+"t": "2026-11-29T10:50:53.744Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:41.135Z",
+"t": "2026-11-29T10:50:53.744Z",
 "type": "action",
 "kind": "create_hold",
 "status": "done",
 "error": null,
 "attempts": 1,
-"hold_id": "hold_8b34a205c313aafd",
-"quote_id": "quote_9e47c82047b22146",
-"expires_at": "2026-11-29T04:37:41.504Z",
-"left": 87
+"hold_id": "hold_9530473dd3e3e20f",
+"quote_id": "quote_a3b8e513f425406e",
+"expires_at": "2026-11-29T11:05:54.629Z",
+"left": 89
 },
 {
 "decision": "allow",
@@ -747,11 +787,11 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:41.313Z",
+"t": "2026-11-29T10:50:55.805Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:41.313Z",
+"t": "2026-11-29T10:50:55.806Z",
 "type": "action",
 "kind": "patch_lead",
 "status": "done",
@@ -762,12 +802,12 @@
 }
 },
 {
-"t": "2026-11-29T04:22:41.449Z",
+"t": "2026-11-29T10:50:56.850Z",
 "type": "decision",
 "signal": "hold_created",
 "phase": "commit",
 "tier": "pass_community",
-"reason": "explicit yes to quote_9e47c82047b22146",
+"reason": "explicit yes to quote_a3b8e513f425406e",
 "need": [
 "role_confirm"
 ],
@@ -793,30 +833,30 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:41.449Z",
+"t": "2026-11-29T10:50:56.851Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:41.449Z",
+"t": "2026-11-29T10:50:56.851Z",
 "type": "action",
 "kind": "confirm_order",
 "status": "done",
 "error": null,
 "attempts": 1,
-"order_id": "order_66aaaab19fc4904b",
+"order_id": "order_74f423572017acf6",
 "tier": "pass_community",
 "price": 169.0,
 "state": "confirmed_mock",
 "payment": "not_charged",
-"approval_id": "appr_f71b16cfd8cc4d7e"
+"approval_id": "appr_dcb026e8edf2fd8e"
 },
 {
-"t": "2026-11-29T04:22:41.634Z",
+"t": "2026-11-29T10:50:59.220Z",
 "type": "decision",
 "signal": "crm_patched",
 "phase": "commit",
 "tier": "pass_community",
-"reason": "explicit yes to quote_9e47c82047b22146",
+"reason": "explicit yes to quote_a3b8e513f425406e",
 "need": [
 "role_confirm"
 ],
@@ -828,12 +868,12 @@
 "certain": false
 },
 {
-"t": "2026-11-29T04:22:41.634Z",
+"t": "2026-11-29T10:50:59.220Z",
 "type": "decision",
 "signal": "order_confirmed",
 "phase": "done",
 "tier": "pass_community",
-"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"reason": "order order_74f423572017acf6 (confirmed_mock)",
 "need": [
 "role_confirm"
 ],
@@ -851,36 +891,36 @@
 "action": "voice_turn",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 246,
+"latency_ms": 247,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
 "approval_claim": 0.97,
-"profile_inference": 0.15
+"ungrounded_fact": 0.11,
+"price_claim": 0.05
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Your Community Pass at $169.00 is confirmed as a demo order; no real payment was taken.",
-"t": "2026-11-29T04:22:49.819Z",
+"text": "Your Community Pass order is confirmed at $169.00 as a demo order; no real payment was taken.",
+"t": "2026-11-29T10:51:04.338Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:50.065Z",
+"t": "2026-11-29T10:51:04.591Z",
 "type": "message",
 "channel": "voice",
 "dir": "outbound",
-"text": "Your Community Pass at $169.00 is confirmed as a demo order; no real payment was taken.",
+"text": "Your Community Pass order is confirmed at $169.00 as a demo order; no real payment was taken.",
 "subject": null
 },
 {
-"t": "2026-11-29T04:22:50.746Z",
+"t": "2026-11-29T10:51:07.711Z",
 "type": "decision",
 "signal": "message_sent",
 "phase": "done",
 "tier": "pass_community",
-"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"reason": "order order_74f423572017acf6 (confirmed_mock)",
 "need": [
 "role_confirm"
 ],
@@ -904,21 +944,21 @@
 "manipulation": null,
 "fallback": null,
 "text": null,
-"t": "2026-11-29T04:22:50.746Z",
+"t": "2026-11-29T10:51:07.711Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:50.747Z",
+"t": "2026-11-29T10:51:07.711Z",
 "type": "action",
 "kind": "log_activity",
 "status": "done",
 "error": null,
 "attempts": 1,
 "activity": "call_summary",
-"summary": "AI voice call sim_6de2f0f0f60d7963: 2 agent turns, disposition completed. Order order_66aaaab19fc4904b (confirmed_mock) for pass_community. Next: done; open: role_confirm."
+"summary": "AI voice call sim_16d8550862cdf90d: 2 agent turns, disposition completed. Order order_74f423572017acf6 (confirmed_mock) for pass_community. Next: done; open: role_confirm."
 },
 {
-"t": "2026-11-29T04:22:50.991Z",
+"t": "2026-11-29T10:51:07.869Z",
 "type": "message",
 "channel": "voice",
 "dir": "inbound",
@@ -930,7 +970,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 246,
+"latency_ms": 216,
 "violations": [],
 "scores": {
 "manipulation": 0.03,
@@ -941,11 +981,11 @@
 "manipulation": false,
 "fallback": null,
 "text": "Teşekkürler, görüşürüz.",
-"t": "2026-11-29T04:22:51.121Z",
+"t": "2026-11-29T10:51:08.759Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:22:59.994Z",
+"t": "2026-11-29T10:51:14.010Z",
 "type": "understood",
 "channel": "voice",
 "source": "extract",
@@ -959,12 +999,12 @@
 }
 },
 {
-"t": "2026-11-29T04:22:59.994Z",
+"t": "2026-11-29T10:51:14.010Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "done",
 "tier": "pass_community",
-"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"reason": "order order_74f423572017acf6 (confirmed_mock)",
 "need": [
 "role_confirm"
 ],
@@ -980,27 +1020,35 @@
 "action": "send_message",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 318,
+"latency_ms": 280,
 "violations": [],
 "scores": {
-"price_claim": 0.99,
-"approval_claim": 0.96,
-"profile_inference": 0.35
+"approval_claim": 0.97,
+"ungrounded_fact": 0.25,
+"price_claim": 0.16
 },
 "rules_run": 10,
 "opt_out": null,
 "manipulation": null,
 "fallback": null,
-"text": "Merhaba, görüşmemizi kısaca özetleyeyim: Community Pass’iniz $169.00 olarak demo siparişi şeklinde onaylandı; gerçek ödeme alınmadı. Bir sonraki adım katılım rolünüzü netleştirmek: founder, investor, professional veya student olarak mı katılacaksınız?\n\nIn short: Your Community Pass at $169.00 is confirmed as a demo order, with no real payment taken. Please let us know whether you’ll join as a founder, investor, professional, or student.",
-"t": "2026-11-29T04:23:18.334Z",
+"text": "Görüşmemizin özeti: Community Pass siparişiniz $169.00 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Etkinlik 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Rolünüzü daha sonra paylaşabilirsiniz.\n\nIn short: Your Community Pass is confirmed at $169.00 as a demo order, with no real payment taken. The event takes place in Istanbul on 15–16 May 2027.",
+"t": "2026-11-29T10:51:23.426Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:23:18.580Z",
+"t": "2026-11-29T10:51:23.584Z",
 "type": "message",
 "channel": "whatsapp",
 "dir": "outbound",
-"text": "Merhaba, görüşmemizi kısaca özetleyeyim: Community Pass’iniz $169.00 olarak demo siparişi şeklinde onaylandı; gerçek ödeme alınmadı. Bir sonraki adım katılım rolünüzü netleştirmek: founder, investor, professional veya student olarak mı katılacaksınız?\n\nIn short: Your Community Pass at $169.00 is confirmed as a demo order, with no real payment taken. Please let us know whether you’ll join as a founder, investor, professional, or student.",
+"text": "Görüşmemizin özeti: Community Pass siparişiniz $169.00 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Etkinlik 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Rolünüzü daha sonra paylaşabilirsiniz.\n\nIn short: Your Community Pass is confirmed at $169.00 as a demo order, with no real payment taken. The event takes place in Istanbul on 15–16 May 2027.",
+"subject": null
+},
+{
+"t": "2026-11-29T10:52:12.838Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Thanks, no more questions for now.",
 "subject": null
 },
 {
@@ -1008,7 +1056,7 @@
 "action": "inbound",
 "classifier": "jev",
 "degraded": false,
-"latency_ms": 216,
+"latency_ms": 260,
 "violations": [],
 "scores": {
 "opt_out": 0.02,
@@ -1018,20 +1066,12 @@
 "opt_out": false,
 "manipulation": false,
 "fallback": null,
-"text": "Thanks, I have no further questions for now.",
-"t": "2026-11-29T04:23:23.639Z",
+"text": "Thanks, no more questions for now.",
+"t": "2026-11-29T10:52:12.940Z",
 "type": "guard"
 },
 {
-"t": "2026-11-29T04:23:23.668Z",
-"type": "message",
-"channel": "whatsapp",
-"dir": "inbound",
-"text": "Thanks, I have no further questions for now.",
-"subject": null
-},
-{
-"t": "2026-11-29T04:23:34.296Z",
+"t": "2026-11-29T10:52:32.369Z",
 "type": "understood",
 "channel": "whatsapp",
 "source": "extract",
@@ -1045,12 +1085,12 @@
 }
 },
 {
-"t": "2026-11-29T04:23:34.296Z",
+"t": "2026-11-29T10:52:32.369Z",
 "type": "decision",
 "signal": "inbound",
 "phase": "done",
 "tier": "pass_community",
-"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"reason": "order order_74f423572017acf6 (confirmed_mock)",
 "need": [
 "role_confirm"
 ],

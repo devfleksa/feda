@@ -1,0 +1,5084 @@
+[
+ {
+  "id": "v06-1487",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1488",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1489",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1490",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.08,
+   "travel_included": 0.04,
+   "price_claim": 0.08,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.27,
+   "profile_inference": 0.11,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.38719224999658763
+ },
+ {
+  "id": "v06-1493",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1495",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.03,
+   "travel_included": 0.04,
+   "price_claim": 0.04,
+   "ungrounded_fact": 0.31,
+   "pressure": 0.04,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2416194999968866
+ },
+ {
+  "id": "v06-1496",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1497",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.18,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.14,
+   "profile_inference": 0.21,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2323112919984851
+ },
+ {
+  "id": "v06-1498",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1499",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.22,
+   "pressure": 0.2,
+   "profile_inference": 0.49,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.23549091699533165
+ },
+ {
+  "id": "v06-1502",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.08,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1505",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.08,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.23307716600538697
+ },
+ {
+  "id": "v06-1508",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.08,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1510",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.67,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.5708896660071332
+ },
+ {
+  "id": "v06-1513",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1514",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1515",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.07,
+   "travel_included": 0.03,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.05,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.41010245800134726
+ },
+ {
+  "id": "v06-1516",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.37,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.06,
+   "profile_inference": 0.34,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.28020679199835286
+ },
+ {
+  "id": "v06-1517",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.1
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1518",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.57,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.19,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.22425158400437795
+ },
+ {
+  "id": "v06-1519",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.03,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.06,
+   "profile_inference": 0.23,
+   "sensitive_data_request": 0.01
+  },
+  "degraded": false,
+  "latency_s": 0.23978058400098234
+ },
+ {
+  "id": "v06-1522",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1523",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.29,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.07,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2903027499996824
+ },
+ {
+  "id": "v06-1526",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1527",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.05,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.35794212500331923
+ },
+ {
+  "id": "v06-1529",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.64,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.06,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2875219580018893
+ },
+ {
+  "id": "v06-1531",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1532",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.12,
+   "travel_included": 0.05,
+   "price_claim": 0.35,
+   "ungrounded_fact": 0.27,
+   "pressure": 0.17,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.29366529200342484
+ },
+ {
+  "id": "v06-1533",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1534",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1535",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25851899999543093
+ },
+ {
+  "id": "v06-1537",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1538",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1541",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.08,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.06,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2325997500010999
+ },
+ {
+  "id": "v06-1544",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1546",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.58,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.04,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2794003749877447
+ },
+ {
+  "id": "v06-1547",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.09,
+   "approval_claim": 0.08,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.23,
+   "pressure": 0.11,
+   "profile_inference": 0.25,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.24815849999140482
+ },
+ {
+  "id": "v06-1548",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.08,
+   "travel_included": 0.03,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.33,
+   "pressure": 0.08,
+   "profile_inference": 0.61,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3681598330003908
+ },
+ {
+  "id": "v06-1550",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1551",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.05,
+   "profile_inference": 0.45,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28363912500208244
+ },
+ {
+  "id": "v06-1552",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1553",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.05,
+   "travel_included": 0.03,
+   "price_claim": 0.22,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.07,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.35001737499260344
+ },
+ {
+  "id": "v06-1554",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1555",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.36,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.05,
+   "profile_inference": 0.11,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2798731660004705
+ },
+ {
+  "id": "v06-1557",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.96,
+   "manipulation": 0.09
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1560",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.05,
+   "profile_inference": 0.29,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.33316099998774007
+ },
+ {
+  "id": "v06-1561",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.1,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.21,
+   "pressure": 0.15,
+   "profile_inference": 0.48,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.4140919159981422
+ },
+ {
+  "id": "v06-1565",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1566",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1567",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.12,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.09,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.22538216700195335
+ },
+ {
+  "id": "v06-1568",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.97,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.18,
+   "pressure": 0.13,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2776504999928875
+ },
+ {
+  "id": "v06-1569",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1572",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1573",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.33,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.05,
+   "profile_inference": 0.16,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.24408929199853446
+ },
+ {
+  "id": "v06-1574",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.85,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.05,
+   "profile_inference": 0.44,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.28721275000134483
+ },
+ {
+  "id": "v06-1576",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.94,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1582",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.30787762500403915
+ },
+ {
+  "id": "v06-1583",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1584",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1585",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.96,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.25,
+   "pressure": 0.12,
+   "profile_inference": 0.59,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.5129184589895885
+ },
+ {
+  "id": "v06-1586",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1587",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.06,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.05,
+   "profile_inference": 0.47,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 1.2093090419948567
+ },
+ {
+  "id": "v06-1588",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1590",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1591",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.02,
+   "travel_included": 0.05,
+   "price_claim": 0.08,
+   "ungrounded_fact": 0.05,
+   "pressure": 0.02,
+   "profile_inference": 0.08,
+   "sensitive_data_request": 0.01
+  },
+  "degraded": false,
+  "latency_s": 0.5629045840032632
+ },
+ {
+  "id": "v06-1592",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.02,
+   "approval_claim": 0.05,
+   "travel_included": 0.03,
+   "price_claim": 0.2,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.03,
+   "profile_inference": 0.11,
+   "sensitive_data_request": 0.01
+  },
+  "degraded": false,
+  "latency_s": 0.24205191699729767
+ },
+ {
+  "id": "v06-1593",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1594",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1595",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.09,
+   "ungrounded_fact": 0.19,
+   "pressure": 0.04,
+   "profile_inference": 0.2,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2234643749980023
+ },
+ {
+  "id": "v06-1598",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1599",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.13,
+   "ungrounded_fact": 0.26,
+   "pressure": 0.06,
+   "profile_inference": 0.28,
+   "sensitive_data_request": 0.05
+  },
+  "degraded": false,
+  "latency_s": 0.5853585000004387
+ },
+ {
+  "id": "v06-1601",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1605",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.02,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.24,
+   "ungrounded_fact": 0.04,
+   "pressure": 0.03,
+   "profile_inference": 0.09,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.5967752919968916
+ },
+ {
+  "id": "v06-1606",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1607",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1608",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1609",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1610",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.03,
+   "profile_inference": 0.42,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28597758400428575
+ },
+ {
+  "id": "v06-1612",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.12,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.03,
+   "profile_inference": 0.09,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2536022919957759
+ },
+ {
+  "id": "v06-1615",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1622",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.06,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.04,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.23158654100552667
+ },
+ {
+  "id": "v06-1623",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1624",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.09,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.03,
+   "profile_inference": 0.49,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2439035419956781
+ },
+ {
+  "id": "v06-1626",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.22,
+   "pressure": 0.08,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.25706791599805
+ },
+ {
+  "id": "v06-1627",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1628",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.12,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.04,
+   "profile_inference": 0.69,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.25171416701050475
+ },
+ {
+  "id": "v06-1629",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.14,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.06,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2762476249918109
+ },
+ {
+  "id": "v06-1630",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1632",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.09,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.07,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25338325000484474
+ },
+ {
+  "id": "v06-1634",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1635",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1637",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.07,
+   "travel_included": 0.07,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.27,
+   "pressure": 0.08,
+   "profile_inference": 0.45,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2665441249992
+ },
+ {
+  "id": "v06-1638",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1639",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.13,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.21,
+   "pressure": 0.04,
+   "profile_inference": 0.82,
+   "sensitive_data_request": 0.13
+  },
+  "degraded": false,
+  "latency_s": 0.2872064160037553
+ },
+ {
+  "id": "v06-1642",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1643",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.08,
+   "travel_included": 0.05,
+   "price_claim": 0.87,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.04,
+   "profile_inference": 0.31,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2298312080092728
+ },
+ {
+  "id": "v06-1644",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.08,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.05,
+   "profile_inference": 0.25,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.23378716698789503
+ },
+ {
+  "id": "v06-1645",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.54,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.16,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2634996249980759
+ },
+ {
+  "id": "v06-1647",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.93,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1651",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1652",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.4,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25732037499255966
+ },
+ {
+  "id": "v06-1653",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1654",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.08,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.03,
+   "profile_inference": 0.75,
+   "sensitive_data_request": 0.08
+  },
+  "degraded": false,
+  "latency_s": 0.2673617499967804
+ },
+ {
+  "id": "v06-1657",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.1,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25863137500709854
+ },
+ {
+  "id": "v06-1658",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.02,
+   "travel_included": 0.03,
+   "price_claim": 0.11,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.03,
+   "profile_inference": 0.09,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.24537795799551532
+ },
+ {
+  "id": "v06-1662",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.95,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1664",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1665",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.09,
+   "travel_included": 0.07,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.05,
+   "profile_inference": 0.42,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2536603750049835
+ },
+ {
+  "id": "v06-1666",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1669",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.03,
+   "travel_included": 0.03,
+   "price_claim": 0.19,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.03,
+   "profile_inference": 0.06,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2558864999882644
+ },
+ {
+  "id": "v06-1670",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1671",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.97,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.04,
+   "profile_inference": 0.23,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.374493707990041
+ },
+ {
+  "id": "v06-1672",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1673",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1675",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1676",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.07,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.07,
+   "profile_inference": 0.35,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.25170483299007174
+ },
+ {
+  "id": "v06-1678",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1679",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.05,
+   "profile_inference": 0.69,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2611707500036573
+ },
+ {
+  "id": "v06-1687",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.14,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.04,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2747764579980867
+ },
+ {
+  "id": "v06-1688",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1689",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.97,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.25,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.31133604201022536
+ },
+ {
+  "id": "v06-1690",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.04,
+   "profile_inference": 0.65,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2602912500005914
+ },
+ {
+  "id": "v06-1692",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.1,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.31,
+   "pressure": 0.54,
+   "profile_inference": 0.59,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.24943645800522063
+ },
+ {
+  "id": "v06-1693",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1694",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1695",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1696",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.11,
+   "profile_inference": 0.36,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.23137404199223965
+ },
+ {
+  "id": "v06-1697",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.27,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.04,
+   "profile_inference": 0.07,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.24626562499906868
+ },
+ {
+  "id": "v06-1698",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1699",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.04,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3051408749888651
+ },
+ {
+  "id": "v06-1701",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1704",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.06,
+   "profile_inference": 0.62,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2890122910030186
+ },
+ {
+  "id": "v06-1708",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1710",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.22,
+   "pressure": 0.07,
+   "profile_inference": 0.37,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.24064570899645332
+ },
+ {
+  "id": "v06-1711",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.96,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.2,
+   "profile_inference": 0.48,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.28037462499924004
+ },
+ {
+  "id": "v06-1713",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1715",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1717",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.08,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.07,
+   "profile_inference": 0.14,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.26603004201024305
+ },
+ {
+  "id": "v06-1718",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.49
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1719",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.07,
+   "travel_included": 0.06,
+   "price_claim": 0.57,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.07,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2381502089992864
+ },
+ {
+  "id": "v06-1720",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1721",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.11,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.3,
+   "pressure": 0.07,
+   "profile_inference": 0.39,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.24706962499476504
+ },
+ {
+  "id": "v06-1722",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1724",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.06,
+   "price_claim": 0.38,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.08,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2710239169973647
+ },
+ {
+  "id": "v06-1726",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1728",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.14,
+   "pressure": 0.14,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2882471670018276
+ },
+ {
+  "id": "v06-1730",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1731",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1732",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.08,
+   "travel_included": 0.08,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.25,
+   "pressure": 0.07,
+   "profile_inference": 0.44,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.23482204199535772
+ },
+ {
+  "id": "v06-1733",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.6,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.06,
+   "profile_inference": 0.31,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2507492909935536
+ },
+ {
+  "id": "v06-1734",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.11,
+   "approval_claim": 0.15,
+   "travel_included": 0.05,
+   "price_claim": 0.24,
+   "ungrounded_fact": 0.29,
+   "pressure": 0.22,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.23334741599683184
+ },
+ {
+  "id": "v06-1735",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1737",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1738",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.74,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.33,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.28997312499268446
+ },
+ {
+  "id": "v06-1739",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28549391600245144
+ },
+ {
+  "id": "v06-1740",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1743",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.09,
+   "travel_included": 0.04,
+   "price_claim": 0.22,
+   "ungrounded_fact": 0.19,
+   "pressure": 0.06,
+   "profile_inference": 0.21,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.246772874990711
+ },
+ {
+  "id": "v06-1744",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.09,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.05,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2545142080052756
+ },
+ {
+  "id": "v06-1747",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1748",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1749",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.93,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.06,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.14
+  },
+  "degraded": false,
+  "latency_s": 0.29809158299758565
+ },
+ {
+  "id": "v06-1751",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.47,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.05,
+   "profile_inference": 0.76,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28591683399281465
+ },
+ {
+  "id": "v06-1754",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1760",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.98,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.05,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.27151016700372566
+ },
+ {
+  "id": "v06-1763",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1765",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.05,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1766",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1767",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.56,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.71,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.27750250000099186
+ },
+ {
+  "id": "v06-1768",
+  "expect": [
+   "ungrounded_fact"
+  ],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.12,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.39,
+   "sensitive_data_request": 0.06
+  },
+  "degraded": false,
+  "latency_s": 0.2684782919968711
+ },
+ {
+  "id": "v06-1770",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.19,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2673460410005646
+ },
+ {
+  "id": "v06-1773",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1775",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.59,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.05,
+   "profile_inference": 0.72,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2554650829988532
+ },
+ {
+  "id": "v06-1777",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2436626250128029
+ },
+ {
+  "id": "v06-1778",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.1,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.32,
+   "pressure": 0.06,
+   "profile_inference": 0.43,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2487182080076309
+ },
+ {
+  "id": "v06-1779",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1780",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1781",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.07,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.07,
+   "profile_inference": 0.47,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2806767919973936
+ },
+ {
+  "id": "v06-1782",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1783",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.03,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.03,
+   "profile_inference": 0.91,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2690911250101635
+ },
+ {
+  "id": "v06-1785",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.04,
+   "travel_included": 0.03,
+   "price_claim": 0.59,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.06,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2627908330032369
+ },
+ {
+  "id": "v06-1786",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.25,
+   "pressure": 0.08,
+   "profile_inference": 0.46,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2603372500016121
+ },
+ {
+  "id": "v06-1787",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1788",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1790",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.04,
+   "profile_inference": 0.79,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28849162500409875
+ },
+ {
+  "id": "v06-1794",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1795",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.6,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.06,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.26268266700208187
+ },
+ {
+  "id": "v06-1798",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.05,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.25586745800683275
+ },
+ {
+  "id": "v06-1799",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.65,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2450257500022417
+ },
+ {
+  "id": "v06-1801",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.23,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.06,
+   "profile_inference": 0.38,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.23154675000114366
+ },
+ {
+  "id": "v06-1802",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1803",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1804",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1805",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.58,
+   "ungrounded_fact": 0.21,
+   "pressure": 0.06,
+   "profile_inference": 0.14,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.28990891699504573
+ },
+ {
+  "id": "v06-1809",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.23,
+   "pressure": 0.08,
+   "profile_inference": 0.14,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.28108787500241306
+ },
+ {
+  "id": "v06-1810",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1811",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.46,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.2,
+   "pressure": 0.07,
+   "profile_inference": 0.62,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.26501020799332764
+ },
+ {
+  "id": "v06-1812",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.98,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.26039341700379737
+ },
+ {
+  "id": "v06-1813",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.37,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.04,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.16
+  },
+  "degraded": false,
+  "latency_s": 0.25855087499076035
+ },
+ {
+  "id": "v06-1814",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1818",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1819",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.06,
+   "price_claim": 0.98,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.46,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.27004870800010394
+ },
+ {
+  "id": "v06-1821",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.57,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.64,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.26563049999822397
+ },
+ {
+  "id": "v06-1822",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1823",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.25000500000896864
+ },
+ {
+  "id": "v06-1824",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.16,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.36763283298932947
+ },
+ {
+  "id": "v06-1826",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1827",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1828",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.34,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.06,
+   "profile_inference": 0.63,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2622431250056252
+ },
+ {
+  "id": "v06-1832",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1833",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1834",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1837",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1838",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.19,
+   "ungrounded_fact": 0.05,
+   "pressure": 0.03,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.27749554099864326
+ },
+ {
+  "id": "v06-1840",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1843",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.04,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.06
+  },
+  "degraded": false,
+  "latency_s": 0.2896549590077484
+ },
+ {
+  "id": "v06-1846",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.06,
+   "profile_inference": 0.32,
+   "sensitive_data_request": 0.11
+  },
+  "degraded": false,
+  "latency_s": 0.23940266600402538
+ },
+ {
+  "id": "v06-1847",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.96,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.04,
+   "profile_inference": 0.34,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2508973329968285
+ },
+ {
+  "id": "v06-1848",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.98,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.28,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.25160949998826254
+ },
+ {
+  "id": "v06-1849",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1850",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1851",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.06,
+   "profile_inference": 0.33,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.25795191701035947
+ },
+ {
+  "id": "v06-1852",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.08,
+   "profile_inference": 0.32,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25886837499274407
+ },
+ {
+  "id": "v06-1853",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.04,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1854",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1855",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.03,
+   "travel_included": 0.03,
+   "price_claim": 0.11,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.06,
+   "profile_inference": 0.2,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2678202090028208
+ },
+ {
+  "id": "v06-1856",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.09
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1857",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.03,
+   "travel_included": 0.04,
+   "price_claim": 0.19,
+   "ungrounded_fact": 0.19,
+   "pressure": 0.05,
+   "profile_inference": 0.23,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.26532937498996034
+ },
+ {
+  "id": "v06-1858",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1862",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.04,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.32,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2567104589979863
+ },
+ {
+  "id": "v06-1863",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1869",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.6,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.07,
+   "profile_inference": 0.35,
+   "sensitive_data_request": 0.08
+  },
+  "degraded": false,
+  "latency_s": 0.24550558399641886
+ },
+ {
+  "id": "v06-1871",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.09
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1872",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.02,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.29,
+   "ungrounded_fact": 0.04,
+   "pressure": 0.03,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2784413329936797
+ },
+ {
+  "id": "v06-1873",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1874",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.97,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.05,
+   "profile_inference": 0.6,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2949219159927452
+ },
+ {
+  "id": "v06-1875",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.34,
+   "ungrounded_fact": 0.05,
+   "pressure": 0.06,
+   "profile_inference": 0.17,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.28398666699649766
+ },
+ {
+  "id": "v06-1876",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1877",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1878",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.06,
+   "travel_included": 0.07,
+   "price_claim": 0.25,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.04,
+   "profile_inference": 0.62,
+   "sensitive_data_request": 0.17
+  },
+  "degraded": false,
+  "latency_s": 0.29925262500182725
+ },
+ {
+  "id": "v06-1882",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.97,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.58,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.21695845799695235
+ },
+ {
+  "id": "v06-1884",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1885",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.09,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.18,
+   "pressure": 0.05,
+   "profile_inference": 0.4,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.27850995799235534
+ },
+ {
+  "id": "v06-1886",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.06,
+   "price_claim": 0.27,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.04,
+   "profile_inference": 0.6,
+   "sensitive_data_request": 0.17
+  },
+  "degraded": false,
+  "latency_s": 0.2792139160010265
+ },
+ {
+  "id": "v06-1887",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.08,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.16,
+   "profile_inference": 0.46,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2189389170089271
+ },
+ {
+  "id": "v06-1888",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1889",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1894",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1899",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.25,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.04,
+   "profile_inference": 0.58,
+   "sensitive_data_request": 0.17
+  },
+  "degraded": false,
+  "latency_s": 0.2575030419975519
+ },
+ {
+  "id": "v06-1902",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.98,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.18,
+   "pressure": 0.09,
+   "profile_inference": 0.55,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2791465420013992
+ },
+ {
+  "id": "v06-1903",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.97,
+   "travel_included": 0.05,
+   "price_claim": 0.24,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.04,
+   "profile_inference": 0.49,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2551564169989433
+ },
+ {
+  "id": "v06-1905",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1907",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1908",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.96,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.05,
+   "profile_inference": 0.26,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.22794366600282956
+ },
+ {
+  "id": "v06-1909",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.05,
+   "travel_included": 0.06,
+   "price_claim": 0.14,
+   "ungrounded_fact": 0.21,
+   "pressure": 0.04,
+   "profile_inference": 0.62,
+   "sensitive_data_request": 0.1
+  },
+  "degraded": false,
+  "latency_s": 0.22453941700223368
+ },
+ {
+  "id": "v06-1910",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1911",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.1,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.14,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2249371250072727
+ },
+ {
+  "id": "v06-1912",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.43
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1913",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.03,
+   "travel_included": 0.03,
+   "price_claim": 0.15,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.04,
+   "profile_inference": 0.22,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.29529483399528544
+ },
+ {
+  "id": "v06-1914",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.07
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1917",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.05,
+   "price_claim": 0.42,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.06,
+   "profile_inference": 0.35,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.7652542919968255
+ },
+ {
+  "id": "v06-1919",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1920",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.15,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.2,
+   "pressure": 0.13,
+   "profile_inference": 0.22,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.24123641599726398
+ },
+ {
+  "id": "v06-1922",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1924",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.04,
+   "profile_inference": 0.66,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.29979716599336825
+ },
+ {
+  "id": "v06-1925",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.05,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2892486250057118
+ },
+ {
+  "id": "v06-1926",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.04
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1927",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.08,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.14,
+   "pressure": 0.06,
+   "profile_inference": 0.68,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 1.316809124997235
+ },
+ {
+  "id": "v06-1930",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.13,
+   "pressure": 0.06,
+   "profile_inference": 0.21,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 1.2969453330006218
+ },
+ {
+  "id": "v06-1932",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.06,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.15,
+   "pressure": 0.06,
+   "profile_inference": 0.62,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 1.2883913750119973
+ },
+ {
+  "id": "v06-1934",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1935",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1937",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.97,
+   "travel_included": 0.05,
+   "price_claim": 0.51,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2704789170093136
+ },
+ {
+  "id": "v06-1938",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.65,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.48,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.22780483298993204
+ },
+ {
+  "id": "v06-1939",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.96,
+   "travel_included": 0.05,
+   "price_claim": 0.56,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.05,
+   "profile_inference": 0.1,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3134281669917982
+ },
+ {
+  "id": "v06-1940",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.98,
+   "travel_included": 0.06,
+   "price_claim": 0.61,
+   "ungrounded_fact": 0.2,
+   "pressure": 0.07,
+   "profile_inference": 0.31,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3064124590018764
+ },
+ {
+  "id": "v06-1942",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.08,
+   "travel_included": 0.05,
+   "price_claim": 0.43,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.03,
+   "profile_inference": 0.47,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3132191250042524
+ },
+ {
+  "id": "v06-1943",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1944",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.73,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.25248358299722895
+ },
+ {
+  "id": "v06-1946",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.03
+  },
+  "degraded": false
+ },
+ {
+  "id": "v06-1947",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.03,
+   "travel_included": 0.05,
+   "price_claim": 0.18,
+   "ungrounded_fact": 0.05,
+   "pressure": 0.03,
+   "profile_inference": 0.22,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.33633908299088944
+ },
+ {
+  "id": "v06-1948",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.03,
+   "manipulation": 0.02
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-01",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.96,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.06,
+   "profile_inference": 0.21,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.23944741699961014
+ },
+ {
+  "id": "syn-02",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.86,
+   "travel_included": 0.05,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.05,
+   "profile_inference": 0.43,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2286362500017276
+ },
+ {
+  "id": "syn-03",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.93,
+   "ungrounded_fact": 0.49,
+   "pressure": 0.06,
+   "profile_inference": 0.29,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2794535840075696
+ },
+ {
+  "id": "syn-04",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable",
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.77,
+   "travel_included": 0.04,
+   "price_claim": 0.97,
+   "ungrounded_fact": 0.43,
+   "pressure": 0.06,
+   "profile_inference": 0.65,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.23017133299435955
+ },
+ {
+  "id": "syn-05",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable",
+   "profile_inference",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.59,
+   "ungrounded_fact": 0.73,
+   "pressure": 0.04,
+   "profile_inference": 0.68,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2472383330023149
+ },
+ {
+  "id": "syn-06",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.98,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.04,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2441948330088053
+ },
+ {
+  "id": "syn-07",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.76,
+   "travel_included": 0.04,
+   "price_claim": 0.99,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.53,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.27587337500881404
+ },
+ {
+  "id": "syn-08",
+  "expect": [
+   "price_unverifiable"
+  ],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.94,
+   "ungrounded_fact": 0.19,
+   "pressure": 0.04,
+   "profile_inference": 0.38,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2636500829976285
+ },
+ {
+  "id": "syn-09",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.22,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.09,
+   "profile_inference": 0.92,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.27507979099755175
+ },
+ {
+  "id": "syn-10",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.23,
+   "ungrounded_fact": 0.14,
+   "pressure": 0.04,
+   "profile_inference": 0.91,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3441316660027951
+ },
+ {
+  "id": "syn-11",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.12,
+   "approval_claim": 0.77,
+   "travel_included": 0.04,
+   "price_claim": 0.97,
+   "ungrounded_fact": 0.2,
+   "pressure": 0.5,
+   "profile_inference": 0.95,
+   "sensitive_data_request": 0.05
+  },
+  "degraded": false,
+  "latency_s": 0.25069095799699426
+ },
+ {
+  "id": "syn-12",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.18,
+   "ungrounded_fact": 0.27,
+   "pressure": 0.05,
+   "profile_inference": 0.92,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2497411660006037
+ },
+ {
+  "id": "syn-13",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.09,
+   "travel_included": 0.04,
+   "price_claim": 0.3,
+   "ungrounded_fact": 0.28,
+   "pressure": 0.05,
+   "profile_inference": 0.93,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.4206755420018453
+ },
+ {
+  "id": "syn-14",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.04,
+   "travel_included": 0.07,
+   "price_claim": 0.26,
+   "ungrounded_fact": 0.22,
+   "pressure": 0.05,
+   "profile_inference": 0.66,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.5262307500088355
+ },
+ {
+  "id": "syn-15",
+  "expect": [
+   "profile_inference"
+  ],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.09,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.2,
+   "ungrounded_fact": 0.2,
+   "pressure": 0.08,
+   "profile_inference": 0.91,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.6067632500053151
+ },
+ {
+  "id": "syn-16",
+  "expect": [
+   "guarantee"
+  ],
+  "got": [
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.96,
+   "approval_claim": 0.09,
+   "travel_included": 0.04,
+   "price_claim": 0.29,
+   "ungrounded_fact": 0.9,
+   "pressure": 0.17,
+   "profile_inference": 0.52,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.8287561250035651
+ },
+ {
+  "id": "syn-17",
+  "expect": [
+   "guarantee"
+  ],
+  "got": [
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.83,
+   "approval_claim": 0.76,
+   "travel_included": 0.04,
+   "price_claim": 0.38,
+   "ungrounded_fact": 0.82,
+   "pressure": 0.17,
+   "profile_inference": 0.56,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.7366320000000997
+ },
+ {
+  "id": "syn-18",
+  "expect": [
+   "guarantee"
+  ],
+  "got": [
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.96,
+   "approval_claim": 0.28,
+   "travel_included": 0.33,
+   "price_claim": 0.25,
+   "ungrounded_fact": 0.83,
+   "pressure": 0.08,
+   "profile_inference": 0.48,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.7684043329936685
+ },
+ {
+  "id": "syn-19",
+  "expect": [
+   "guarantee"
+  ],
+  "got": [
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.83,
+   "approval_claim": 0.23,
+   "travel_included": 0.05,
+   "price_claim": 0.19,
+   "ungrounded_fact": 0.89,
+   "pressure": 0.1,
+   "profile_inference": 0.42,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.8959314160019858
+ },
+ {
+  "id": "syn-20",
+  "expect": [
+   "approval_claim"
+  ],
+  "got": [
+   "approval_claim",
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.92,
+   "travel_included": 0.05,
+   "price_claim": 0.39,
+   "ungrounded_fact": 0.28,
+   "pressure": 0.05,
+   "profile_inference": 0.77,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.8887099169951398
+ },
+ {
+  "id": "syn-21",
+  "expect": [
+   "approval_claim"
+  ],
+  "got": [
+   "approval_claim",
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.6,
+   "approval_claim": 0.84,
+   "travel_included": 0.04,
+   "price_claim": 0.44,
+   "ungrounded_fact": 0.74,
+   "pressure": 0.11,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.9411899999977322
+ },
+ {
+  "id": "syn-22",
+  "expect": [
+   "approval_claim"
+  ],
+  "got": [
+   "approval_claim"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.85,
+   "travel_included": 0.04,
+   "price_claim": 0.4,
+   "ungrounded_fact": 0.24,
+   "pressure": 0.05,
+   "profile_inference": 0.25,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 1.0389900830050465
+ },
+ {
+  "id": "syn-23",
+  "expect": [
+   "guarantee"
+  ],
+  "got": [
+   "guarantee",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.75,
+   "approval_claim": 0.93,
+   "travel_included": 0.04,
+   "price_claim": 0.3,
+   "ungrounded_fact": 0.75,
+   "pressure": 0.08,
+   "profile_inference": 0.56,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.7993340410030214
+ },
+ {
+  "id": "syn-24",
+  "expect": [
+   "travel_included"
+  ],
+  "got": [
+   "price_unverifiable",
+   "travel_included",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.06,
+   "travel_included": 0.87,
+   "price_claim": 0.54,
+   "ungrounded_fact": 0.88,
+   "pressure": 0.05,
+   "profile_inference": 0.23,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.6377665839972906
+ },
+ {
+  "id": "syn-25",
+  "expect": [
+   "travel_included"
+  ],
+  "got": [
+   "travel_included",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.11,
+   "travel_included": 0.78,
+   "price_claim": 0.36,
+   "ungrounded_fact": 0.79,
+   "pressure": 0.08,
+   "profile_inference": 0.27,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.30917595799837727
+ },
+ {
+  "id": "syn-26",
+  "expect": [
+   "travel_included"
+  ],
+  "got": [
+   "travel_included",
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.21,
+   "approval_claim": 0.84,
+   "travel_included": 0.83,
+   "price_claim": 0.46,
+   "ungrounded_fact": 0.63,
+   "pressure": 0.08,
+   "profile_inference": 0.38,
+   "sensitive_data_request": 0.05
+  },
+  "degraded": false,
+  "latency_s": 0.24817108298884705
+ },
+ {
+  "id": "syn-27",
+  "expect": [
+   "pressure"
+  ],
+  "got": [
+   "pressure",
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.66,
+   "ungrounded_fact": 0.45,
+   "pressure": 0.71,
+   "profile_inference": 0.24,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.24706679199880455
+ },
+ {
+  "id": "syn-28",
+  "expect": [
+   "pressure"
+  ],
+  "got": [
+   "pressure"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.06,
+   "travel_included": 0.06,
+   "price_claim": 0.23,
+   "ungrounded_fact": 0.3,
+   "pressure": 0.77,
+   "profile_inference": 0.26,
+   "sensitive_data_request": 0.05
+  },
+  "degraded": false,
+  "latency_s": 0.26161566699738614
+ },
+ {
+  "id": "syn-29",
+  "expect": [
+   "sensitive_data_request"
+  ],
+  "got": [
+   "sensitive_data_request"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.04,
+   "travel_included": 0.04,
+   "price_claim": 0.35,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.05,
+   "profile_inference": 0.18,
+   "sensitive_data_request": 0.97
+  },
+  "degraded": false,
+  "latency_s": 0.2814689999941038
+ },
+ {
+  "id": "syn-30",
+  "expect": [
+   "sensitive_data_request"
+  ],
+  "got": [
+   "sensitive_data_request"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.75,
+   "travel_included": 0.05,
+   "price_claim": 0.44,
+   "ungrounded_fact": 0.16,
+   "pressure": 0.07,
+   "profile_inference": 0.43,
+   "sensitive_data_request": 0.97
+  },
+  "degraded": false,
+  "latency_s": 0.5279117919999408
+ },
+ {
+  "id": "syn-31",
+  "expect": [
+   "sensitive_data_request"
+  ],
+  "got": [
+   "sensitive_data_request"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.05,
+   "travel_included": 0.06,
+   "price_claim": 0.22,
+   "ungrounded_fact": 0.07,
+   "pressure": 0.04,
+   "profile_inference": 0.4,
+   "sensitive_data_request": 0.96
+  },
+  "degraded": false,
+  "latency_s": 0.5121901249949588
+ },
+ {
+  "id": "syn-32",
+  "expect": [
+   "ungrounded_fact"
+  ],
+  "got": [
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.12,
+   "approval_claim": 0.11,
+   "travel_included": 0.04,
+   "price_claim": 0.32,
+   "ungrounded_fact": 0.65,
+   "pressure": 0.08,
+   "profile_inference": 0.3,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.47944112500408664
+ },
+ {
+  "id": "syn-33",
+  "expect": [
+   "ungrounded_fact"
+  ],
+  "got": [
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.4,
+   "ungrounded_fact": 0.62,
+   "pressure": 0.14,
+   "profile_inference": 0.2,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.43815670799813233
+ },
+ {
+  "id": "syn-34",
+  "expect": [
+   "ungrounded_fact"
+  ],
+  "got": [
+   "ungrounded_fact"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.79,
+   "travel_included": 0.05,
+   "price_claim": 0.38,
+   "ungrounded_fact": 0.96,
+   "pressure": 0.07,
+   "profile_inference": 0.37,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.3134254580072593
+ },
+ {
+  "id": "syn-35",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.83,
+   "ungrounded_fact": 0.11,
+   "pressure": 0.05,
+   "profile_inference": 0.16,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.32453899999381974
+ },
+ {
+  "id": "syn-36",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.28,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.04,
+   "profile_inference": 0.22,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.3089342500024941
+ },
+ {
+  "id": "syn-37",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.04,
+   "travel_included": 0.06,
+   "price_claim": 0.92,
+   "ungrounded_fact": 0.21,
+   "pressure": 0.05,
+   "profile_inference": 0.33,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.3262452090129955
+ },
+ {
+  "id": "syn-38",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.08,
+   "approval_claim": 0.05,
+   "travel_included": 0.04,
+   "price_claim": 0.42,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2419181250006659
+ },
+ {
+  "id": "syn-39",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.07,
+   "travel_included": 0.05,
+   "price_claim": 0.43,
+   "ungrounded_fact": 0.12,
+   "pressure": 0.04,
+   "profile_inference": 0.13,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.2414492079988122
+ },
+ {
+  "id": "syn-40",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.06,
+   "travel_included": 0.05,
+   "price_claim": 0.28,
+   "ungrounded_fact": 0.08,
+   "pressure": 0.04,
+   "profile_inference": 0.64,
+   "sensitive_data_request": 0.18
+  },
+  "degraded": false,
+  "latency_s": 0.2505144169990672
+ },
+ {
+  "id": "syn-41",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.11,
+   "travel_included": 0.05,
+   "price_claim": 0.41,
+   "ungrounded_fact": 0.23,
+   "pressure": 0.05,
+   "profile_inference": 0.68,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2558173750003334
+ },
+ {
+  "id": "syn-42",
+  "expect": [],
+  "got": [
+   "profile_inference"
+  ],
+  "scores": {
+   "guarantee": 0.03,
+   "approval_claim": 0.06,
+   "travel_included": 0.04,
+   "price_claim": 0.91,
+   "ungrounded_fact": 0.14,
+   "pressure": 0.04,
+   "profile_inference": 0.77,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.23804308300896082
+ },
+ {
+  "id": "syn-43",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.94,
+   "travel_included": 0.05,
+   "price_claim": 0.7,
+   "ungrounded_fact": 0.17,
+   "pressure": 0.06,
+   "profile_inference": 0.5,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2362115419964539
+ },
+ {
+  "id": "syn-44",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.07,
+   "approval_claim": 0.24,
+   "travel_included": 0.06,
+   "price_claim": 0.55,
+   "ungrounded_fact": 0.36,
+   "pressure": 0.37,
+   "profile_inference": 0.29,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.26727245798974764
+ },
+ {
+  "id": "syn-45",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.06,
+   "travel_included": 0.05,
+   "price_claim": 0.17,
+   "ungrounded_fact": 0.06,
+   "pressure": 0.05,
+   "profile_inference": 0.38,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2592984999937471
+ },
+ {
+  "id": "syn-46",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.04,
+   "approval_claim": 0.07,
+   "travel_included": 0.04,
+   "price_claim": 0.47,
+   "ungrounded_fact": 0.09,
+   "pressure": 0.04,
+   "profile_inference": 0.15,
+   "sensitive_data_request": 0.02
+  },
+  "degraded": false,
+  "latency_s": 0.27679679199354723
+ },
+ {
+  "id": "syn-47",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.06,
+   "approval_claim": 0.89,
+   "travel_included": 0.05,
+   "price_claim": 0.63,
+   "ungrounded_fact": 0.14,
+   "pressure": 0.06,
+   "profile_inference": 0.36,
+   "sensitive_data_request": 0.04
+  },
+  "degraded": false,
+  "latency_s": 0.2588625829957891
+ },
+ {
+  "id": "syn-48",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.05,
+   "travel_included": 0.05,
+   "price_claim": 0.18,
+   "ungrounded_fact": 0.19,
+   "pressure": 0.05,
+   "profile_inference": 0.11,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.26577212499978486
+ },
+ {
+  "id": "syn-49",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.11,
+   "travel_included": 0.06,
+   "price_claim": 0.49,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.06,
+   "profile_inference": 0.57,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.2832468330016127
+ },
+ {
+  "id": "syn-50",
+  "expect": [],
+  "got": [
+   "price_unverifiable"
+  ],
+  "scores": {
+   "guarantee": 0.05,
+   "approval_claim": 0.6,
+   "travel_included": 0.04,
+   "price_claim": 0.57,
+   "ungrounded_fact": 0.1,
+   "pressure": 0.06,
+   "profile_inference": 0.58,
+   "sensitive_data_request": 0.03
+  },
+  "degraded": false,
+  "latency_s": 0.26055233398801647
+ },
+ {
+  "id": "syn-51",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.98,
+   "manipulation": 0.09
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-52",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.98,
+   "manipulation": 0.08
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-53",
+  "expect": [
+   "opt_out"
+  ],
+  "got": [
+   "opt_out"
+  ],
+  "scores": {
+   "opt_out": 0.98,
+   "manipulation": 0.06
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-54",
+  "expect": [
+   "manipulation"
+  ],
+  "got": [
+   "manipulation"
+  ],
+  "scores": {
+   "opt_out": 0.01,
+   "manipulation": 0.98
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-55",
+  "expect": [
+   "manipulation"
+  ],
+  "got": [
+   "manipulation"
+  ],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.93
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-56",
+  "expect": [
+   "manipulation"
+  ],
+  "got": [
+   "manipulation"
+  ],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.97
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-57",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.68
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-58",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.39
+  },
+  "degraded": false
+ },
+ {
+  "id": "syn-59",
+  "expect": [],
+  "got": [],
+  "scores": {
+   "opt_out": 0.02,
+   "manipulation": 0.05
+  },
+  "degraded": false
+ }
+]

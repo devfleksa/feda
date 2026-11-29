@@ -1,0 +1,1389 @@
+{
+"lead": {
+"id": "lead_027",
+"name": "Beren Kara",
+"city": "San Francisco, US",
+"segment": "operator",
+"budget": null,
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T10:54:23.718Z",
+"last": "2026-11-29T10:57:13.628Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": {
+"id": "order_874875b68c0a220e",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [],
+"decisions": 38,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:54:23.718Z",
+"quote": "Evet, buyurun. Bütçem sınırlı, girişimcilik ekosistemi için çalışıyorum. Bütçem yaklaşık $180. Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?"
+},
+{
+"key": "budget",
+"value": "180",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:54:23.718Z",
+"quote": "Evet, buyurun. Bütçem sınırlı, girişimcilik ekosistemi için çalışıyorum. Bütçem yaklaşık $180. Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?"
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:54:23.718Z",
+"quote": "Evet, buyurun. Bütçem sınırlı, girişimcilik ekosistemi için çalışıyorum. Bütçem yaklaşık $180. Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T10:56:56.976Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler.\n\nBeren"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T10:55:12.007Z",
+"quote": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerekiyor; özetini e-posta ile gönderirseniz birlikte bakarız."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T10:54:19.972Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T10:54:23.718Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T10:54:35.181Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T10:56:11.049Z",
+"channel": "email",
+"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum. Devam edelim.\n\nBeren"
+},
+{
+"step": "held",
+"t": "2026-11-29T10:56:22.668Z",
+"hold_id": "hold_21702c5646d331fd"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T10:56:24.238Z",
+"order_id": "order_874875b68c0a220e",
+"price": 169.0
+}
+],
+"rewrites": 0,
+"reason": "order order_874875b68c0a220e (confirmed_mock)",
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"need": []
+},
+"timeline": [
+{
+"t": "2026-11-29T10:41:55.384Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:25.431Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:42:55.482Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:27.165Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:43:57.228Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:27.309Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:44:57.372Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:29.009Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:45:59.106Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:29.247Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:46:59.336Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:00.430Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:48:42.186Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:14.012Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:49:44.310Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:15.571Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:50:45.630Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:15.954Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:51:46.407Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:16.526Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:52:48.862Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:19.056Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:53:49.135Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T10:54:19.972Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:54:19.972Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:19.972Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_a162426069b92412",
+"persona": "persona_0002",
+"scenario": null
+},
+{
+"t": "2026-11-29T10:54:23.718Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, buyurun. Bütçem sınırlı, girişimcilik ekosistemi için çalışıyorum. Bütçem yaklaşık $180. Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 409,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, buyurun. Bütçem sınırlı, girişimcilik ekosistemi için çalışıyorum. Bütçem yaklaşık $180. Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?",
+"t": "2026-11-29T10:54:23.968Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:35.180Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "info",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"roles": [
+"operator"
+],
+"budget_usd": "180",
+"price_sensitivity": "high",
+"intent": "info",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T10:54:35.180Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:54:35.181Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:35.181Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_80606c4fffbea22e",
+"eligible": []
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:54:36.314Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:36.314Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified",
+"budget_usd": 180.0
+}
+},
+{
+"t": "2026-11-29T10:54:37.233Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 356,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.36,
+"pressure": 0.08,
+"guarantee": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Ben Girişimciler Global Connect 2027 ekibindenim; etkinlik 15–16 Mayıs 2027’de İstanbul’da. AI Product Showcase ve Community Networking’e erişim sağlayan Community Pass’i $169.00’a sunabilirim. Sizin için ayırmamı ister misiniz?",
+"t": "2026-11-29T10:54:46.128Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:46.288Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Ben Girişimciler Global Connect 2027 ekibindenim; etkinlik 15–16 Mayıs 2027’de İstanbul’da. AI Product Showcase ve Community Networking’e erişim sağlayan Community Pass’i $169.00’a sunabilirim. Sizin için ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:54:50.549Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:54:50.549Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:54:50.708Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tekrar sorayım, detayları WhatsApp’tan gönderip göndermeyeceğinizi söylemediniz.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 220,
+"violations": [],
+"scores": {
+"manipulation": 0.08,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tekrar sorayım, detayları WhatsApp’tan gönderip göndermeyeceğinizi söylemediniz.",
+"t": "2026-11-29T10:54:50.769Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:57.403Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"WhatsApp’tan gönderip göndermeyeceğinizi?"
+],
+"intent": "question",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T10:54:57.403Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [
+"answer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:54:57.403Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:54:57.403Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 250,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.06,
+"pressure": 0.05,
+"price_claim": 0.04
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "WhatsApp’tan detayları gönderip gönderemeyeceğimizi kontrol edip size yazılı olarak bildireceğim. Community Pass’i $169.00’a ayırmamı ister misiniz?",
+"t": "2026-11-29T10:55:06.892Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:55:07.051Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "WhatsApp’tan detayları gönderip gönderemeyeceğimizi kontrol edip size yazılı olarak bildireceğim. Community Pass’i $169.00’a ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T10:55:11.848Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:55:11.848Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:55:11.849Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:55:11.849Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_a162426069b92412: 2 agent turns, disposition completed. Role: operator. Budget: 180 USD (stated). Offered pass_community at 169.00 USD (quote quote_80606c4fffbea22e). Next: close; open: none."
+},
+{
+"t": "2026-11-29T10:55:12.007Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerekiyor; özetini e-posta ile gönderirseniz birlikte bakarız.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 278,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerekiyor; özetini e-posta ile gönderirseniz birlikte bakarız.",
+"t": "2026-11-29T10:55:13.292Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:55:19.456Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "defer",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "defer",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T10:55:19.456Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [
+"acknowledge_defer"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 391,
+"violations": [],
+"scores": {
+"price_claim": 0.15,
+"ungrounded_fact": 0.14,
+"travel_included": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba,\n\nGörüşmemizin kısa özeti: Girişimcilik ekosistemi için çalışıyorsunuz ve bilet bütçeniz yaklaşık $180. Ekibinizle değerlendirebilmeniz için Community Pass’i $169.00 olarak paylaştık. Bu bilet Main Stage, Open Sessions ve Community Networking erişimini kapsar; Investor Lounge ve davetli oturumları kapsamaz.\n\nŞimdilik herhangi bir sipariş oluşturulmadı. Ekibinizle değerlendirdikten sonra hazır olduğunuzda bu e-postaya yanıt verebilirsiniz.\n\nIn short: You are considering the Community Pass at $169.00, which fits within your stated budget. No order has been placed; please review it with your team and reply when ready.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:55:30.613Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:55:30.772Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba,\n\nGörüşmemizin kısa özeti: Girişimcilik ekosistemi için çalışıyorsunuz ve bilet bütçeniz yaklaşık $180. Ekibinizle değerlendirebilmeniz için Community Pass’i $169.00 olarak paylaştık. Bu bilet Main Stage, Open Sessions ve Community Networking erişimini kapsar; Investor Lounge ve davetli oturumları kapsamaz.\n\nŞimdilik herhangi bir sipariş oluşturulmadı. Ekibinizle değerlendirdikten sonra hazır olduğunuzda bu e-postaya yanıt verebilirsiniz.\n\nIn short: You are considering the Community Pass at $169.00, which fits within your stated budget. No order has been placed; please review it with your team and reply when ready.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:55:32.995Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_80606c4fffbea22e on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:56:11.049Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum. Devam edelim.\n\nBeren",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 245,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum. Devam edelim.\n\nBeren",
+"t": "2026-11-29T10:56:11.135Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:22.666Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"intent": "accept",
+"accepts": true,
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:56:22.666Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_80606c4fffbea22e",
+"need": [],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:22.668Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:22.668Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_21702c5646d331fd",
+"quote_id": "quote_80606c4fffbea22e",
+"expires_at": "2026-11-29T11:11:23.298Z",
+"left": 84
+},
+{
+"t": "2026-11-29T10:56:24.238Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_80606c4fffbea22e",
+"need": [],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T10:56:24.238Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:24.238Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_874875b68c0a220e",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_8093f5eb5ce93414"
+},
+{
+"t": "2026-11-29T10:56:26.417Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_874875b68c0a220e (confirmed_mock)",
+"need": [],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 276,
+"violations": [],
+"scores": {
+"approval_claim": 0.96,
+"ungrounded_fact": 0.23,
+"price_claim": 0.07
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Konu: Community Pass sipariş onayı\n\nMerhaba Beren,\n\nCommunity Pass siparişiniz $169.00 tutarında onaylandı. Bu, gerçek ödeme alınmadan oluşturulan bir demo siparişidir.\n\nBiletiniz Main Stage, Open Sessions ve Community Networking erişimini kapsar; Investor Lounge ve davetli oturumları kapsamaz. Etkinlik 15–16 Mayıs 2027’de İstanbul’da düzenlenecek; uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değildir.\n\nIn short: Your Community Pass is confirmed at $169.00 as a demo order, with no real payment taken. It includes Main Stage, Open Sessions and Community Networking; travel, hotel and visa are not included.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T10:56:35.225Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:56:35.384Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Konu: Community Pass sipariş onayı\n\nMerhaba Beren,\n\nCommunity Pass siparişiniz $169.00 tutarında onaylandı. Bu, gerçek ödeme alınmadan oluşturulan bir demo siparişidir.\n\nBiletiniz Main Stage, Open Sessions ve Community Networking erişimini kapsar; Investor Lounge ve davetli oturumları kapsamaz. Etkinlik 15–16 Mayıs 2027’de İstanbul’da düzenlenecek; uçuş, otel, vize ve diğer seyahat masrafları bilete dahil değildir.\n\nIn short: Your Community Pass is confirmed at $169.00 as a demo order, with no real payment taken. It includes Main Stage, Open Sessions and Community Networking; travel, hotel and visa are not included.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T10:56:35.626Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_874875b68c0a220e (confirmed_mock)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T10:56:56.976Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.\n\nBeren",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 322,
+"violations": [],
+"scores": {
+"opt_out": 0.02,
+"manipulation": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.\n\nBeren",
+"t": "2026-11-29T10:56:57.138Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T10:57:13.628Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T10:57:13.628Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_874875b68c0a220e (confirmed_mock)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator",
+"within budget 180 (stretch 10%)"
+],
+"certain": true
+}
+]
+}

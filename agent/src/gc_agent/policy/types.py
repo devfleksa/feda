@@ -75,6 +75,8 @@ class GuardConfig:
     semantic_timeout_voice_s: float = 2.0
     degraded_block_sensitive: bool = True  # Jev down + sensitive topic → rewrite
     max_context_chars: int = 4000
+    classifier_turns: int = 10  # transcript turns Jev sees (was 6: facts fell out, EXP-003)
+    classifier_turn_chars: int = 600
     thresholds: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_THRESHOLDS))
 
     def th(self, label: str) -> float:

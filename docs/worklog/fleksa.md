@@ -1,5 +1,14 @@
 # Worklog: fleksa
 
+## 2026-11-29 (Jev guard false alarms, EXP-003)
+
+**Did:**
+- v0.6 trace: all 42 Jev rejections were false alarms (`price_claim` on any price talk, `profile_inference` blind to the CRM segment and to facts older than 6 turns). The templates sent after 3 rejections didn't answer the customer (lead_019, lead_023, lead_025).
+- `scripts/guard_cases.py` (logged decisions → cases with the context of that moment) and `scripts/guard_eval.py` (real guard code against live Jev). Labelled sets in `evals/guard/`.
+- Jev questions name `text` and have noul criteria; `customer_profile` in state; 10 turns; order tier in `customer_state`; campaign names in the fact sheet. False alarms 51/295 → 0/295, held out 68/544 → 2/544, recall unchanged. 243 tests.
+
+**Next:** small live run on lead_005/012/019/023/025. The shared dev run was busy at 10:25 UTC (someone else's agent, ~20k events), and `--leads` limits only openers, so coordinate first.
+
 ## 2026-11-29 (cleanup)
 
 **Did:**

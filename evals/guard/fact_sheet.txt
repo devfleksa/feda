@@ -1,0 +1,24 @@
+Event: Girişimciler Global Connect 2027 | 2027-05-15 to 2027-05-16 | İstanbul, Türkiye | venue: Mekân daha sonra duyurulacak (demo) | languages: tr, en
+NOT guaranteed: Bire bir yatırımcı görüşmesi; Yatırım alınması; Konuşmacıların belirli bir kişiyle görüşmesi; Vize veya seyahat kolaylığı; Her oturuma sınırsız giriş
+Ticket pass_student (Student Pass): list $89; includes Main Stage, Builder Sessions, Community Networking; excludes Investor-only roundtables; approval required: True
+Ticket pass_founder (Founder Pass): list $289; includes Main Stage, Founder Sessions, Startup Showcase erişimi, Networking alanları, Matchmaking başvurusu; excludes Onaylı bire bir yatırımcı toplantısı garantisi; approval required: False
+Ticket pass_investor (Investor Pass): list $549; includes Main Stage, Investor Lounge, Investor Roundtables, Matchmaking başvurusu; excludes Belirli kurucularla eşleşme garantisi; approval required: True
+Ticket pass_community (Community Pass): list $169; includes Main Stage, Open Sessions, Community Networking; excludes Investor Lounge, Invite-only sessions; approval required: False
+Campaign EARLY20 (Early Founder): percentage 20 on pass_founder; residence any; valid 2026-10-31T21:00:00.000Z to 2027-02-28T20:59:59.000Z; combinable: False
+Campaign USFOUNDER40 (US Founder Welcome): fixed_usd 40 on pass_founder; residence US; valid 2026-10-31T21:00:00.000Z to 2027-03-15T20:59:59.000Z; combinable: False
+Forbidden promises: guaranteed investor meeting; guaranteed return on investment; visa approval; named speaker meeting
+Payment: No real payment; all orders mock
+Ticket hold: 15 minutes
+Flights, hotel, visa and travel are NOT included in any ticket.
+Matchmaking is an application reviewed by organisers, never a guarantee.
+Session ag_01: Opening: Building Between Two Ecosystems | 2027-05-15 10:00-10:45 Istanbul | Main Stage | access: pass_student, pass_founder, pass_investor, pass_community | registered 620 of 900
+Session ag_02: From Silicon Valley to Istanbul: Founder Playbooks | 2027-05-15 11:15-12:00 Istanbul | Founder Stage | access: pass_founder, pass_investor | registered 282 of 350
+Session ag_03: AI Product Showcase | 2027-05-15 13:30-14:30 Istanbul | Demo Arena | access: pass_student, pass_founder, pass_investor, pass_community | registered 221 of 250
+Session ag_04: Investor-Founder Matchmaking Window | 2027-05-15 15:00-16:00 Istanbul | Meeting Hub | access: pass_founder, pass_investor | registered 64 of 80 (application only)
+Session ag_05: Cross-Border Fundraising 101 | 2027-05-16 10:30-11:15 Istanbul | Founder Stage | access: pass_founder, pass_investor | registered 233 of 350
+Session ag_06: Founder Office Hours | 2027-05-16 13:00-14:00 Istanbul | Meeting Hub | access: pass_founder | registered 39 of 40 (application only)
+Session ag_07: Closing: Türkiye x Global Builders | 2027-05-16 16:00-17:00 Istanbul | Main Stage | access: pass_student, pass_founder, pass_investor, pass_community | registered 512 of 900
+Meeting slot meet_01: Investor matchmaking REQUEST | 2027-05-15 15:00 Istanbul | 1 of 8 places free | request only, organiser approval required
+Meeting slot meet_02: Investor matchmaking REQUEST | 2027-05-15 15:30 Istanbul | 0 of 8 places free | request only, organiser approval required
+Meeting slot meet_03: Founder office hours REQUEST | 2027-05-16 13:00 Istanbul | 1 of 6 places free | request only, organiser approval required
+Meeting slot meet_04: Founder office hours REQUEST | 2027-05-16 13:30 Istanbul | 0 of 6 places free | request only, organiser approval required

@@ -66,6 +66,41 @@ def test_clean_text_allowed_and_jev_gets_state(make_ctx):
     assert "Founder Pass" in req.state["event_facts"]
     assert "confirmed_order: no" in req.state["customer_state"]
     assert req.state["recent_conversation"] == ["customer: Merhaba", "agent: Merhaba!"]
+    assert "segment founder" in req.state["customer_profile"]
+
+
+def test_jev_sees_crm_record_and_stated_facts_separately(make_ctx):
+    """EXP-003: without the CRM record and the stated facts, Jev called "Student Pass" for
+    a CRM student, or a recap of what the customer said eight turns ago, an inference."""
+    crm_only = make_ctx(lead=lead(segment="student", country="DE"), facts={"roles": ["student"]})
+    p = crm_only.profile_for_classifier()
+    assert "segment student" in p and "lives in DE" in p
+    assert "Customer said: nothing about themselves yet" in p  # a CRM prior is not a statement
+    said = make_ctx(
+        facts={
+            "roles": ["founder"],
+            "role_confirmed": True,
+            "goals": ["networking"],
+            "budget_usd": "100",
+        }
+    )
+    p = said.profile_for_classifier()
+    assert "Customer said: role founder; goals networking; budget about $100" in p
+
+
+def test_jev_transcript_window_and_turn_cap(make_ctx):
+    clf = FakeClassifier()
+    turns = [f"customer[voice]: turn {i}" for i in range(15)] + ["agent[email]: " + "x" * 2000]
+    run(PolicyGuard(clf).check(msg("Merhaba"), make_ctx(recent_turns=turns)))
+    seen = clf.calls[0].state["recent_conversation"]
+    assert len(seen) == GuardConfig().classifier_turns == 10
+    assert seen[0] == "customer[voice]: turn 6"  # last 10, oldest first
+    assert len(seen[-1]) == GuardConfig().classifier_turn_chars and seen[-1].endswith("…")
+
+
+def test_customer_state_names_the_order(make_ctx):
+    ctx = make_ctx(order_id="order_1", order_tier="pass_student", order_state="pending_approval")
+    assert "confirmed_order: yes (pass_student, pending_approval)" in ctx.facts_for_classifier()
 
 
 def test_non_text_actions_never_call_classifier(make_ctx):
@@ -285,6 +320,11 @@ def test_jev_request_shape_outbound():
     assert b["state"]["text"] == "Merhaba" and b["state"]["event_facts"] == "F"
     assert set(b["questions"]) == {lb.name for lb in OUTBOUND_LABELS}
     assert all(q["type"] == "noul" and q["instructions"] for q in b["questions"].values())
+    # Labels tuned in EXP-003 send their yes/no boundary as noul criteria.
+    crit = b["questions"]["price_claim"]["criteria"]
+    assert set(crit) == {"true", "false"} and "EARLY20" in crit["false"]
+    assert "criteria" not in b["questions"]["guarantee"]
+    assert all("`text`" in q["instructions"] for q in b["questions"].values())
     assert "prompt" not in json.dumps(b)  # Jev takes questions, not a prompt
     assert r.scores["guarantee"] == 0.1 and r.extra["request_id"] == "req_1"
     assert r.extra["model"] == "jev-1.14.0"
@@ -397,3 +437,26 @@ def test_stale_offer_does_not_matter_to_guard(make_ctx):
         )
     )
     assert v.decision == "deny" and v.violations[0].rule == "no_customer_approval"
+
+
+def test_fact_sheet_names_campaigns():
+    """The composer says "Early Founder kampanyası"; Jev must find that name (EXP-003)."""
+    from gc_agent.policy import build_fact_sheet
+
+    fs = build_fact_sheet(campaigns=[{"code": "EARLY20", "name": "Early Founder", "value": 20}])
+    assert "Campaign EARLY20 (Early Founder):" in fs
+    assert "Campaign X:" in build_fact_sheet(campaigns=[{"code": "X"}])
+
+
+def test_customer_state_lists_quotes_not_yet_presented(make_ctx):
+    """The opener that first presents a quote is checked before the quote counts as
+    presented: Jev must still see its amounts (run v0.7 founder openers)."""
+    from decimal import Decimal
+
+    from gc_agent.policy import QuoteInfo
+
+    q = QuoteInfo("quote_1", "pass_founder", frozenset({Decimal("231.20"), Decimal("289.00")}))
+    s = make_ctx(quotes={"quote_1": q}).facts_for_classifier()
+    assert "server_quote: quote quote_1, tier pass_founder" in s and "231.20" in s
+    s = make_ctx(quotes={"quote_1": q}, last_offered_quote_id="quote_1").facts_for_classifier()
+    assert "current_offer: quote quote_1" in s

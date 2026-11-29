@@ -322,11 +322,16 @@ class PolicyGuard:
     # -------------------------------------------------------------- helpers
 
     def _state(self, ctx: GuardContext) -> dict:
-        """What Jev may rely on, passed in ``state`` next to the text."""
+        """What Jev may rely on, passed in ``state`` next to the text. Each turn is cut
+        to a fixed length: the customer's facts are in ``customer_profile``, so the
+        transcript is context, and long e-mails would only dilute it."""
+        n, cap = self.cfg.classifier_turns, self.cfg.classifier_turn_chars
+        turns = [t if len(t) <= cap else t[: cap - 1] + "…" for t in ctx.recent_turns[-n:]]
         return {
             "event_facts": ctx.grounding[: self.cfg.max_context_chars],
+            "customer_profile": ctx.profile_for_classifier(),
             "customer_state": ctx.facts_for_classifier(),
-            "recent_conversation": ctx.recent_turns[-6:],
+            "recent_conversation": turns,
         }
 
     async def _classify(self, req: ClassifyRequest, channel: str | None) -> ClassifyResult | None:

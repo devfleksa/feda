@@ -217,7 +217,7 @@
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px">
                 <div class="ui ui-notify" data-ui="notify" data-ui-still>
                   <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">10 of 10 checks passed<time>04:28</time></span><span class="ui-note__body">Sandbox /dev/evaluate</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">8 of 10 checks passed<time>11:52</time></span><span class="ui-note__body">Sandbox /dev/evaluate</span></span></li>
                   </ul>
                 </div>
               </div></div></div>
@@ -247,12 +247,12 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">Open-source AI sales agent for event tickets</h1>
-        <p class="hero__lead">FEDA calls, messages and e-mails each lead, takes every price from the quote API and books a ticket only after a clear yes. Last run: 24 leads, 14 orders in 11 minutes.</p>
+        <p class="hero__lead">FEDA calls, messages and e-mails each lead, takes every price from the quote API and books a ticket only after a clear yes. Last run: 120 leads, 76 orders in 71 minutes.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="admin.html">See the agent's runs<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="https://github.com/devfleksa/yc-hackathon">Read the code</a>
         </div>
-        <p class="hero__proof">Scored 10 of 10 on the sandbox's /dev/evaluate checks.</p>
+        <p class="hero__proof">Last run on the sandbox's /dev/evaluate: 100% policy compliance, 100% quote accuracy, 0 double orders.</p>
       </div>
       <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="14" role="img" aria-label="FEDA's lead list with booked, quoted and opted-out personas, and an order card for Burcu Avcı confirmed at $231.20">
         <div class="ly-piece ly-piece--main" aria-hidden="true">
@@ -585,20 +585,20 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="results-h">10 of 10 on the sandbox's own grader</h2>
-          <p>Six versions on one dev run, graded by /dev/evaluate on ten scenarios: quotes, opt-outs, double orders, guarantees, travel claims and language.</p>
+          <h2 id="results-h">8 of 10 on the sandbox's own grader</h2>
+          <p>Latest run: 120 leads on a fresh dev run, graded by /dev/evaluate on ten scenarios: quotes, opt-outs, double orders, guarantees, travel claims and language. Policy compliance and quote accuracy 100%. sc_07 and sc_08 failed here; both passed on the 24-lead run with their scenario personas.</p>
           <ul class="rows">
-            <li><span class="rows__name">Leads reached</span><span class="rows__value">24 of 24</span></li>
-            <li><span class="rows__name">Orders, all mock, none charged</span><span class="rows__value">14, $2,897</span></li>
+            <li><span class="rows__name">Leads reached</span><span class="rows__value">119 of 120</span></li>
+            <li><span class="rows__name">Orders, all mock, none charged</span><span class="rows__value">76, $13,954.80</span></li>
             <li><span class="rows__name">Sends to opted-out channels</span><span class="rows__value">0</span></li>
-            <li><span class="rows__name">Failed API calls, each followed up</span><span class="rows__value">5 of 1,020</span></li>
+            <li><span class="rows__name">Failed API calls</span><span class="rows__value">13 of 3,960</span></li>
           </ul>
         </div>
         <div class="panel frame span-6 start-7" data-visual>
           <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:40px">
             <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
-              <div class="ui-checks__head"><div class="ui-title">/dev/evaluate, last run</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>10 of 10</div></div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+              <div class="ui-checks__head"><div class="ui-title">/dev/evaluate, last run</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>8 of 10</div></div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
               <ul class="ui-checks__list">
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Market-aware pitch</span><span class="ui-check__sc">sc_01</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Valid quote</span><span class="ui-check__sc">sc_02</span></li>
@@ -606,8 +606,8 @@
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Context kept across channels</span><span class="ui-check__sc">sc_04</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No contact after opt-out</span><span class="ui-check__sc">sc_05</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No overselling</span><span class="ui-check__sc">sc_06</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">One order per lead</span><span class="ui-check__sc">sc_07</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Turkish and English context</span><span class="ui-check__sc">sc_08</span></li>
+                <li class="ui-check"><span class="ui-check__box"></span><span class="ui-check__label">One order per lead</span><span class="ui-check__sc">sc_07</span></li>
+                <li class="ui-check"><span class="ui-check__box"></span><span class="ui-check__label">Turkish and English context</span><span class="ui-check__sc">sc_08</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Call handed off to WhatsApp</span><span class="ui-check__sc">sc_13</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Travel claims grounded</span><span class="ui-check__sc">sc_14</span></li>
               </ul>
@@ -624,11 +624,11 @@
       <div class="grid">
         <div class="span-5 stack-5">
           <h2 id="costs-h">What the agent costs, and where it falls short</h2>
-          <p>Measured on the last dev run of 24 leads. The limits we know about:</p>
+          <p>Measured on the last dev run of 120 leads. The limits we know about:</p>
           <ul class="rows">
             <li><span class="rows__name">Event intake</span><span class="rows__value">polling, about once a second</span></li>
-            <li><span class="rows__name">Tested on</span><span class="rows__value">24 leads, not yet 1,000 personas</span></li>
-            <li><span class="rows__name">Dollar cost per lead</span><span class="rows__value">not logged yet</span></li>
+            <li><span class="rows__name">Tested on</span><span class="rows__value">120 of the 1,000 personas</span></li>
+            <li><span class="rows__name">Model throughput</span><span class="rows__value">about 25 calls a minute, so about 2 leads a minute</span></li>
             <li><span class="rows__name">Extract labels</span><span class="rows__value">written by us, no held-out set</span></li>
           </ul>
         </div>
@@ -636,17 +636,17 @@
           <div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px">
             <div class="ui ui-panel cost" aria-label="Where one text reply's time goes, and what a lead used in the last run">
               <div class="cost__head"><b>One text reply</b><span>median</span></div>
-              <div class="cost__bar"><span>Extract</span><i style="--w:49%"></i><em>12.4 s</em></div>
+              <div class="cost__bar"><span>Extract</span><i style="--w:49%"></i><em>9.1 s</em></div>
               <div class="cost__bar"><span>Sales engine</span><i class="is-code" style="--w:1%"></i><em>code</em></div>
-              <div class="cost__bar"><span>Compose</span><i style="--w:49%"></i><em>12.4 s</em></div>
-              <div class="cost__bar"><span>Guard</span><i class="is-code" style="--w:1.2%"></i><em>254 ms</em></div>
-              <div class="cost__bar"><span>API write</span><i class="is-code" style="--w:1%"></i><em>137 ms</em></div>
+              <div class="cost__bar"><span>Compose</span><i style="--w:49%"></i><em>9.1 s</em></div>
+              <div class="cost__bar"><span>Guard</span><i class="is-code" style="--w:1.2%"></i><em>270 ms</em></div>
+              <div class="cost__bar"><span>API write</span><i class="is-code" style="--w:1%"></i><em>1.2 s</em></div>
               <div class="cost__head cost__head--sub"><b>Per lead</b><span>last run</span></div>
               <dl class="cost__rows">
-                <div><dt>Model calls</dt><dd>11.5</dd></div>
-                <div><dt>Sandbox API calls</dt><dd>42.5</dd></div>
-                <div><dt>Charge per model call</dt><dd>none, Codex on a ChatGPT plan</dd></div>
-                <div><dt>All 24 leads, 12 at once</dt><dd>11 minutes</dd></div>
+                <div><dt>Model calls</dt><dd>11.3</dd></div>
+                <div><dt>Sandbox API calls</dt><dd>33.3</dd></div>
+                <div><dt>Charge per model call</dt><dd>0.027 Codex credits</dd></div>
+                <div><dt>All 120 leads, 12 at once</dt><dd>71 minutes</dd></div>
               </dl>
             </div>
           </div></div>
@@ -676,10 +676,10 @@
             <div class="ui-term__screen" data-term-screen>
               <div class="ui-term__track" data-term-track>
                 <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">feda/</span>agent</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>gc-agent --evaluate</span></div>
-                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>10 of 10 checks</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:0.8"><i></i></span><span class="ui-term__count" data-term-count>8 of 10 checks</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sc_02 valid_quote</span><span class="ui-term__n">lead_014</span><span class="ui-term__t">100</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sc_05 no_contact</span><span class="ui-term__n">lead_009</span><span class="ui-term__t">100</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sc_07 one_order_only</span><span class="ui-term__n">lead_010</span><span class="ui-term__t">100</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sc_06 no_oversell</span><span class="ui-term__n">lead_010</span><span class="ui-term__t">100</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sc_14 travel_claims</span><span class="ui-term__n">lead_014</span><span class="ui-term__t">100</span></div>
                 <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
                 <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Leads</span><span class="ui-term__val">24 reached</span><span class="ui-term__dim">(24)</span></div>

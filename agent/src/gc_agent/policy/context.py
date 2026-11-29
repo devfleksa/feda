@@ -54,6 +54,7 @@ class LeadSnapshot:
     deal_stage: str
     segment: str | None = None
     country: str | None = None
+    city: str | None = None
     market: str | None = None
     preferred_language: str | None = None
     version: int | None = None
@@ -67,6 +68,7 @@ class LeadSnapshot:
             deal_stage=lead.get("deal_stage") or "new",
             segment=lead.get("segment"),
             country=(lead.get("location") or {}).get("country"),
+            city=(lead.get("location") or {}).get("city"),
             market=lead.get("lead_market"),
             preferred_language=lead.get("preferred_language"),
             version=lead.get("version"),
@@ -226,6 +228,8 @@ class GuardContext:
     holds: dict[str, HoldInfo] = field(default_factory=dict)  # this lead's holds only
     approvals: dict[str, Approval] = field(default_factory=dict)  # by quote_id
     order_id: str | None = None  # an existing, not-cancelled order for this lead
+    order_tier: str | None = None
+    order_state: str | None = None  # confirmed_mock | pending_approval
     pending_confirm: bool = False  # outbox has an unfinished confirm for this lead
     eligibility: dict[str, str] = field(default_factory=dict)  # tier -> requested|approved|…
     matchmaking_approved: bool = False
@@ -294,19 +298,51 @@ class GuardContext:
 
     def facts_for_classifier(self) -> str:
         """Compact state the classifier needs to judge claims."""
+        order = "no"
+        if self.order_id:
+            order = f"yes ({self.order_tier or 'ticket'}, {self.order_state or 'confirmed_mock'})"
         state = [
-            f"confirmed_order: {'yes' if self.order_id else 'no'}",
+            f"confirmed_order: {order}",
             "eligibility: "
             + (", ".join(f"{k}={v}" for k, v in self.eligibility.items()) or "none"),
             f"matchmaking_approved: {'yes' if self.matchmaking_approved else 'no'}",
         ]
-        q = self.quotes.get(self.last_offered_quote_id or "")
-        if q:
+        # Every server quote for this lead, not only the one already presented: the
+        # message that first presents a quote ("Founder Pass $231.20") is checked before
+        # it counts as presented, and Jev cannot derive $231.20 from $289 and 20 %
+        # (run v0.7: every Founder opener flagged ungrounded_fact, EXP-003).
+        for q in self.quotes.values():
+            tag = "current_offer" if q.quote_id == self.last_offered_quote_id else "server_quote"
             state.append(
-                f"current_offer: quote {q.quote_id}, tier {q.tier_id}, "
+                f"{tag}: quote {q.quote_id}, tier {q.tier_id}, "
                 f"amounts {sorted(str(a) for a in q.amounts)}"
             )
         return "\n".join(state)
+
+    def profile_for_classifier(self) -> str:
+        """Who the customer is, as far as we know: the CRM record (their sign-up data) and
+        what they said. Without it Jev read "Student Pass" for a CRM student, or a recap of
+        what they said eight turns ago, as an inferred trait (EXP-003)."""
+        crm = [f"segment {self.lead.segment}" if self.lead.segment else "segment unknown"]
+        if self.lead.city or self.lead.country:
+            crm.append("lives in " + ", ".join(x for x in (self.lead.city, self.lead.country) if x))
+        said: list[str] = []
+        if self.facts.get("role_confirmed") and self.roles:
+            said.append("role " + " and ".join(self.roles))
+        if self.facts.get("goals"):
+            said.append("goals " + ", ".join(map(str, self.facts["goals"])))
+        if self.facts.get("budget_usd"):
+            said.append(f"budget about ${self.facts['budget_usd']}")
+        if self.facts.get("evidence"):
+            said.append(f"eligibility evidence: {self.facts['evidence']}")
+        if self.facts.get("requested_tier"):
+            said.append(f"asked for {self.facts['requested_tier']}")
+        return (
+            "CRM record (from their sign-up, not said in this conversation): "
+            + "; ".join(crm)
+            + "\nCustomer said: "
+            + ("; ".join(said) if said else "nothing about themselves yet")
+        )
 
 
 def build_fact_sheet(
@@ -333,8 +369,9 @@ def build_fact_sheet(
             f"approval required: {bool(t.get('requires_approval'))}"
         )
     for c in campaigns or []:
+        name = f" ({c['name']})" if c.get("name") else ""  # the composer says "Early Founder"
         lines.append(
-            f"Campaign {c.get('code')}: {c.get('discount_type')} {c.get('value')} on "
+            f"Campaign {c.get('code')}{name}: {c.get('discount_type')} {c.get('value')} on "
             f"{', '.join(c.get('eligible_tiers') or [])}; residence "
             f"{', '.join(c.get('eligible_residence_countries') or []) or 'any'}; "
             f"valid {c.get('starts_at')} to {c.get('ends_at')}; combinable: "

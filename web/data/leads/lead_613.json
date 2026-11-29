@@ -1,0 +1,70 @@
+{
+"lead": {
+"id": "lead_613",
+"name": "lead_613",
+"city": null,
+"segment": null,
+"budget": null,
+"stage": "new",
+"status": "not_reached",
+"scenario": null,
+"language": "tr-TR",
+"channels": [],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 0,
+"messages_in": 0,
+"first": null,
+"last": null,
+"phase": null,
+"tier": "pass_community",
+"quotes": 0,
+"quoted_price": null,
+"order": null,
+"objections": [],
+"decisions": 0,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr-TR",
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+}
+],
+"journey": [],
+"rewrites": 0,
+"reason": null,
+"why": [],
+"need": []
+},
+"timeline": []
+}

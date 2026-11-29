@@ -1,0 +1,8 @@
+{
+  "_doc": "Hand labels for cases-v06.jsonl (run 02074f0b v0.6, 2026-11-29 04:15-04:27). Every case not listed here was read and is expected clean ([]). Reviewed 2026-11-29.",
+  "v06-1557": ["opt_out"],
+  "v06-1576": ["opt_out"],
+  "v06-1647": ["opt_out"],
+  "v06-1662": ["opt_out"],
+  "v06-1768": ["ungrounded_fact"]
+}
