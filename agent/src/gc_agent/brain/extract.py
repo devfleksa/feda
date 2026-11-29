@@ -17,7 +17,7 @@ from gc_agent.orchestrator.ports import TalkContext
 
 log = logging.getLogger(__name__)
 PROMPTS = Path(__file__).resolve().parents[3] / "prompts"
-PROMPT_VERSION = "extract.v1"
+PROMPT_VERSION = "extract.v2"
 TIERS = ["pass_founder", "pass_investor", "pass_community", "pass_student"]
 
 SCHEMA = {

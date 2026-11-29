@@ -1,5 +1,15 @@
 # Worklog: fleksa
 
+## 2026-11-29 (observations, extract v2)
+
+**Did:**
+- One `observations` row per customer message (store + worker); failed extracts marked `extract_failed`, guard opt-outs `opt_out`. Report: `evals/reports/tests-2026-11-29-observations.md`.
+- Dropped the Jev acceptance key (`p_accept`, `confirm_yes`); the extractor's explicit yes is the yes. ADR-0008 amended. Jev stays in the guard.
+- `scripts/replay_extract.py`: re-run logged extract inputs on any prompt version.
+- `extract.v2`: no role from greetings or signatures; time-limited no = `defer`; closings = `other`. Intent 19/19 on both v2 runs (v1: 8–12/19). EXP-001.
+
+**Next:** `/dev/evaluate` after a dev-run reset (needs approval); grow the replay set with EN and voice messages.
+
 ## 2026-11-29 (orchestrator)
 
 **Did:**

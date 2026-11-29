@@ -7,6 +7,7 @@ field. Only the LLM is called; the sandbox is never touched.
 
     uv run python scripts/replay_extract.py                  # latest run in data/agent.db
     uv run python scripts/replay_extract.py --out evals/reports/replay.md --limit 5
+    uv run python scripts/replay_extract.py --prompt extract.v1   # an older prompt version
 """
 
 from __future__ import annotations
@@ -87,9 +88,9 @@ def show(v) -> str:
     return str(v)
 
 
-async def replay(calls: list[dict], conc: int) -> None:
+async def replay(calls: list[dict], conc: int, prompt: str) -> None:
     llm = make_llm(get_settings())
-    system = (PROMPTS / f"{PROMPT_VERSION}.md").read_text()
+    system = (PROMPTS / f"{prompt}.md").read_text()
     sem = asyncio.Semaphore(conc)
 
     async def one(c: dict) -> None:
@@ -107,7 +108,7 @@ async def replay(calls: list[dict], conc: int) -> None:
     await asyncio.gather(*(one(c) for c in calls))
 
 
-def report(run_id: str, calls: list[dict], model: str) -> str:
+def report(run_id: str, calls: list[dict], model: str, prompt: str) -> str:
     diffs = {f: 0 for f in FIELDS}
     changed_msgs = 0
     for c in calls:
@@ -122,7 +123,7 @@ def report(run_id: str, calls: list[dict], model: str) -> str:
     ok = [c for c in calls if c.get("new") is not None]
     lat = sorted(c["latency"] for c in ok)
     lines = [
-        f"## Extract replay: run `{run_id[:8]}`, prompt `{PROMPT_VERSION}`, model `{model}`",
+        f"## Extract replay: run `{run_id[:8]}`, prompt `{prompt}`, model `{model}`",
         "",
         f"- Messages replayed: **{len(calls)}**; extract succeeded: **{len(ok)}**; "
         f"failed: **{len(calls) - len(ok)}**",
@@ -166,12 +167,18 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=3)
     ap.add_argument("--out")
+    ap.add_argument("--prompt", default=PROMPT_VERSION, help="e.g. extract.v1")
+    ap.add_argument("--json", help="also save then/now observations as JSON")
     a = ap.parse_args()
     run_id, calls = logged_calls(Path(a.db), a.run)
     calls = calls[: a.limit] if a.limit else calls
-    asyncio.run(replay(calls, a.concurrency))
+    asyncio.run(replay(calls, a.concurrency, a.prompt))
     s = get_settings()
-    md = report(run_id, calls, getattr(s, "codex_model", None) or s.llm_provider)
+    md = report(run_id, calls, getattr(s, "codex_model", None) or s.llm_provider, a.prompt)
+    if a.json:
+        keep = ("lead", "channel", "old_o", "new", "error", "latency")
+        rows = [{"text": c["input"]["customer_text"], **{k: c.get(k) for k in keep}} for c in calls]
+        Path(a.json).write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     if a.out:
         Path(a.out).write_text(md)
         print(f"wrote {a.out}")
