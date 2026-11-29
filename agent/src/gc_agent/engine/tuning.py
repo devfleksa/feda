@@ -135,7 +135,6 @@ class Tuning:
     max_discovery_turns: dict[str, int] = field(
         default_factory=lambda: {"voice": 5, "whatsapp": 3, "email": 2}
     )
-    p_accept: float = 0.85  # Jev threshold for the second key of a "yes"
     max_yes_asks: int = 2
     max_touches: int = 2  # unanswered outbound sales messages; = guard max_unanswered
     followup_delay_s: int = 24 * 3600  # run-clock seconds until the next follow-up

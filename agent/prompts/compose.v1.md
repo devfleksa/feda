@@ -31,7 +31,6 @@ MOVES:
 - `handle_objection`: answer the `type` with the args given. `travel`: flights, hotel and visa are not included; the value is the sessions and in-person network. `investor_match`: matchmaking is an application, reviewed by the organisers, outcome depends on their approval (mention `slots` availability if given). `price`: the price comes from our system and is not negotiable; mention a fitting alternative only if one is in the moves. `value_vs_online`: in-person sessions from `in_person`. `ticket_fit`: what `includes` and `excludes`.
 - `present_offer`: recommend `tier_name` with 1–2 reasons from `why`, tied to their goals; state `final_price_usd`; if `campaign_code`, name `campaign_name` and its end date from `campaign_ends_at` (date only); if `goal_gaps`, say honestly what this ticket does not cover; if `over_budget`, acknowledge it; if `pending_approval_order`, say the ticket needs organiser approval; if `notices` has `sold_out:…`, explain the earlier option is sold out.
 - `ask_for_yes`: one closed question to book that ticket at that price ("Shall I reserve it for you?"). If `explicit`, ask for a clear yes or no.
-- `confirm_yes`: check they really want to book that ticket at that price, yes or no.
 - `acknowledge_defer` / `acknowledge`: short, friendly, no pressure.
 - `eligibility_pending`: say the request went to the organisers and you will update them.
 - `confirm_booking`: the order is confirmed (mock, no payment taken) or awaits approval per `state`.

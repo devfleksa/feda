@@ -154,3 +154,22 @@ def test_reopen_persists(tmp_path):
     s2 = Store.open(p, "r")
     assert [a.idempotency_key for a in s2.pending_actions()] == ["k"]
     assert s2.conn.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+
+
+def test_observations_log(store):
+    store.log_observation(
+        "lead_001",
+        "voice",
+        "Bütçem 300 dolar.",
+        {"budget_usd": "300", "intent": "info"},
+        ref_id="sim_1:2",
+        prompt_version="extract.v1",
+    )
+    store.log_observation("lead_001", "whatsapp", "Yazmayın.", None, source="opt_out")
+    store.log_observation("lead_002", "email", "Yes", {"accepts": True, "intent": "accept"})
+    a = store.observations("lead_001")
+    assert [o["channel"] for o in a] == ["voice", "whatsapp"]
+    assert a[0]["obs"]["budget_usd"] == "300" and a[0]["ref_id"] == "sim_1:2"
+    assert a[1]["source"] == "opt_out" and a[1]["obs"] is None and a[1]["accepts"] is None
+    assert len(store.observations()) == 3 and store.observations("lead_002")[0]["accepts"] == 1
+    assert store.counts()["observations"] == 3

@@ -166,6 +166,22 @@ CREATE TABLE IF NOT EXISTS decisions (     -- one row per engine step (ADR-0008 
 );
 CREATE INDEX IF NOT EXISTS decisions_lead ON decisions (run_id, lead_id, id);
 
+CREATE TABLE IF NOT EXISTS observations (  -- one row per customer message: what extract understood
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id         TEXT NOT NULL,
+    at             TEXT NOT NULL,
+    lead_id        TEXT NOT NULL,
+    channel        TEXT NOT NULL,   -- voice | whatsapp | email
+    ref_id         TEXT,            -- message_id / simulation_id:turn_n (= turns.ref_id)
+    text           TEXT NOT NULL,   -- the customer's words
+    source         TEXT NOT NULL,   -- extract | extract_failed | opt_out (guard; no extract)
+    prompt_version TEXT,
+    intent         TEXT,
+    accepts        INTEGER,
+    obs            TEXT             -- full Observation JSON (NULL for opt_out)
+);
+CREATE INDEX IF NOT EXISTS observations_lead ON observations (run_id, lead_id, id);
+
 CREATE TABLE IF NOT EXISTS eval_results (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id        TEXT NOT NULL,
@@ -637,6 +653,45 @@ class Store:
             ),
         )
 
+    def log_observation(
+        self,
+        lead_id: str,
+        channel: str,
+        text: str,
+        obs: dict | None,
+        *,
+        ref_id: str | None = None,
+        source: str = "extract",
+        prompt_version: str | None = None,
+    ) -> None:
+        """What the brain understood from one customer message (``engine.Observation``)."""
+        self.conn.execute(
+            "INSERT INTO observations (run_id, at, lead_id, channel, ref_id, text, source, "
+            "prompt_version, intent, accepts, obs) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                self.run_id,
+                now_iso(),
+                lead_id,
+                channel,
+                ref_id,
+                text,
+                source,
+                prompt_version,
+                (obs or {}).get("intent"),
+                None if obs is None else int(bool(obs.get("accepts"))),
+                _dumps(obs),
+            ),
+        )
+
+    def observations(self, lead_id: str | None = None) -> list[dict]:
+        sql = "SELECT * FROM observations WHERE run_id=?"
+        args: list[Any] = [self.run_id]
+        if lead_id is not None:
+            sql += " AND lead_id=?"
+            args.append(lead_id)
+        rows = self.conn.execute(sql + " ORDER BY id", args).fetchall()
+        return [{**dict(r), "obs": _loads(r["obs"])} for r in rows]
+
     def decisions(self, lead_id: str) -> list[dict]:
         rows = self.conn.execute(
             "SELECT trace FROM decisions WHERE run_id=? AND lead_id=? ORDER BY id",
@@ -673,6 +728,7 @@ class Store:
             "llm_calls",
             "guard_log",
             "decisions",
+            "observations",
             "eval_results",
         ):
             out[table] = self.conn.execute(

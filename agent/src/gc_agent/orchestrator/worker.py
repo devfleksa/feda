@@ -176,6 +176,7 @@ class LeadWorker:
         sig = await d.guard.read_inbound(text, ctx, channel=channel)
         d.store.log_guard(sig.as_log(), text)
         if sig.opt_out:
+            d.store.log_observation(self.lead_id, channel, text, None, ref_id=ref, source="opt_out")
             for scope in sorted(sig.opt_out_scope):
                 await self.process(OptOut(scope=scope))
             if self.voice and ("all" in sig.opt_out_scope or "voice" in sig.opt_out_scope):
@@ -184,6 +185,15 @@ class LeadWorker:
         talk = self.talk(channel)
         async with d.llm_slots:
             obs = await d.extractor.extract(text, self.state, talk)
+        d.store.log_observation(
+            self.lead_id,
+            channel,
+            text,
+            obs.model_dump(mode="json"),
+            ref_id=ref,
+            source="extract_failed" if obs.is_degraded else "extract",
+            prompt_version=getattr(d.extractor, "prompt_version", None),
+        )
         await self.process(Inbound(channel=channel, obs=obs, ref=ref))
 
     # ------------------------------------------------------------- the loop

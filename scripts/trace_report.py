@@ -140,8 +140,21 @@ class Store:
         ]
 
     def extractions(self) -> dict[str, dict]:
-        """customer text → what extract returned (matched through the logged prompt)."""
+        """customer text → what extract understood. Read from the ``observations`` table
+        (one row per message); runs recorded before it existed fall back to parsing
+        the logged extract prompts in ``llm_calls``."""
         out: dict[str, dict] = {}
+        try:
+            for text, obs in self.rows(
+                "SELECT text, obs FROM observations WHERE run_id=? AND at>=? ORDER BY id",
+                self._since,
+            ):
+                if obs:
+                    out[norm(text)] = json.loads(obs)
+        except sqlite3.OperationalError:  # store created before the observations table
+            pass
+        if out:
+            return out
         for user, output, ok in self.rows(
             "SELECT user, output, ok FROM llm_calls WHERE run_id=? AND at>=? ORDER BY id",
             self._since,

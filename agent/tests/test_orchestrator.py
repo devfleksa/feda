@@ -395,6 +395,13 @@ async def test_whatsapp_flow_ends_in_one_order(tmp_path):
         stages, key=["contacted", "interested", "qualified", "proposal_sent"].index
     )
     assert store.decisions("lead_019")  # every step traced
+    obs = store.observations("lead_019")  # one row per customer message
+    assert [o["text"] for o in obs] == WA_SCRIPT
+    assert {o["channel"] for o in obs} == {"whatsapp"} and {o["source"] for o in obs} == {"extract"}
+    assert obs[0]["obs"]["roles"] == ["founder"] and obs[1]["obs"]["budget_usd"] == "300"
+    assert [o["accepts"] for o in obs] == [0, 0, 1, 0] and obs[2]["intent"] == "accept"
+    inbound = [t.ref_id for t in store.transcript("lead_019") if t.direction == "inbound"]
+    assert [o["ref_id"] for o in obs] == inbound  # joins to the transcript
 
 
 @sync
@@ -557,6 +564,8 @@ async def test_opt_out_in_conversation_stops_all_contact(tmp_path):
     orch.workers["lead_019"].save()
     await run_until_quiet(orch)
     assert len(api.sent) == n and api.blocked == []  # not even an attempt
+    [o] = store.observations("lead_019")
+    assert o["source"] == "opt_out" and o["obs"] is None  # guard decided; no extract
 
 
 @sync

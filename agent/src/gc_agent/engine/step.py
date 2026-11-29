@@ -148,9 +148,7 @@ def _on_inbound(
     elif cv.declined and obs.intent in ("accept", "question", "info"):
         cv.reopened = True
 
-    llm_yes = obs.accepts
-    jev_yes = obs.p_accept is not None and obs.p_accept >= tuning.p_accept
-    if not (llm_yes or jev_yes):
+    if not obs.accepts:
         return
     q = c.presented()
     if q is None or not q.fresh(now, catalog.business_version):
@@ -158,10 +156,7 @@ def _on_inbound(
         return
     if obs.requested_tier and obs.requested_tier != q.tier_id:
         return  # a yes to a different ticket: re-recommend, do not book this one
-    if llm_yes and (obs.p_accept is None or jev_yes):
-        c.accepted_quote_id, c.yes_unconfirmed, c.approval_missing = q.quote_id, False, False
-    else:
-        c.yes_unconfirmed = True  # the keys disagree → ask a confirming question
+    c.accepted_quote_id, c.approval_missing = q.quote_id, False
 
 
 def _reduce(s: LeadState, sig: Any, tuning: Tuning, catalog: Catalog, now: datetime) -> None:
@@ -253,8 +248,6 @@ def _on_sent(s: LeadState, sig: MessageSent) -> None:
         elif kind == "ask_for_yes":
             c.yes_asks += 1
             c.approval_missing = False
-        elif kind == "confirm_yes":
-            c.yes_unconfirmed = False
         elif kind == "confirm_booking":
             cv.booking_announced = True
         elif kind == "close_politely":

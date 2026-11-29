@@ -7,7 +7,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, PrivateAttr, field_validator
 
 from gc_agent.engine.tuning import GOALS, OBJECTIONS, ROLES
 
@@ -28,11 +28,22 @@ class Observation(BaseModel):
     requested_tier: str | None = None  # they named a ticket they want
     questions: list[str] = Field(default_factory=list)  # questions we must answer
     intent: Intent = "other"
-    accepts: bool = False  # LLM key: an explicit yes to the offer on the table
-    p_accept: float | None = None  # Jev key (None = not measured)
+    accepts: bool = False  # an explicit yes to the offer on the table
     asks_price: bool = False  # asked what it costs / how to buy
     language: str | None = None
     preferred_channel: Literal["whatsapp", "email", "voice"] | None = None  # "e-posta ile gönderin"
+    _degraded: bool = PrivateAttr(default=False)  # extract failed; this is a safe fallback
+
+    @classmethod
+    def degraded(cls, **fields: object) -> Observation:
+        """A neutral observation for when extraction failed (or partly failed)."""
+        obs = cls.model_validate({"intent": "other", **fields})
+        obs._degraded = True
+        return obs
+
+    @property
+    def is_degraded(self) -> bool:
+        return self._degraded
 
     @field_validator("roles")
     @classmethod

@@ -66,6 +66,7 @@ class LLMExtractor:
     def __init__(self, llm: LLMClient, prompt: str | None = None) -> None:
         self.llm = llm
         self.system = prompt or (PROMPTS / f"{PROMPT_VERSION}.md").read_text()
+        self.prompt_version = PROMPT_VERSION
 
     async def extract(self, text: str, state: LeadState, talk: TalkContext) -> Observation:
         user = json.dumps(
@@ -82,7 +83,7 @@ class LLMExtractor:
             out = await self.llm.complete_json(self.system, user, json_schema=SCHEMA)
         except LLMError as e:
             log.warning("extract failed for %s: %s", state.lead_id, e)
-            return Observation(intent="other")
+            return Observation.degraded()
         out = {k: v for k, v in out.items() if v is not None}
         try:
             return Observation.model_validate(out)
@@ -90,6 +91,6 @@ class LLMExtractor:
             log.warning("extract output invalid for %s: %s", state.lead_id, e)
             safe = {k: out[k] for k in ("questions", "intent", "objections") if k in out}
             try:
-                return Observation.model_validate(safe)
+                return Observation.degraded(**safe)
             except ValidationError:
-                return Observation(intent="other")
+                return Observation.degraded()

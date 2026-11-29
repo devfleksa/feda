@@ -30,7 +30,7 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 |---|---|
 | `agent/src/gc_agent/` | The deployable agent (the folder that is run against hidden runs) |
 | `agent/src/gc_agent/api/` | Sandbox HTTP client: auth, retries, 429/Retry-After, idempotency keys |
-| `agent/src/gc_agent/store/` | SQLite: event log, lead memory, outbox, LLM call log |
+| `agent/src/gc_agent/store/` | SQLite: event log, lead memory, outbox, LLM call log, engine decisions, one observation per customer message |
 | `agent/src/gc_agent/orchestrator/` | Event poller + dedupe, run-clock scheduler, one serial worker per lead (engine.step → executor → compose → guard → send; voice call loop + WhatsApp recap), executor (outbox, idempotency keys, confirm-timeout recovery) |
 | `agent/src/gc_agent/engine/` | Sales engine (pure code): needs profile → `recommend()` best ticket → derived phase → plan (ADR-0008) |
 | `agent/src/gc_agent/brain/` | LLM client wrapper + extract (→ `engine.Observation`) / compose |
@@ -51,6 +51,7 @@ uv run python scripts/llm_check.py   # check LLM key + model latency
 uv run python scripts/dump_state.py  # inspect the local SQLite store
 uv run gc-agent --minutes 12 --leads lead_014,lead_002 --evaluate   # dev-run test + /dev/evaluate
 uv run python scripts/trace_report.py   # Markdown trace of the latest run → evals/reports/trace-*.md
+uv run python scripts/replay_extract.py # re-run logged extract inputs on the current prompt; diff then vs now
 uv run pytest                    # tests
 uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)

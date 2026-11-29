@@ -86,8 +86,7 @@ class Commerce(BaseModel):
     quotes: dict[str, QuoteRec] = Field(default_factory=dict)
     bad_codes: dict[str, list[str]] = Field(default_factory=dict)  # tier → codes the server refused
     presented_quote_id: str | None = None
-    accepted_quote_id: str | None = None  # both keys said yes to this quote
-    yes_unconfirmed: bool = False  # one key said yes → ask a confirming question
+    accepted_quote_id: str | None = None  # the customer said yes to this quote
     approval_missing: bool = False  # confirm said GUEST_CONFIRMATION_MISSING
     yes_asks: int = 0
     hold: Hold | None = None

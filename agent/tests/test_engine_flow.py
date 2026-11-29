@@ -260,14 +260,25 @@ def test_confirmation_missing_asks_explicitly_no_order():
     assert d.state.commerce.order is not None
 
 
-def test_single_key_yes_confirms_first():
+def test_explicit_yes_to_the_quote_books_once():
     d = Driver()
     d.feed(Tick())
     d.says(roles=["founder"], goals=["ai_tech"], budget_usd=400)
-    m = d.says(accepts=True, p_accept=0.4, intent="accept")
-    assert kinds(m) == ["confirm_yes"] and d.state.commerce.order is None
-    d.says(accepts=True, p_accept=0.97, intent="accept")
+    assert d.state.commerce.presented() is not None and d.state.commerce.order is None
+    d.says(intent="question", questions=["Is lunch included?"])  # no yes → no order
+    assert d.state.commerce.order is None
+    d.says(accepts=True, intent="accept")  # the extractor's yes is enough (no Jev key)
     assert d.state.commerce.order is not None
+    assert sum(isinstance(c, ConfirmOrder) for c in d.box.calls) == 1
+
+
+def test_yes_to_a_different_ticket_does_not_book_the_one_on_the_table():
+    d = Driver()
+    d.feed(Tick())
+    d.says(roles=["founder"], goals=["ai_tech"], budget_usd=400)
+    q = d.state.commerce.presented()
+    d.says(accepts=True, intent="accept", requested_tier="pass_community")
+    assert d.state.commerce.order is None or d.state.commerce.order.tier_id != q.tier_id
 
 
 def test_yes_without_quote_on_table_offers_first():

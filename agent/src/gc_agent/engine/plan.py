@@ -302,9 +302,7 @@ def build_plan(
     if phase == Phase.CLOSE:
         q = c.presented()
         if owe:
-            if c.yes_unconfirmed:
-                plan.moves = prefix + [Move("confirm_yes", {"quote_id": q.quote_id})]
-            elif c.approval_missing:
+            if c.approval_missing:
                 plan.moves = prefix + [
                     Move("ask_for_yes", {"quote_id": q.quote_id, "explicit": True})
                 ]
