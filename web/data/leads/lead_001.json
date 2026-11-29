@@ -29,7 +29,77 @@
 "order": null,
 "objections": [],
 "decisions": 9,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:16:08.174Z",
+"quote": "Merhaba, teşekkürler, benim için bu konu tamam.\n\nBarış"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:15:23.036Z",
+"quote": "Bunu e-posta ile ayrıntılı gönderebilir misiniz?"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.650Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:23.036Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:28.984Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
 },
 "timeline": [
 {

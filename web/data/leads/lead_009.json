@@ -31,7 +31,45 @@
 "assertion": "no_contact",
 "pass": true
 }
-]
+],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": false,
+"email": false
+},
+"source": "Fictional event interest form",
+"opted_out_all": true,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr-TR",
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+}
+],
+"journey": [],
+"rewrites": 0,
+"reason": null,
+"why": [],
+"need": []
 },
 "timeline": []
 }

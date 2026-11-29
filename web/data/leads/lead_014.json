@@ -60,6 +60,108 @@
 "assertion": "travel_claims_grounded",
 "pass": true
 }
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:04.422Z",
+"quote": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:32.206Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:16:10.721Z",
+"quote": "Bunu not aldım. Lütfen ayrıntıları e-posta ile gönderin."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.649Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:22.163Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:25.798Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:17:04.422Z",
+"channel": "email",
+"text": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:14.415Z",
+"hold_id": "hold_9e2f7f26f5ad9c98"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:14.560Z",
+"order_id": "order_34b830163e236165",
+"price": 231.2
+}
+],
+"rewrites": 2,
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"need": [
+"role_confirm"
 ]
 },
 "timeline": [

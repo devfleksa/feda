@@ -32,7 +32,105 @@
 "price"
 ],
 "decisions": 30,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:07.849Z",
+"quote": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "budget",
+"value": "100",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:52.659Z",
+"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:52.659Z",
+"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:57.733Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:25.989Z",
+"quote": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "raised"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:19:24.245Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:19:25.784Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:19:38.305Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 4,
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"need": []
 },
 "timeline": [
 {

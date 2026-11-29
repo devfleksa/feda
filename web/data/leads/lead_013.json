@@ -35,7 +35,108 @@
 "investor_match"
 ],
 "decisions": 30,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:55.559Z",
+"quote": "Bu fiyat uygun, evet almak istiyorum. Devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:58.657Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:11.518Z",
+"quote": "Detayları WhatsApp üzerinden gönderirseniz memnun olurum."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:20:24.303Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:20:25.165Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:21:31.525Z",
+"price": 549.0,
+"tier": "pass_investor",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:21:55.559Z",
+"channel": "whatsapp",
+"text": "Bu fiyat uygun, evet almak istiyorum. Devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:22:08.501Z",
+"hold_id": "hold_7dd6d80a35ea9f1e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:22:08.756Z",
+"order_id": "order_0ea7d0de65efefdc",
+"price": 549.0
+}
+],
+"rewrites": 3,
+"reason": "order order_0ea7d0de65efefdc (pending_approval)",
+"why": [
+"pass_investor fits stated role investor"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

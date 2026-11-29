@@ -30,7 +30,101 @@
 "price"
 ],
 "decisions": 17,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "100",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:03.319Z",
+"quote": "Anladım, fiyat değişmiyor. Yine de bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:03.319Z",
+"quote": "Anladım, fiyat değişmiyor. Yine de bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:58.808Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:15:58.646Z",
+"quote": "Soruma henüz yanıt alamadım; ayrıntıları e-postayla gönderip gönderemeyeceğinizi söylemediniz."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:33.256Z",
+"channel": "whatsapp"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:36.677Z",
+"channel": "whatsapp"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:43.164Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 0,
+"reason": "quote_34c2bb17b0612539 on the table",
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

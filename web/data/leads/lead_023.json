@@ -32,7 +32,97 @@
 "other"
 ],
 "decisions": 32,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:56.241Z",
+"quote": "Evet, buyurun. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:26:37.673Z",
+"quote": "Thanks, no more questions from me for now."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:57.439Z",
+"quote": "Tamam, bunu not aldım. Net fiyatı içeren teklifi buradan iletirseniz bakarım."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.504Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:56.241Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:25:10.197Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+}
+],
+"rewrites": 9,
+"reason": "quote_16b50bc0c7e0a35b on the table",
+"why": [
+"pass_student fits stated role student"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

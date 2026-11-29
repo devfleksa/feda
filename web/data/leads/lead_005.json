@@ -33,7 +33,93 @@
 },
 "objections": [],
 "decisions": 23,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:21:44.907Z",
+"quote": "Merhaba, zaman ayırdığınız için sağ olun. İyi günler.\n\nEce"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:53.081Z",
+"quote": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerek; özetini e-postayla yollarsanız birlikte bakarız."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:24.002Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:25.390Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:19:03.609Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:20:54.966Z",
+"channel": "email",
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEce"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:21:08.971Z",
+"hold_id": "hold_d53705c23c3b99f7"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:21:09.106Z",
+"order_id": "order_3c6f57cb00d13d6e",
+"price": 89.0
+}
+],
+"rewrites": 9,
+"reason": "order order_3c6f57cb00d13d6e (pending_approval)",
+"why": [
+"pass_student fits stated role student"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

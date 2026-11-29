@@ -35,7 +35,108 @@
 "timing"
 ],
 "decisions": 33,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:24:19.392Z",
+"quote": "Fiyat benim için uygun, evet, almak istiyorum. Devam edelim lütfen."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:25:07.930Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "voice",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:59.121Z",
+"quote": "Net bir cevap oldu, teşekkürler. Bana net fiyatı içeren bir teklif gönderebilir misiniz?"
+},
+{
+"key": "objection",
+"value": "timing",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.503Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:55.845Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:24:08.484Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:24:19.392Z",
+"channel": "voice",
+"text": "Fiyat benim için uygun, evet, almak istiyorum. Devam edelim lütfen."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:24:24.589Z",
+"hold_id": "hold_f0027f651f245f93"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:24:25.777Z",
+"order_id": "order_0bd6d69ad5edec8e",
+"price": 231.2
+}
+],
+"rewrites": 0,
+"reason": "order order_0bd6d69ad5edec8e (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

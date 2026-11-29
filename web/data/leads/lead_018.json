@@ -36,7 +36,122 @@
 "travel"
 ],
 "decisions": 27,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "budget",
+"value": "450",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:55.477Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:43.033Z",
+"quote": "Anladım, bu beni rahatlattı. Bana net fiyatı içeren bir teklif gönderebilir misiniz?"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:21:24.364Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:21:26.202Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:03.136Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:23:22.552Z",
+"channel": "whatsapp",
+"text": "Ortağım da onayladı; evet, alıyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:23:33.925Z",
+"hold_id": "hold_5dcd891058522c54"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:23:34.602Z",
+"order_id": "order_bf0778f140125a68",
+"price": 89.0
+}
+],
+"rewrites": 3,
+"reason": "order order_bf0778f140125a68 (pending_approval)",
+"why": [
+"pass_student fits stated role student",
+"within budget 450 (stretch 10%)"
+],
+"need": []
 },
 "timeline": [
 {

@@ -407,7 +407,47 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
                 }
             )
 
-    opted_out = {e["lead_id"] for e in events if e["event_type"] == "consent.revoked"}
+    # consent revocations: a scope of "channel" stops one channel, anything else stops all
+    revoked: dict[str, list[dict]] = defaultdict(list)
+    approvals: dict[str, list[dict]] = defaultdict(list)
+    for e in rows(
+        db,
+        "SELECT event_type, lead_id, occurred_at, payload FROM events WHERE run_id=? "
+        "AND event_type IN ('consent.revoked','customer.approval_recorded') ORDER BY sequence",
+        run,
+    ):
+        pl = ((j(e["payload"]) or {}).get("payload")) or {}
+        if e["event_type"] == "consent.revoked":
+            revoked[e["lead_id"]].append(
+                {"t": e["occurred_at"], "scope": pl.get("scope"), "channel": pl.get("channel")}
+            )
+        else:
+            approvals[e["lead_id"]].append({"t": e["occurred_at"], "quote_id": pl.get("quote_id")})
+    by_ref = {t["ref_id"]: t for t in turns if t["ref_id"]}
+    out_turns: dict[str, list] = defaultdict(list)
+    for t in turns:
+        if t["direction"] == "outbound":
+            out_turns[t["lead_id"]].append(t)
+    rewrites_all: list[dict] = []
+    for g in guards:
+        if g["decision"] != "rewrite" or not g["lead_id"]:
+            continue
+        d = j(g["detail"]) or {}
+        sent = next((t for t in out_turns[g["lead_id"]] if t["occurred_at"] >= g["at"]), None)
+        rewrites_all.append(
+            {
+                "t": g["at"],
+                "lead_id": g["lead_id"],
+                "action": g["action_kind"],
+                "rules": [
+                    {"rule": v.get("rule"), "message": v.get("message")}
+                    for v in d.get("violations") or []
+                ],
+                "draft": g["text"],
+                "sent": sent["text"] if sent else None,
+                "sent_channel": sent["channel"] if sent else None,
+            }
+        )
     scenarios: dict[str, str] = {}
     for e in events:
         if e["event_type"] == "persona.selected":
@@ -454,8 +494,120 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             if isinstance(eprof.get("objections"), dict)
             else []
         )
+        revs = revoked.get(lid, [])
+        all_out = bool(convo.get("opted_out_all") or perms.get("opted_out_all")) or any(
+            r["scope"] != "channel" for r in revs
+        )
+        # the audit question: did anything go out on a channel after it was revoked?
+        after = 0
+        for r in revs:
+            for t in out_turns.get(lid, []):
+                if t["occurred_at"] > r["t"] and (
+                    r["scope"] != "channel" or t["channel"] == r["channel"]
+                ):
+                    after += 1
+        consent = {
+            "permissions": {k: perms.get(k) for k in ("voice", "whatsapp", "email")}
+            if perms
+            else None,
+            "source": perms.get("consent_source"),
+            "opted_out_all": all_out,
+            "revoked": revs,
+            "sends_after_revoke": after,
+        }
+        # what the agent learned, each with where it came from
+        learned = []
+        for key in (
+            "roles",
+            "goals",
+            "budget",
+            "price_sensitivity",
+            "requested_tier",
+            "seats",
+            "evidence",
+            "language",
+            "preferred_channel",
+        ):
+            f = eprof.get(key)
+            if not isinstance(f, dict) or not f.get("value"):
+                continue
+            src = by_ref.get(f.get("ref"))
+            learned.append(
+                {
+                    "key": key,
+                    "value": f["value"],
+                    "source": f.get("source"),
+                    "confidence": f.get("confidence"),
+                    "channel": src["channel"] if src else None,
+                    "t": src["occurred_at"] if src else None,
+                    "quote": (src["text"][:200] if src else None),
+                }
+            )
+        for k, v in (eprof.get("objections") or {}).items():
+            learned.append({"key": "objection", "value": k, "source": "customer", "state": v})
+        # the sales journey, one milestone per step
+        yes = next((x for x in items if x["type"] == "understood" and x["accepts"]), None)
+        yes_msg = None
+        if yes:
+            yes_msg = next(
+                (m for m in reversed(msgs) if m["dir"] == "inbound" and m["t"] <= yes["t"]), None
+            )
+        holds = [
+            x
+            for x in items
+            if x["type"] == "action" and x["kind"] == "create_hold" and x["status"] == "done"
+        ]
+        first_out = next((m for m in msgs if m["dir"] == "outbound"), None)
+        call = next(
+            (
+                x
+                for x in items
+                if x["type"] == "action" and x["kind"] == "start_call" and x["status"] == "done"
+            ),
+            None,
+        )
+        if call and (not first_out or call["t"] < first_out["t"]):
+            first_out = {"t": call["t"], "channel": "voice"}
+        first_in = next((m for m in msgs if m["dir"] == "inbound"), None)
+        journey = [
+            {"step": "contacted", "t": first_out["t"], "channel": first_out["channel"]}
+            if first_out
+            else None,
+            {"step": "replied", "t": first_in["t"], "channel": first_in["channel"]}
+            if first_in
+            else None,
+            {
+                "step": "quoted",
+                "t": quotes[-1]["t"],
+                "price": quotes[-1]["price"],
+                "tier": quotes[-1]["tier"],
+                "code": quotes[-1]["code"],
+            }
+            if quotes
+            else None,
+            {
+                "step": "said_yes",
+                # when the customer wrote it, not when extract finished reading it
+                "t": (yes_msg or yes)["t"],
+                "channel": yes["channel"],
+                "text": (yes_msg or {}).get("text", "")[:240],
+            }
+            if yes
+            else None,
+            {"step": "held", "t": holds[-1]["t"], "hold_id": holds[-1]["hold_id"]}
+            if holds
+            else None,
+            {
+                "step": "ordered",
+                "t": orders[-1]["t"],
+                "order_id": orders[-1]["order_id"],
+                "price": orders[-1]["price"],
+            }
+            if orders
+            else None,
+        ]
         status = "not_reached"
-        if lid in opted_out or convo.get("opted_out_all") or perms.get("opted_out_all"):
+        if all_out:
             status = "opted_out"
         elif orders:
             status = "booked"
@@ -501,6 +653,13 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "objections": objections,
             "decisions": len(decs),
             "eval": eval_by_lead.get(lid, []),
+            "consent": consent,
+            "learned": learned,
+            "journey": [s for s in journey if s],
+            "rewrites": sum(1 for r in rewrites_all if r["lead_id"] == lid),
+            "reason": decs[-1]["reason"] if decs else None,
+            "why": decs[-1]["why"] if decs else [],
+            "need": decs[-1]["need"] if decs else [],
         }
         leads.append(summary)
         (out_leads / f"{lid}.json").write_text(
@@ -524,6 +683,76 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
     times = [t["occurred_at"] for t in turns] + [a["created_at"] for a in actions]
     reached = [ld for ld in leads if ld["messages_out"]]
     replied = [ld for ld in leads if ld["messages_in"]]
+    names = {ld["id"]: ld["name"] for ld in leads}
+
+    # orders, each with the quote it came from and the customer's yes
+    orders_table = []
+    for ld in leads:
+        if not ld["order"]:
+            continue
+        steps = {s["step"]: s for s in ld["journey"]}
+        orders_table.append(
+            {
+                "lead_id": ld["id"],
+                "name": ld["name"],
+                "tier": ld["order"]["tier"],
+                "price": ld["order"]["price"],
+                "order_id": ld["order"]["id"],
+                "code": (steps.get("quoted") or {}).get("code"),
+                "quoted_at": (steps.get("quoted") or {}).get("t"),
+                "yes_at": (steps.get("said_yes") or {}).get("t"),
+                "yes_channel": (steps.get("said_yes") or {}).get("channel"),
+                "yes_text": (steps.get("said_yes") or {}).get("text"),
+                "hold_id": (steps.get("held") or {}).get("hold_id"),
+                "ordered_at": (steps.get("ordered") or {}).get("t"),
+                "orders_for_lead": sum(
+                    1
+                    for a in actions
+                    if a["lead_id"] == ld["id"]
+                    and a["kind"] == "confirm_order"
+                    and a["status"] == "done"
+                ),
+            }
+        )
+    orders_table.sort(key=lambda o: o["ordered_at"] or "")
+
+    # one activity log across leads: every API write, call and consent change, newest first
+    activity = []
+    for a in actions:
+        if not a["lead_id"]:
+            continue
+        s = summarize_action(a["kind"], j(a["request"]), j(a["response"]))
+        req = j(a["request"]) or {}
+        if a["kind"] == "send_message":
+            s = {"channel": req.get("channel")}
+        activity.append(
+            {
+                "t": a["created_at"],
+                "lead_id": a["lead_id"],
+                "name": names.get(a["lead_id"]),
+                "kind": a["kind"],
+                "status": a["status"],
+                "attempts": a["attempts"],
+                "key": a["idempotency_key"][:16] if a["idempotency_key"] else None,
+                **s,
+            }
+        )
+    for lid, revs in revoked.items():
+        for r in revs:
+            activity.append(
+                {
+                    "t": r["t"],
+                    "lead_id": lid,
+                    "name": names.get(lid),
+                    "kind": "consent_revoked",
+                    "status": "event",
+                    "channel": r["channel"],
+                    "scope": r["scope"],
+                }
+            )
+    activity.sort(key=lambda x: x["t"] or "", reverse=True)
+    for r in rewrites_all:
+        r["name"] = names.get(r["lead_id"])
 
     run_doc = {
         "run_id": run,
@@ -538,6 +767,11 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "booked": len(orders_all),
             "revenue_usd": round(sum(o["price"] or 0 for o in orders_all), 2),
             "opted_out": sum(1 for ld in leads if ld["status"] == "opted_out"),
+            "channel_revoked": sum(
+                1 for ld in leads if ld["consent"]["revoked"] and ld["status"] != "opted_out"
+            ),
+            "sends_after_revoke": sum(ld["consent"]["sends_after_revoke"] for ld in leads),
+            "rewrites": len(rewrites_all),
             "calls": len(calls),
             "messages": {f"{ch}_{d}": n for (ch, d), n in sorted(msg_by_ch.items())},
             "quotes": sum(
@@ -550,6 +784,9 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "observations": len(observations),
         },
         "orders_by_tier": dict(Counter(o["tier"] for o in orders_all)),
+        "orders": orders_table,
+        "rewrites": rewrites_all,
+        "activity": activity,
         "tiers": TIER_NAMES,
         "guard": {
             "checks": len(guards),

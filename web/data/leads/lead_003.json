@@ -6,7 +6,7 @@
 "segment": "operator",
 "budget": "$220",
 "stage": "proposal_sent",
-"status": "opted_out",
+"status": "quoted",
 "scenario": null,
 "language": "tr",
 "channels": [
@@ -29,7 +29,73 @@
 "order": null,
 "objections": [],
 "decisions": 17,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:19:09.316Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:20:04.519Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:54.033Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:55.277Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:04.931Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 1,
+"reason": "quote_67a820ba277b6d13 on the table",
+"why": [
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

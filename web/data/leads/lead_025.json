@@ -36,7 +36,106 @@
 "price"
 ],
 "decisions": 35,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:25:25.616Z",
+"quote": "Bu cevap işime yaradı. Fiyat benim için uygun; evet, almak istiyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:26:13.682Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:24:24.572Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:24:26.211Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:24:59.316Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:25:25.616Z",
+"channel": "voice",
+"text": "Bu cevap işime yaradı. Fiyat benim için uygun; evet, almak istiyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:25:31.542Z",
+"hold_id": "hold_b6a44296fa5141ce"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:25:31.680Z",
+"order_id": "order_f0846135073a275c",
+"price": 169.0
+}
+],
+"rewrites": 3,
+"reason": "order order_f0846135073a275c (confirmed_mock)",
+"why": [
+"pass_community fits stated role operator",
+"goal coverage 0.20 for raise_funding"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

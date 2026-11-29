@@ -35,7 +35,126 @@
 "price"
 ],
 "decisions": 29,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "169",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "requested_tier",
+"value": "pass_community",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:35.925Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:19:32.746Z",
+"quote": "Bunları WhatsApp’tan yazar mısınız? Orada bakarım, teşekkürler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:54.035Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:55.448Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:20:40.754Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:21:15.354Z",
+"channel": "whatsapp",
+"text": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:21:24.444Z",
+"hold_id": "hold_c3946654a4a1a779"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:21:24.700Z",
+"order_id": "order_6a9eb312f1a9b18b",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_6a9eb312f1a9b18b (confirmed_mock)",
+"why": [
+"customer asked for pass_community"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

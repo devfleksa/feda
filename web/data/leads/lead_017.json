@@ -35,7 +35,116 @@
 "price"
 ],
 "decisions": 37,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:51.416Z",
+"quote": "Bu fiyat bütçemin üzerinde; bütçem yaklaşık $260. Investor Lounge ve Roundtables’a katılan yatırımcılarla ağ kurmak benim için önemli."
+},
+{
+"key": "budget",
+"value": "169",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:21.080Z",
+"quote": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:21.080Z",
+"quote": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:44.830Z",
+"quote": "Teşekkürler, görüşürüz."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:45.100Z",
+"quote": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, haberinizi bekliyorum."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:21:24.362Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:21:25.537Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:50.575Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:24:21.080Z",
+"channel": "whatsapp",
+"text": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:24:30.415Z",
+"hold_id": "hold_b008856b8090544e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:24:32.093Z",
+"order_id": "order_0dde00f50140d6a4",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_0dde00f50140d6a4 (confirmed_mock)",
+"why": [
+"goal coverage 0.30 for investor_networking",
+"within budget 169 (stretch 10%)"
+],
+"need": []
 },
 "timeline": [
 {

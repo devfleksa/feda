@@ -40,6 +40,125 @@
 "assertion": "market_aware_pitch",
 "pass": true
 }
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "180",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:48.623Z",
+"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:48.623Z",
+"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
+},
+{
+"key": "requested_tier",
+"value": "pass_community",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:22.250Z",
+"quote": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:57.705Z",
+"quote": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nEmre"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:50.777Z",
+"quote": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:24.002Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:25.192Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:48.108Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:19:22.250Z",
+"channel": "email",
+"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:19:36.464Z",
+"hold_id": "hold_22690f7af9645351"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:19:36.715Z",
+"order_id": "order_d74bdbb4d9d57758",
+"price": 169.0
+}
+],
+"rewrites": 0,
+"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
+"why": [
+"customer asked for pass_community"
+],
+"need": [
+"role_confirm"
 ]
 },
 "timeline": [

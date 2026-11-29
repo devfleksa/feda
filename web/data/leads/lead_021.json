@@ -33,7 +33,102 @@
 },
 "objections": [],
 "decisions": 26,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:27.350Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "requested_tier",
+"value": "pass_founder",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:27.350Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:40.264Z",
+"quote": "Thanks, I’m all set on this."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.503Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:55.760Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:05.948Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:23:27.350Z",
+"channel": "voice",
+"text": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:23:44.770Z",
+"hold_id": "hold_0a0fd8cd4c9625fa"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:23:44.901Z",
+"order_id": "order_0ab61cfb96405380",
+"price": 231.2
+}
+],
+"rewrites": 1,
+"reason": "order order_0ab61cfb96405380 (confirmed_mock)",
+"why": [
+"customer asked for pass_founder"
+],
+"need": [
+"role_confirm"
+]
 },
 "timeline": [
 {

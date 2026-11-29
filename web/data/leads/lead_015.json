@@ -6,7 +6,7 @@
 "segment": "founder",
 "budget": "$360",
 "stage": "proposal_sent",
-"status": "opted_out",
+"status": "quoted",
 "scenario": null,
 "language": "tr",
 "channels": [
@@ -31,7 +31,80 @@
 "travel"
 ],
 "decisions": 16,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:17:18.584Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:18:03.310Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:16:21.933Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:16:23.248Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:17:19.798Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_d35b1d06eea7e6c7 on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
 },
 "timeline": [
 {

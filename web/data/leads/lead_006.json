@@ -6,7 +6,7 @@
 "segment": "founder",
 "budget": "$280",
 "stage": "proposal_sent",
-"status": "opted_out",
+"status": "quoted",
 "scenario": null,
 "language": "tr",
 "channels": [
@@ -31,7 +31,89 @@
 "price"
 ],
 "decisions": 15,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:16:57.241Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:16:20.556Z",
+"quote": "Okay, that makes sense, though the ticket price still feels a bit high to me."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:40.103Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:51.677Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:52.778Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:58.634Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 1,
+"reason": "quote_fc11ee7ac9f710ed on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
 },
 "timeline": [
 {

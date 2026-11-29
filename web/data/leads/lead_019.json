@@ -34,7 +34,115 @@
 "other"
 ],
 "decisions": 15,
-"eval": []
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "budget",
+"value": "231.2",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "requested_tier",
+"value": "pass_founder",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:16.230Z",
+"quote": "Teşekkürler, görüşürüz."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:27.726Z",
+"channel": "whatsapp"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:30.934Z",
+"channel": "whatsapp"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:32.057Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:16:50.812Z",
+"channel": "whatsapp",
+"text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:01.682Z",
+"hold_id": "hold_330769e591e476c1"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:02.029Z",
+"order_id": "order_8bcb8bab30e529c7",
+"price": 231.2
+}
+],
+"rewrites": 3,
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"why": [
+"customer asked for pass_founder"
+],
+"need": []
 },
 "timeline": [
 {
