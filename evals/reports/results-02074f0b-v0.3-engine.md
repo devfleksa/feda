@@ -40,9 +40,10 @@
 
 The other 11 leads had no order:
 - **Decided not to buy for now:** lead_001, 002, 008, 011, 012, 016
-- **No call or messages:** lead_009 (opted out before the run; correctly never contacted)
 - **Over budget:** lead_010
 - **Dropped after a voice-only opt-out:** lead_003, 004, 006, 015 (see issue 3)
+
+lead_009 is the 25th lead: opted out before the run, and correctly never contacted (sc_05).
 
 ## Issues found (by impact)
 
