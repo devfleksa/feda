@@ -41,6 +41,10 @@ SCHEMA = {
         "accepts": {"type": "boolean"},
         "asks_price": {"type": "boolean"},
         "language": {"type": "string", "enum": ["tr", "en", "mixed"]},
+        "preferred_channel": {
+            "type": ["string", "null"],
+            "enum": ["whatsapp", "email", "voice", None],
+        },
     },
 }
 SCHEMA["required"] = list(SCHEMA["properties"])

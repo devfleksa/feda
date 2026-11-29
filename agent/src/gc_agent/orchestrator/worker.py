@@ -46,7 +46,8 @@ DISPOSITION = {
     Phase.STOP: "not_interested",
 }
 DEFAULT_SUBJECT = "Girişimciler Global Connect 2027"
-ENDED_STATES = {"completed", "ended", "timed_out", "expired", "failed", "cancelled", "aborted"}
+LIVE_STATES = {"in_progress", "active", None}
+DISPOSITIONS = {"follow_up_requested", "completed", "not_interested", "callback_requested"}
 
 
 @dataclass
@@ -87,7 +88,13 @@ class LeadWorker:
         self.follow_up_at: str | None = mem.next_action_at
         self.voice: VoiceSession | None = None
         self.last: StepResult | None = None
-        self._voice_next: tuple[str, str, str | None] | None = None
+        self._voice_next: tuple[str, str | None] | None = None  # customer line to answer
+        self._call_over = False  # the customer has finished talking on this call
+        self._server_ended = False  # the sandbox already closed the session
+        self._server_disposition: str | None = None
+        self._intro: dict | None = None  # opener args folded into our first call turn
+        self._post_call: dict | None = None  # recap folded into the first written reply
+        self.server_pref_channel: str | None = f.get("server_pref_channel")
         self._last_said: list[str] = []
 
     # ----------------------------------------------------------------- entry
@@ -113,6 +120,7 @@ class LeadWorker:
                 "calls_made": self.calls_made,
                 "email_thread": self.email_thread,
                 "crm_sent": self.crm_sent,
+                "server_pref_channel": self.server_pref_channel,
             },
             quote_id=c.presented_quote_id,
             hold_id=c.hold.hold_id if c.hold else None,
@@ -171,7 +179,7 @@ class LeadWorker:
             for scope in sorted(sig.opt_out_scope):
                 await self.process(OptOut(scope=scope))
             if self.voice and ("all" in sig.opt_out_scope or "voice" in sig.opt_out_scope):
-                await self._end_call("not_interested", recap=False)
+                await self._end_call("not_interested")
             return
         talk = self.talk(channel)
         async with d.llm_slots:
@@ -248,12 +256,22 @@ class LeadWorker:
         if self.voice and self.voice.active:
             return "voice"
         messaging = [ch for ch in ("whatsapp", "email") if ch in ok]
-        if self.state.convo.pending is not None:  # reply where they wrote
+        pref = self.preferred_channel()
+        if pref in messaging:  # they asked for it ("e-posta ile gönderin")
+            messaging = [pref] + [c for c in messaging if c != pref]
+        if self.state.convo.pending is not None:
             ch = self.state.convo.last_channel
-            return ch if ch in messaging else (messaging[0] if messaging else None)
+            if ch in messaging:  # they wrote on WhatsApp / e-mail: answer there
+                return ch
+            return messaging[0] if messaging else None  # said on a call: preferred channel
         if "voice" in ok and self.calls_made == 0 and r.phase in VOICE_PHASES:
             return "voice"
         return messaging[0] if messaging else None
+
+    def preferred_channel(self) -> str | None:
+        """Customer's own words first, then the sandbox call summary's follow_up_channel."""
+        f = self.state.profile.preferred_channel
+        return f.value if f else self.server_pref_channel
 
     async def speak(self, moves: list[Move], r: StepResult) -> MessageSent | None:
         d = self.d
@@ -265,6 +283,12 @@ class LeadWorker:
             started = await self.start_call()
             if started is None:  # no free call slot: try again shortly, keep voice first
                 self.follow_up_at = d.clock.iso(d.clock.now() + timedelta(seconds=d.call_retry_s))
+                return None
+            if started:
+                # The customer speaks first ("Evet, buyrun. … garanti mi?"): answer that
+                # turn with the opener folded in, instead of talking over it (run v0.2).
+                opener = next((m for m in moves if m.kind == "open"), None)
+                self._intro = dict(opener.args) if opener else {}
                 return None
             if not started:
                 channel = next(
@@ -281,6 +305,12 @@ class LeadWorker:
 
     async def _say(self, moves: list[Move], channel: str, purpose: str) -> MessageSent | None:
         d = self.d
+        if channel == "voice" and self._intro is not None:
+            moves = [Move("open", self._intro)] + [m for m in moves if m.kind != "open"]
+            self._intro = None
+        elif channel != "voice" and self._post_call is not None:
+            moves = [Move("call_recap", self._post_call)] + moves
+            self._post_call = None
         talk = self.talk(channel)
         feedback, action, v = None, None, None
         for _ in range(3):
@@ -315,7 +345,7 @@ class LeadWorker:
             self.email_thread.setdefault("thread_id", thread)
         self._last_said = [m.kind for m in moves]
         if channel == "voice":
-            self._after_turn(data)
+            self._read_turn_response(data)
         return MessageSent(channel=channel, moves=[{"kind": m.kind, "args": m.args} for m in moves])
 
     def _action(self, channel: str, c: Composed, purpose: str, moves: list[Move]) -> Any:
@@ -357,46 +387,52 @@ class LeadWorker:
             return False
         self.voice = VoiceSession(data["simulation_id"], turns=0, started_at=d.clock.now())
         self.calls_made += 1
-        first = (data.get("next") or {}).get("text")
-        if first:  # the customer picks up ("Evet, buyrun"): transcript only
-            self._turn("voice", "inbound", first, (data.get("next") or {}).get("turn_id"))
+        self._call_over = False
+        self._read_turn_response(data, count=False)  # the greeting is the first customer turn
         return True
 
-    def _after_turn(self, data: Any) -> None:
-        self.voice.turns += 1
+    def _read_turn_response(self, data: Any, count: bool = True) -> None:
+        """A turn (or start) response carries the customer's next line in `next`, and the
+        session state. Only `in_progress` is a live call: `follow_up_requested`,
+        `completed`, … mean the customer has finished talking (run v0.2: both personas
+        ended with "please send the details by e-mail")."""
+        if count:
+            self.voice.turns += 1
         d = data if isinstance(data, dict) else {}
         nxt = d.get("next") or {}
-        # Live run v0.2: a turn can answer state "follow_up_requested" with ended_at null
-        # and the customer's next line in `next`: the call is still on. It is over only
-        # when the session ended or there is nothing more from the customer.
-        over = bool(d.get("ended_at")) or d.get("state") in ENDED_STATES
-        if nxt.get("text") and nxt.get("speaker", "customer") == "customer" and not over:
-            self._voice_next = (nxt["text"], "voice", nxt.get("turn_id"))
-        else:
-            self.voice.active = False  # the customer hung up / session over
+        if nxt.get("text") and nxt.get("speaker", "customer") == "customer":
+            self._voice_next = (nxt["text"], nxt.get("turn_id"))
+        state = d.get("state")
+        self._server_ended = bool(d.get("ended_at")) or state == "completed"
+        self._call_over = self._server_ended or (state not in LIVE_STATES) or not nxt.get("text")
+        if state in DISPOSITIONS:
+            self._server_disposition = state
+        prefs = (d.get("summary") or {}).get("extracted_prefs") or {}
+        if prefs.get("follow_up_channel") in ("whatsapp", "email"):
+            self.server_pref_channel = prefs["follow_up_channel"]
 
     async def _drain_call(self) -> None:
-        """Keep the call going: customer turn → engine → our turn, until it should end."""
+        """Run the call turn by turn: customer line → engine → our line, until it ends.
+        The customer's last line is never dropped: after the call it is answered in
+        writing, on the channel they asked for, together with the call recap."""
         while self.voice is not None:
-            if not (self._voice_next and self.voice.active):
-                await self._end_call(self._disposition())  # hung up, or we could not speak
+            if self._voice_next is None:
+                await self._finish_call(None)
                 return
-            text, ch, ref = self._voice_next
+            text, ref = self._voice_next
             self._voice_next = None
-            self._turn(ch, "inbound", text, ref)
-            if self._should_end():
-                await self._end_call(self._disposition())
+            self._turn("voice", "inbound", text, ref)
+            if self._call_over or self._should_end():
+                await self._finish_call((text, ref))
                 return
             before = self.voice.turns
-            await self.on_customer_text(text, ch, ref)
-            if self.voice and self.voice.turns == before:
-                await self._end_call(self._disposition())  # nothing left to say
+            await self.on_customer_text(text, "voice", ref)
+            if self.voice and self.voice.turns == before and self._voice_next is None:
+                await self._finish_call(None)  # we had nothing to say on the call
                 return
 
     def _should_end(self) -> bool:
         v, r = self.voice, self.last
-        if not v.active:
-            return True
         if v.turns >= self.d.voice_max_turns:
             return True
         if (self.d.clock.now() - v.started_at).total_seconds() >= self.d.voice_max_s:
@@ -411,23 +447,39 @@ class LeadWorker:
         return False
 
     def _disposition(self) -> str:
+        if self._server_disposition:
+            return self._server_disposition
         r = self.last
         return DISPOSITION.get(r.phase, "follow_up_requested") if r else "follow_up_requested"
 
-    async def _end_call(self, disposition: str, recap: bool = True) -> None:
+    async def _finish_call(self, final_line: tuple[str, str | None] | None) -> None:
         d, v = self.d, self.voice
         if v is None:
             return
+        disposition = self._disposition()
         self.voice, self._voice_next = None, None
         try:
-            a = EndCall(self.lead_id, v.simulation_id, disposition)
-            if (await d.executor.check(a, self.state)).allowed:
-                await d.executor.execute(a, self.state)
+            if not self._server_ended:
+                a = EndCall(self.lead_id, v.simulation_id, disposition)
+                if (await d.executor.check(a, self.state)).allowed:
+                    await d.executor.execute(a, self.state)
         finally:
             d.call_slots.release()
+            self._server_disposition = None
         await self._log_call_summary(v, disposition)
-        if recap and self.last and self.last.phase not in (Phase.STOP, Phase.LOST):
+        if self.last and self.last.phase in (Phase.STOP, Phase.LOST):
+            return
+        self._post_call = self._recap_args()
+        if final_line:  # answer their last words in writing; the recap rides along
+            text, ref = final_line
+            await self.on_customer_text(text, "voice", ref)
+        if self._post_call is not None:  # nothing to answer: send the recap alone
             await self._recap()
+
+    async def _end_call(self, disposition: str) -> None:
+        """Hang up now (opt-out during a call). Phase STOP/LOST means no recap."""
+        self._server_disposition = disposition
+        await self._finish_call(None)
 
     def call_summary(self, v: VoiceSession, disposition: str) -> str:
         """Deterministic CRM call summary from engine state (sc_13: call_summary activity)."""
@@ -464,14 +516,11 @@ class LeadWorker:
         if (await d.executor.check(a, self.state)).allowed:
             await d.executor.execute(a, self.state)
 
-    async def _recap(self) -> None:
-        """After a call, follow up in writing with the same context: WhatsApp first
-        (sc_13), then e-mail (sc_04: voice → WhatsApp → e-mail), each if consented."""
-        r = self.last
-        c = self.state.commerce
+    def _recap_args(self) -> dict:
+        r, c = self.last, self.state.commerce
         q = c.presented()
-        args = {
-            "phase": r.phase.value,
+        return {
+            "phase": r.phase.value if r else None,
             "offer": {
                 "tier_name": self.d.knowledge.catalog.tiers[q.tier_id].name,
                 "final_price_usd": str(q.final_price) if q.final_price is not None else None,
@@ -480,17 +529,31 @@ class LeadWorker:
             if q and not c.order
             else None,
             "order": c.order.model_dump(mode="json") if c.order else None,
-            "open_questions": r.rec.need,
+            "open_questions": r.rec.need if r else [],
         }
-        purpose = "service" if r.phase == Phase.DONE else "sales"
-        for ch in ("whatsapp", "email"):
-            if ch not in self.allowed_channels():
-                continue
-            moves = [Move("call_recap", {**args, "channel": ch})]
-            sent = await self._say(moves, ch, purpose)
-            if sent is not None:
-                cat = self.d.knowledge.catalog
-                self.state = step(self.state, sent, cat, self.d.tuning, self.d.clock.now()).state
+
+    async def _recap(self) -> None:
+        """sc_13: one written follow-up after the call, on the channel they prefer
+        (else WhatsApp), with the same context. Not one per channel (run v0.2 sent
+        WhatsApp + e-mail and then answered "thanks" on both)."""
+        ch = next(
+            (
+                c
+                for c in (self.preferred_channel(), "whatsapp", "email")
+                if c in self.allowed_channels() and c != "voice"
+            ),
+            None,
+        )
+        if ch is None:
+            self._post_call = None
+            return
+        r = self.last
+        purpose = "service" if r and r.phase == Phase.DONE else "sales"
+        sent = await self._say([], ch, purpose)  # _say prepends the call_recap move
+        self._post_call = None
+        if sent is not None:
+            cat = self.d.knowledge.catalog
+            self.state = step(self.state, sent, cat, self.d.tuning, self.d.clock.now()).state
 
     # ---------------------------------------------------------------- misc
 

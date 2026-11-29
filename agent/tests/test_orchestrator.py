@@ -56,6 +56,8 @@ class FakeSandbox:
         self.patches: list[tuple[str, dict]] = []
         self.confirm_timeout_once = False
         self.activities: list[dict] = []
+        self.greetings: dict[str, str] = {}
+        self.hangup_line: dict[str, str] = {}
         self.n = 0
 
     # --------------------------------------------------------------- reads
@@ -248,7 +250,11 @@ class FakeSandbox:
         return {
             "simulation_id": sid,
             "state": "in_progress",
-            "next": {"turn_id": "t0", "text": "Evet, buyrun."},
+            "next": {
+                "turn_id": "t0",
+                "speaker": "customer",
+                "text": self.greetings.get(lead_id, "Evet, buyrun."),
+            },
         }
 
     async def simulation_turn(self, simulation_id, text, *, key=None):
@@ -256,12 +262,23 @@ class FakeSandbox:
         s["turns"].append(text)
         self.sent.append({"lead_id": s["lead_id"], "channel": "voice", "text": text})
         q = self.replies.get(s["lead_id"])
+        if q and len(q) == 1 and self.hangup_line.get(s["lead_id"]):
+            # the persona's last words end the call (live run v0.2 shape)
+            q.pop(0)
+            nxt = {
+                "turn_id": self._id("t"),
+                "speaker": "customer",
+                "text": self.hangup_line[s["lead_id"]],
+            }
+            return {
+                "state": "follow_up_requested",
+                "ended_at": None,
+                "next": nxt,
+                "summary": {"extracted_prefs": {"follow_up_channel": "email"}},
+            }
         if q:
-            # live run v0.2: mid-call turns may say "follow_up_requested" with the call
-            # still open (ended_at null, next present)
-            state = "follow_up_requested" if len(s["turns"]) == 2 else "in_progress"
             nxt = {"turn_id": self._id("t"), "speaker": "customer", "text": q.pop(0)}
-            return {"state": state, "ended_at": None, "next": nxt}
+            return {"state": "in_progress", "ended_at": None, "next": nxt}
         return {"state": "completed", "ended_at": NOW.isoformat(), "next": None}
 
     async def end_simulation(self, simulation_id, disposition, *, key=None):
@@ -280,6 +297,12 @@ class FakeExtractor:
         "Evet, alıyorum.": dict(accepts=True, intent="accept"),
         "Teşekkürler.": dict(intent="other"),
         "Teşekkürler, şu an ilgilenmiyorum.": dict(intent="decline"),
+        "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?": dict(
+            questions=["Founder Pass ile yatırımcı görüşmesi garanti mi?"],
+            objections=["investor_match"],
+            intent="question",
+        ),
+        "Lütfen ayrıntıları e-posta ile gönderin.": dict(preferred_channel="email", intent="other"),
     }
 
     async def extract(self, text, state, talk):
@@ -434,8 +457,38 @@ async def test_voice_call_closes_in_call_then_whatsapp_recap(tmp_path):
     assert recap  # sc_13 hand-off: a WhatsApp follow-up after the call
     (summary,) = [a for a in api.activities if a["type"] == "call_summary"]
     assert "completed" in summary["summary"] and "Budget: 300" in summary["summary"]
-    assert [s["channel"] for s in api.sent if s["channel"] != "voice"] == ["whatsapp", "email"]
-    assert (["call_recap"], "whatsapp") in comp.calls
+    assert [s["channel"] for s in api.sent if s["channel"] != "voice"] == ["whatsapp"]  # one recap
+    assert ("call_recap" in comp.calls[-1][0]) and comp.calls[-1][1] == "whatsapp"
+
+
+@sync
+async def test_call_greeting_and_last_words_are_answered_on_the_asked_channel(tmp_path):
+    """Live run v0.2: the persona opened with a question and hung up with "send the
+    details by e-mail"; we ignored both and recapped on WhatsApp."""
+    api, store, orch, comp = make(
+        tmp_path,
+        [(lead("lead_014"), "proposal_sent", ALL)],
+        {"lead_014": ["Evet, kurucuyum. Yatırımcılarla tanışmak istiyorum.", "<hangup>"]},
+    )
+    api.greetings["lead_014"] = (
+        "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?"
+    )
+    api.hangup_line["lead_014"] = "Lütfen ayrıntıları e-posta ile gönderin."
+    await orch.start()
+    await run_until_quiet(orch)
+
+    (sim,) = api.sims.values()
+    voice_moves = [m for m, ch in comp.calls if ch == "voice"]
+    # first call turn: intro folded in, and the greeting's question answered
+    assert voice_moves[0][:3] == ["open", "answer", "handle_objection"]
+    assert sim["ended"] == "follow_up_requested"  # the persona's disposition, not ours
+    written = [s for s in api.sent if s["channel"] != "voice"]
+    assert [s["channel"] for s in written] == ["email"]  # the channel she asked for
+    email_moves = [m for m, ch in comp.calls if ch == "email"][0]
+    assert email_moves[0] == "call_recap"  # recap + answer in one message
+    w = orch.workers["lead_014"]
+    assert w.state.profile.preferred_channel.value == "email"
+    assert not any("<hangup>" in t for t in sim["turns"])
     assert api.blocked == []
 
 

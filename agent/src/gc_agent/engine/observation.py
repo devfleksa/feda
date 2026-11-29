@@ -32,6 +32,7 @@ class Observation(BaseModel):
     p_accept: float | None = None  # Jev key (None = not measured)
     asks_price: bool = False  # asked what it costs / how to buy
     language: str | None = None
+    preferred_channel: Literal["whatsapp", "email", "voice"] | None = None  # "e-posta ile gönderin"
 
     @field_validator("roles")
     @classmethod

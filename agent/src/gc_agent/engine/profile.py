@@ -52,6 +52,7 @@ class NeedsProfile(BaseModel):
     evidence: Fact | None = None
     requested_tier: Fact | None = None
     language: Fact | None = None
+    preferred_channel: Fact | None = None  # where they asked us to continue
     objections: dict[str, str] = Field(default_factory=dict)  # type → raised | addressed
     country: str | None = None
     crm_tier: str | None = None
@@ -147,5 +148,7 @@ class NeedsProfile(BaseModel):
             self._set("requested_tier", said(obs.requested_tier))
         if obs.language:
             self._set("language", said(obs.language))
+        if obs.preferred_channel:
+            self._set("preferred_channel", said(obs.preferred_channel))
         for o in obs.objections:
             self.objections[o] = "raised"  # raised again after we answered → raised

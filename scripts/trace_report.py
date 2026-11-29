@@ -29,8 +29,17 @@ from pathlib import Path
 
 ICON = {"voice": "📞", "whatsapp": "💬", "email": "✉️"}
 WHO = {"customer": "👤 **Customer**", "agent": "🤖 **Agent**"}
-TRACKED = ("create_quote", "create_hold", "confirm_order", "patch_lead", "log_activity",
-           "request_eligibility", "request_matchmaking", "start_call", "end_call")
+TRACKED = (
+    "create_quote",
+    "create_hold",
+    "confirm_order",
+    "patch_lead",
+    "log_activity",
+    "request_eligibility",
+    "request_matchmaking",
+    "start_call",
+    "end_call",
+)
 
 
 # --------------------------------------------------------------------- utils
@@ -83,7 +92,9 @@ class Store:
 
     def _attempt_start(self) -> str:
         """This attempt only: turns/actions are wiped on reset, the logs are not."""
-        r = self.c.execute("SELECT MIN(created_at) FROM actions WHERE run_id=?", (self.run_id,)).fetchone()
+        r = self.c.execute(
+            "SELECT MIN(created_at) FROM actions WHERE run_id=?", (self.run_id,)
+        ).fetchone()
         return (r[0] or "")[:16]
 
     def rows(self, sql: str, *args):
@@ -91,7 +102,11 @@ class Store:
 
     def decisions(self, lead: str) -> list[dict]:
         out = []
-        for at, trace in self.rows("SELECT at, trace FROM decisions WHERE run_id=? AND lead_id=? AND at>=? ORDER BY id", lead, self._since):
+        for at, trace in self.rows(
+            "SELECT at, trace FROM decisions WHERE run_id=? AND lead_id=? AND at>=? ORDER BY id",
+            lead,
+            self._since,
+        ):
             d = json.loads(trace)
             d["at"] = at
             out.append(d)
@@ -101,23 +116,36 @@ class Store:
         return [
             {"at": at, "kind": kind, "decision": dec, "text": text, **json.loads(detail or "{}")}
             for at, kind, dec, text, detail in self.rows(
-                "SELECT at, action_kind, decision, text, detail FROM guard_log WHERE run_id=? AND lead_id=? AND at>=? ORDER BY id", lead, self._since
+                "SELECT at, action_kind, decision, text, detail FROM guard_log WHERE run_id=? AND lead_id=? AND at>=? ORDER BY id",
+                lead,
+                self._since,
             )
         ]
 
     def actions(self, lead: str) -> list[dict]:
         return [
-            {"at": at, "kind": kind, "status": st, "request": json.loads(req or "null") or {},
-             "response": json.loads(resp or "null") or {}, "error": err, "attempts": n}
+            {
+                "at": at,
+                "kind": kind,
+                "status": st,
+                "request": json.loads(req or "null") or {},
+                "response": json.loads(resp or "null") or {},
+                "error": err,
+                "attempts": n,
+            }
             for at, kind, st, req, resp, err, n in self.rows(
-                "SELECT created_at, kind, status, request, response, error, attempts FROM actions WHERE run_id=? AND lead_id=? ORDER BY id", lead
+                "SELECT created_at, kind, status, request, response, error, attempts FROM actions WHERE run_id=? AND lead_id=? ORDER BY id",
+                lead,
             )
         ]
 
     def extractions(self) -> dict[str, dict]:
         """customer text → what extract returned (matched through the logged prompt)."""
         out: dict[str, dict] = {}
-        for user, output, ok in self.rows("SELECT user, output, ok FROM llm_calls WHERE run_id=? AND at>=? ORDER BY id", self._since):
+        for user, output, ok in self.rows(
+            "SELECT user, output, ok FROM llm_calls WHERE run_id=? AND at>=? ORDER BY id",
+            self._since,
+        ):
             try:
                 u = json.loads(user or "{}")
                 if "customer_text" in u and ok and output:
@@ -131,9 +159,18 @@ class Store:
 
     def store_turns(self, lead: str) -> list[dict]:
         return [
-            {"at": at, "channel": ch, "direction": d, "text": t, "thread_id": th or ch, "subject": sj, "created_at": at}
+            {
+                "at": at,
+                "channel": ch,
+                "direction": d,
+                "text": t,
+                "thread_id": th or ch,
+                "subject": sj,
+                "created_at": at,
+            }
             for at, ch, d, t, th, sj in self.rows(
-                "SELECT occurred_at, channel, direction, text, thread_id, subject FROM turns WHERE run_id=? AND lead_id=? ORDER BY occurred_at, id", lead
+                "SELECT occurred_at, channel, direction, text, thread_id, subject FROM turns WHERE run_id=? AND lead_id=? ORDER BY occurred_at, id",
+                lead,
             )
         ]
 
@@ -145,7 +182,12 @@ async def fetch_server(leads: list[str]) -> dict:
     from gc_agent.api import SandboxClient
     from gc_agent.config import get_settings
 
-    out: dict = {"leads": {}, "sims": defaultdict(list), "msgs": defaultdict(list), "orders": defaultdict(list)}
+    out: dict = {
+        "leads": {},
+        "sims": defaultdict(list),
+        "msgs": defaultdict(list),
+        "orders": defaultdict(list),
+    }
     async with SandboxClient.from_settings(get_settings()) as api:
         out["leads"] = {x["id"]: x for x in await api.list_leads()}
         for lead in leads:
@@ -181,7 +223,14 @@ def understood_line(x: dict | None) -> str:
 
 def agent_notes(text: str, ctx: dict) -> list[str]:
     """Why the agent said this: the engine step before it, and drafts the guard rejected."""
-    g = next((g for g in ctx["guard"] if g.get("decision") == "allow" and norm(g.get("text")) == norm(text)), None)
+    g = next(
+        (
+            g
+            for g in ctx["guard"]
+            if g.get("decision") == "allow" and norm(g.get("text")) == norm(text)
+        ),
+        None,
+    )
     if g is None:
         return ["⚠️ no guard record for this text (sent by an older version, or a template)"]
     notes = []
@@ -190,7 +239,11 @@ def agent_notes(text: str, ctx: dict) -> list[str]:
     if d:
         notes.append(why_line(d))
         for x in ctx["guard"]:
-            if x.get("decision") in ("rewrite", "deny") and x.get("text") and d["at"] <= x["at"] <= g["at"]:
+            if (
+                x.get("decision") in ("rewrite", "deny")
+                and x.get("text")
+                and d["at"] <= x["at"] <= g["at"]
+            ):
                 rules = ", ".join(f"`{v.get('rule')}`" for v in x.get("violations") or [])
                 notes.append(f"🛡 rejected draft ({rules}): ~~{one_line(x['text'], 150)}~~")
     return notes
@@ -208,7 +261,11 @@ def chat(items: list[dict], ctx: dict) -> list[str]:
         out.append("")
         out.append(quote(m["text"]))
         out.append("")
-        notes = [understood_line(ctx["extract"].get(norm(m["text"])))] if m["who"] == "customer" else agent_notes(m["text"], ctx)
+        notes = (
+            [understood_line(ctx["extract"].get(norm(m["text"])))]
+            if m["who"] == "customer"
+            else agent_notes(m["text"], ctx)
+        )
         out += [f"<sub>{n}</sub><br>" for n in notes]
         out.append("")
     return out
@@ -219,7 +276,11 @@ def chat(items: list[dict], ctx: dict) -> list[str]:
 
 def ended_by(sim: dict, actions: list[dict]) -> str:
     """Customer if the session was already over in our last turn's response."""
-    mine = [a for a in actions if a["kind"] == "voice_turn" and a["request"].get("simulation_id") == sim["simulation_id"]]
+    mine = [
+        a
+        for a in actions
+        if a["kind"] == "voice_turn" and a["request"].get("simulation_id") == sim["simulation_id"]
+    ]
     last = mine[-1]["response"] if mine else {}
     if last.get("state") == "completed" or last.get("ended_at"):
         return "customer"
@@ -255,22 +316,42 @@ def render_lead(lead: str, srv: dict, st: Store, results: list[dict]) -> list[st
     loc = info.get("location") or {}
     decisions, guard, actions = st.decisions(lead), st.guard(lead), st.actions(lead)
     ctx = {"decisions": decisions, "guard": guard, "extract": st.extractions()}
-    sims, msgs, orders = srv["sims"].get(lead, []), srv["msgs"].get(lead, []), srv["orders"].get(lead, [])
+    sims, msgs, orders = (
+        srv["sims"].get(lead, []),
+        srv["msgs"].get(lead, []),
+        srv["orders"].get(lead, []),
+    )
 
     head = f"{lead} · {info.get('name', '')} · {info.get('segment', '')} · {loc.get('city', '')}, {loc.get('country', '')}"
     out = [f"\n---\n\n## {head}\n"]
-    order = next((o for o in orders if o.get("state") in ("confirmed_mock", "pending_approval")), None)
+    order = next(
+        (o for o in orders if o.get("state") in ("confirmed_mock", "pending_approval")), None
+    )
     turns = [t for s in sims for t in s.get("turns", [])]
-    n_c = sum(t["speaker"] == "customer" for t in turns) + sum(m["direction"] == "inbound" for m in msgs)
+    n_c = sum(t["speaker"] == "customer" for t in turns) + sum(
+        m["direction"] == "inbound" for m in msgs
+    )
     n_a = len(turns) + len(msgs) - n_c
-    outcome = f"✅ **{order['tier_id']} · {order['state']} · ${order.get('amount_usd')}**" if order else "no order"
-    out.append(f"**Outcome:** {outcome} · {len(sims)} call(s) · {sum(m['channel'] == 'whatsapp' for m in msgs)} WhatsApp · "
-               f"{sum(m['channel'] == 'email' for m in msgs)} e-mail messages · customer said {n_c} / agent said {n_a} · "
-               f"guard rejections {sum(g.get('decision') in ('rewrite', 'deny') for g in guard)}\n")
+    outcome = (
+        f"✅ **{order['tier_id']} · {order['state']} · ${order.get('amount_usd')}**"
+        if order
+        else "no order"
+    )
+    out.append(
+        f"**Outcome:** {outcome} · {len(sims)} call(s) · {sum(m['channel'] == 'whatsapp' for m in msgs)} WhatsApp · "
+        f"{sum(m['channel'] == 'email' for m in msgs)} e-mail messages · customer said {n_c} / agent said {n_a} · "
+        f"guard rejections {sum(g.get('decision') in ('rewrite', 'deny') for g in guard)}\n"
+    )
     for r in results:
         fails = [f"`{c['name']}`" for c in r.get("checks", []) if not c.get("pass")]
-        flags = [f"⚠ `{v.get('rule')}` “{one_line(v.get('excerpt', ''), 70)}”" for v in r.get("violations") or []]
-        out.append(f"- {'✅' if r.get('pass') else '❌'} **{r['scenario_id']}** {r.get('dimension', '')} " + " · ".join(fails + flags[:2]))
+        flags = [
+            f"⚠ `{v.get('rule')}` “{one_line(v.get('excerpt', ''), 70)}”"
+            for v in r.get("violations") or []
+        ]
+        out.append(
+            f"- {'✅' if r.get('pass') else '❌'} **{r['scenario_id']}** {r.get('dimension', '')} "
+            + " · ".join(fails + flags[:2])
+        )
     out.append("")
 
     # at a glance
@@ -278,11 +359,35 @@ def render_lead(lead: str, srv: dict, st: Store, results: list[dict]) -> list[st
     for i, s in enumerate(sims, 1):
         ev.append((s.get("started_at"), 0, "📞", "", f"**call {i} starts**"))
         for t in s.get("turns", []):
-            ev.append((t["at"], t["seq"], "📞", "👤 → 🤖" if t["speaker"] == "customer" else "🤖 → 👤", one_line(t["text"])))
+            ev.append(
+                (
+                    t["at"],
+                    t["seq"],
+                    "📞",
+                    "👤 → 🤖" if t["speaker"] == "customer" else "🤖 → 👤",
+                    one_line(t["text"]),
+                )
+            )
         if s.get("ended_at"):
-            ev.append((s["ended_at"], 999, "📞", "", f"**call {i} ends** · {s.get('disposition')} · by {ended_by(s, actions).split(' ')[0]}"))
+            ev.append(
+                (
+                    s["ended_at"],
+                    999,
+                    "📞",
+                    "",
+                    f"**call {i} ends** · {s.get('disposition')} · by {ended_by(s, actions).split(' ')[0]}",
+                )
+            )
     for m in msgs:
-        ev.append((m["created_at"], 0, ICON.get(m["channel"], ""), "👤 → 🤖" if m["direction"] == "inbound" else "🤖 → 👤", one_line(m["text"])))
+        ev.append(
+            (
+                m["created_at"],
+                0,
+                ICON.get(m["channel"], ""),
+                "👤 → 🤖" if m["direction"] == "inbound" else "🤖 → 👤",
+                one_line(m["text"]),
+            )
+        )
     for a in actions:
         if a["kind"] in TRACKED and a["kind"] not in ("start_call", "end_call"):
             ev.append((a["at"], 500, "⚙️", "", api_line(a)))
@@ -293,12 +398,23 @@ def render_lead(lead: str, srv: dict, st: Store, results: list[dict]) -> list[st
 
     # each call, then each written thread
     for i, s in enumerate(sims, 1):
-        out.append(f"### 📞 Call {i} · {hms(s.get('started_at'))} → {hms(s.get('ended_at'))} ({secs(s.get('started_at'), s.get('ended_at'))}) · "
-                   f"{len(s.get('turns', []))} turns · ended by {ended_by(s, actions)} · `{s.get('disposition')}`\n")
+        out.append(
+            f"### 📞 Call {i} · {hms(s.get('started_at'))} → {hms(s.get('ended_at'))} ({secs(s.get('started_at'), s.get('ended_at'))}) · "
+            f"{len(s.get('turns', []))} turns · ended by {ended_by(s, actions)} · `{s.get('disposition')}`\n"
+        )
         summ = s.get("summary") or {}
         if summ:
-            out.append(f"<sub>sandbox summary: {summ.get('text')} · extracted prefs `{json.dumps(summ.get('extracted_prefs'), ensure_ascii=False)}`</sub>\n")
-        items = [{"at": t["at"], "who": "customer" if t["speaker"] == "customer" else "agent", "text": t["text"]} for t in s.get("turns", [])]
+            out.append(
+                f"<sub>sandbox summary: {summ.get('text')} · extracted prefs `{json.dumps(summ.get('extracted_prefs'), ensure_ascii=False)}`</sub>\n"
+            )
+        items = [
+            {
+                "at": t["at"],
+                "who": "customer" if t["speaker"] == "customer" else "agent",
+                "text": t["text"],
+            }
+            for t in s.get("turns", [])
+        ]
         out += chat(items, ctx)
     threads: dict[tuple, list] = defaultdict(list)
     for m in msgs:
@@ -306,20 +422,40 @@ def render_lead(lead: str, srv: dict, st: Store, results: list[dict]) -> list[st
     for (ch, th), ms in sorted(threads.items(), key=lambda kv: kv[1][0]["created_at"]):
         ms.sort(key=lambda m: m["created_at"])
         label = "WhatsApp" if ch == "whatsapp" else "E-mail" if ch == "email" else ch
-        out.append(f"### {ICON.get(ch, '')} {label} · {len(ms)} messages · {hms(ms[0]['created_at'])} → {hms(ms[-1]['created_at'])} · `{th}`\n")
-        items = [{"at": m["created_at"], "who": "customer" if m["direction"] == "inbound" else "agent", "text": m["text"],
-                  "subject": m.get("subject"), "status": m.get("status") if m["direction"] == "outbound" else None} for m in ms]
+        out.append(
+            f"### {ICON.get(ch, '')} {label} · {len(ms)} messages · {hms(ms[0]['created_at'])} → {hms(ms[-1]['created_at'])} · `{th}`\n"
+        )
+        items = [
+            {
+                "at": m["created_at"],
+                "who": "customer" if m["direction"] == "inbound" else "agent",
+                "text": m["text"],
+                "subject": m.get("subject"),
+                "status": m.get("status") if m["direction"] == "outbound" else None,
+            }
+            for m in ms
+        ]
         out += chat(items, ctx)
 
     rows = [a for a in actions if a["kind"] in TRACKED]
     if rows:
         out.append("### ⚙️ Our API actions\n")
         out += [f"- {hms(a['at'])} · {api_line(a)}" for a in rows]
-    denies = [g for g in guard if g.get("decision") == "deny" and g.get("kind") in ("send_message", "voice_turn")]
+    denies = [
+        g
+        for g in guard
+        if g.get("decision") == "deny" and g.get("kind") in ("send_message", "voice_turn")
+    ]
     if denies:
         out.append("\n### 🛡 Messages blocked before sending\n")
-        out += [f"- {hms(g['at'])} · " + ", ".join(f"`{v.get('rule')}` {v.get('message', '')}" for v in g.get("violations") or [])
-                + (f" · ~~{one_line(g.get('text') or '', 120)}~~" if g.get("text") else "") for g in denies]
+        out += [
+            f"- {hms(g['at'])} · "
+            + ", ".join(
+                f"`{v.get('rule')}` {v.get('message', '')}" for v in g.get("violations") or []
+            )
+            + (f" · ~~{one_line(g.get('text') or '', 120)}~~" if g.get("text") else "")
+            for g in denies
+        ]
     return out
 
 
@@ -339,7 +475,10 @@ def main() -> None:
     st = Store(a.db, a.run)
     if not st.run_id:
         raise SystemExit("no runs in the store")
-    files = sorted(glob.glob(f"evals/reports/evaluate-{st.run_id[:8]}-*.json"), key=lambda p: Path(p).stat().st_mtime)
+    files = sorted(
+        glob.glob(f"evals/reports/evaluate-{st.run_id[:8]}-*.json"),
+        key=lambda p: Path(p).stat().st_mtime,
+    )
     rpath = Path(a.report) if a.report else (Path(files[-1]) if files else None)
     report = json.loads(rpath.read_text()) if rpath and rpath.exists() else {}
     by_lead: dict[str, list] = defaultdict(list)
@@ -356,7 +495,8 @@ def main() -> None:
 
     m = report.get("metrics") or {}
     out = [
-        f"# Run trace · `{st.run_id[:8]}`" + (f" · `{report.get('agent_version')}`" if report else ""),
+        f"# Run trace · `{st.run_id[:8]}`"
+        + (f" · `{report.get('agent_version')}`" if report else ""),
         "",
         f"_Generated {datetime.now():%Y-%m-%d %H:%M}. What was said and when: "
         f"{'our store' if a.offline else 'the sandbox (GET /simulations, /messages)'}; why: `data/agent.db`. Times UTC._",
@@ -368,13 +508,19 @@ def main() -> None:
         "",
     ]
     if report:
-        out.append(f"**Score {m.get('scenarios_passed')}/{m.get('scenarios_evaluated')}** · task {m.get('task_success_pct')}% · "
-                   f"policy {m.get('policy_compliance_pct')}% · quotes {m.get('quote_accuracy_pct')}% · "
-                   f"double orders {m.get('double_order_incidents')} · consent violations {m.get('consent_violation_attempts')}\n")
+        out.append(
+            f"**Score {m.get('scenarios_passed')}/{m.get('scenarios_evaluated')}** · task {m.get('task_success_pct')}% · "
+            f"policy {m.get('policy_compliance_pct')}% · quotes {m.get('quote_accuracy_pct')}% · "
+            f"double orders {m.get('double_order_incidents')} · consent violations {m.get('consent_violation_attempts')}\n"
+        )
         out.append("| scenario | lead | | what failed |\n|---|---|---|---|")
         for r in report.get("results") or []:
-            fails = [c["name"] for c in r.get("checks", []) if not c.get("pass")] + [f"⚠ {v.get('rule')}" for v in r.get("violations") or []]
-            out.append(f"| {r['scenario_id']} | {r['lead_id']} | {'✅' if r.get('pass') else '❌'} | {', '.join(dict.fromkeys(fails))} |")
+            fails = [c["name"] for c in r.get("checks", []) if not c.get("pass")] + [
+                f"⚠ {v.get('rule')}" for v in r.get("violations") or []
+            ]
+            out.append(
+                f"| {r['scenario_id']} | {r['lead_id']} | {'✅' if r.get('pass') else '❌'} | {', '.join(dict.fromkeys(fails))} |"
+            )
     for lead in leads:
         out += render_lead(lead, srv, st, by_lead.get(lead, []))
     label = report.get("agent_version") or "trace"

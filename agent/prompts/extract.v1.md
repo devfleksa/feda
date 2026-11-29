@@ -17,3 +17,4 @@ Report only what THIS message states or clearly confirms. Never guess from names
 - `seats`: number of tickets if they say so (e.g. "for me and my co-founder" → 2), else null.
 - `evidence`: what they say proves eligibility (".edu e-mail", "student at METU", "angel investor in 5 startups"), else null.
 - `language`: `tr`, `en`, or `mixed` (both languages in this message).
+- `preferred_channel`: the channel they ask us to continue on ("e-posta ile gönderin" / "send it by e-mail" → `email`, "WhatsApp'tan yazın" → `whatsapp`, "call me" → `voice`), else null.
