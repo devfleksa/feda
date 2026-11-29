@@ -34,7 +34,14 @@ log = logging.getLogger("gc_agent")
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="gc-agent", description="Global Connect sales agent")
-    p.add_argument("--minutes", type=float, default=None, help="stop after N minutes")
+    p.add_argument("--minutes", type=float, default=None, help="stop after N minutes at most")
+    p.add_argument(
+        "--idle-exit",
+        type=float,
+        default=0,
+        metavar="S",
+        help="stop early once nothing happened and nothing is due for S seconds",
+    )
     p.add_argument("--leads", default="", help="comma-separated lead ids to open (default all)")
     p.add_argument("--no-outreach", action="store_true", help="only answer inbound, no openers")
     p.add_argument("--evaluate", action="store_true", help="POST /dev/evaluate when done")
@@ -83,7 +90,7 @@ async def run(args: argparse.Namespace) -> int:
                 loop.add_signal_handler(sig, stop.set)
         if args.minutes:
             loop.call_later(args.minutes * 60, stop.set)
-        await orch.run(stop)
+        await orch.run(stop, idle_exit_s=args.idle_exit)
         log.info("stopped | store: %s", store.counts())
         if args.evaluate:
             if cur.get("kind") != "dev":

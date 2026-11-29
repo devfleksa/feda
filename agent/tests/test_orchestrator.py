@@ -582,3 +582,41 @@ async def test_state_survives_restart(tmp_path):
     await orch2.start()
     assert orch2.workers["lead_019"].state.model_dump(mode="json") == before
     assert not orch2.workers["lead_019"].is_new
+
+
+@sync
+async def test_opener_without_a_free_call_slot_retries_soon_not_in_24h(tmp_path):
+    """Run v0.3: every call slot busy → the opener's 24 h follow-up overwrote the 30 s
+    retry, and 19 of 22 leads were never contacted."""
+    leads = [(lead(f"lead_0{n}"), "qualified", ALL) for n in (31, 32, 33)]
+    api, store, orch, comp = make(tmp_path, leads, {})
+    for _ in range(3):  # every call slot busy (other leads' calls)
+        await orch.deps.call_slots.acquire()
+    await orch.start()
+    await run_until_quiet(orch)
+    assert api.sims == {} and api.sent == []
+    for w in orch.workers.values():  # retry in call_retry_s, voice still first
+        due = datetime.fromisoformat(w.follow_up_at.replace("Z", "+00:00"))
+        assert timedelta(0) < due - orch.clock.now() <= timedelta(seconds=60), w.follow_up_at
+
+    for _ in range(3):
+        orch.deps.call_slots.release()
+    for _ in range(6):  # slots free up: every lead gets its call
+        orch.clock.advance(31)
+        await run_until_quiet(orch)
+    assert sorted(s["lead_id"] for s in api.sims.values()) == ["lead_031", "lead_032", "lead_033"]
+
+
+@sync
+async def test_idle_for_is_zero_while_work_is_due(tmp_path):
+    api, store, orch, comp = make(
+        tmp_path, [(lead("lead_019"), "qualified", NO_VOICE)], {"lead_019": WA_SCRIPT}
+    )
+    await orch.start()
+    assert orch.idle_for(120) == 0.0  # the opener is due now
+    await run_until_quiet(orch)
+    assert len(api.orders) == 1
+    orch.last_activity -= 500  # nothing happened for a while; follow-ups are 24 h out
+    assert orch.idle_for(120) >= 500
+    orch.workers["lead_019"].follow_up_at = orch.clock.iso(orch.clock.now() + timedelta(seconds=30))
+    assert orch.idle_for(120) == 0.0  # a retry due within the horizon keeps the run alive

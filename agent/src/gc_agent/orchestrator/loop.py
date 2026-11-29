@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from datetime import timedelta
 from typing import Any
 
@@ -69,6 +70,8 @@ class Orchestrator:
         self.outreach, self.tick_s = outreach, tick_s
         self.outreach_leads = outreach_leads
         self._poll_wait = 1.0
+        self.last_activity = time.monotonic()  # last event in or lead step out
+        self._busy = 0  # lead steps running right now
 
     # ---------------------------------------------------------------- start
 
@@ -126,6 +129,7 @@ class Orchestrator:
             self.store.mark_event_processed(e["event_id"])
             return
         w.inbox.put_nowait(("event", e))
+        self.last_activity = time.monotonic()
 
     async def poll_once(self) -> float:
         page = await self.api.events(after=self.store.event_cursor)
@@ -151,6 +155,7 @@ class Orchestrator:
     async def _handle(self, w: LeadWorker, item: tuple[str, Any]) -> None:
         kind, payload = item
         err = None
+        self._busy += 1
         try:
             async with self.lead_slots:
                 await w.handle(kind, payload)
@@ -158,6 +163,8 @@ class Orchestrator:
             err = repr(e)
             log.exception("lead %s failed on %s", w.lead_id, kind)
         finally:
+            self._busy -= 1
+            self.last_activity = time.monotonic()
             if kind == "event":
                 self.store.mark_event_processed(payload["event_id"], err)
             if kind == "tick":
@@ -180,7 +187,27 @@ class Orchestrator:
 
     # ------------------------------------------------------------------ run
 
-    async def run(self, stop: asyncio.Event | None = None) -> None:
+    def idle_for(self, horizon_s: float) -> float:
+        """Seconds since the last event or lead step; 0 while anything is queued,
+        running, on a call, or due within ``horizon_s`` (a call-slot retry, an opener)."""
+        ws = self.workers.values()
+        if self._busy or any(not w.inbox.empty() or (w.voice and w.voice.active) for w in ws):
+            return 0.0
+        soon = self.clock.iso(self.clock.now() + timedelta(seconds=horizon_s))
+        if any(w.follow_up_at and w.follow_up_at <= soon for w in ws):
+            return 0.0
+        return time.monotonic() - self.last_activity
+
+    async def _idle_watch(self, stop: asyncio.Event, idle_exit_s: float) -> None:
+        while not stop.is_set():
+            await asyncio.sleep(min(5.0, idle_exit_s))
+            if self.idle_for(idle_exit_s) >= idle_exit_s:
+                log.info("idle for %.0f s with nothing due: stopping", idle_exit_s)
+                stop.set()
+
+    async def run(self, stop: asyncio.Event | None = None, idle_exit_s: float = 0) -> None:
+        """Run until ``stop`` is set, or (with ``idle_exit_s``) until nothing has
+        happened and nothing is due for that many seconds."""
         await self.start()
         stop = stop or asyncio.Event()
         tasks = [asyncio.create_task(self._worker_loop(w)) for w in self.workers.values()]
@@ -188,6 +215,8 @@ class Orchestrator:
             asyncio.create_task(self._poller(stop)),
             asyncio.create_task(self._scheduler(stop)),
         ]
+        if idle_exit_s:
+            tasks.append(asyncio.create_task(self._idle_watch(stop, idle_exit_s)))
         try:
             await stop.wait()
         finally:

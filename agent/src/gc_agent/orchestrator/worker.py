@@ -96,6 +96,7 @@ class LeadWorker:
         self._post_call: dict | None = None  # recap folded into the first written reply
         self.server_pref_channel: str | None = f.get("server_pref_channel")
         self._last_said: list[str] = []
+        self._retry_at: str | None = None  # the opener waits for a free call slot
 
     # ----------------------------------------------------------------- entry
 
@@ -292,7 +293,9 @@ class LeadWorker:
         if channel == "voice" and not (self.voice and self.voice.active):
             started = await self.start_call()
             if started is None:  # no free call slot: try again shortly, keep voice first
-                self.follow_up_at = d.clock.iso(d.clock.now() + timedelta(seconds=d.call_retry_s))
+                # _schedule() runs after this in the same step; the plan's 24 h follow-up
+                # must not overwrite the retry (run v0.3: 19 leads never got an opener).
+                self._retry_at = d.clock.iso(d.clock.now() + timedelta(seconds=d.call_retry_s))
                 return None
             if started:
                 # The customer speaks first ("Evet, buyrun. … garanti mi?"): answer that
@@ -607,7 +610,9 @@ class LeadWorker:
         )
 
     def _schedule(self, r: StepResult) -> None:
-        if r.plan.follow_up_in_s:
+        if self._retry_at is not None:  # nothing was said: retry soon, not in 24 h
+            self.follow_up_at, self._retry_at = self._retry_at, None
+        elif r.plan.follow_up_in_s:
             when = self.d.clock.now() + timedelta(seconds=r.plan.follow_up_in_s)
             self.follow_up_at = self.d.clock.iso(when)
         elif r.phase in (Phase.DONE, Phase.LOST, Phase.STOP):
