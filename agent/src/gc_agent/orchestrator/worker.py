@@ -19,7 +19,7 @@ from typing import Any
 from gc_agent.engine import LeadState, Move, Phase, StepResult, Tuning, step
 from gc_agent.engine.step import EligibilityUpdate, Inbound, MessageSent, OptOut, Tick
 from gc_agent.orchestrator.clock import RunClock
-from gc_agent.orchestrator.context import CHANNELS, guard_context, language_of
+from gc_agent.orchestrator.context import CHANNELS, guard_context, talk_language
 from gc_agent.orchestrator.executor import Executor
 from gc_agent.orchestrator.knowledge import Knowledge
 from gc_agent.orchestrator.ports import Composed, Composer, Extractor, TalkContext
@@ -502,9 +502,8 @@ class LeadWorker:
             "objections_answered": [k for k, v in p.objections.items() if v == "addressed"],
             "evidence": p.evidence.value if p.evidence else None,
         }
-        return TalkContext(
-            channel, language_of(self.state), self.d.knowledge.fact_sheet, recent, known
-        )
+        lang = talk_language(self.state, self.d.knowledge.leads.get(self.lead_id, {}), channel)
+        return TalkContext(channel, lang, self.d.knowledge.fact_sheet, recent, known)
 
     def _turn(
         self, channel: str, direction: str, text: str, ref: str | None, thread: str | None = None

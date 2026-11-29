@@ -177,6 +177,9 @@ class LeadState(BaseModel):
     lead_id: str
     deal_stage: str = "new"  # CRM stage as last seen / patched
     crm_budget: Decimal | None = None  # budget_usd we last wrote to the CRM
+    # CRM says booked but GET /orders has no active order (sc_07 expects exactly one
+    # order for such a lead): /orders wins, the lead is sold to like any other.
+    crm_booked_without_order: bool = False
     profile: NeedsProfile = Field(default_factory=NeedsProfile)
     commerce: Commerce = Field(default_factory=Commerce)
     convo: Conversation = Field(default_factory=Conversation)

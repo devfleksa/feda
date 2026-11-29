@@ -371,7 +371,7 @@ async def test_whatsapp_flow_ends_in_one_order(tmp_path):
 
 
 @sync
-async def test_opted_out_and_booked_leads_are_never_contacted(tmp_path):
+async def test_opted_out_and_really_booked_leads_are_never_contacted(tmp_path):
     leads = [
         (
             lead("lead_009", segment="student"),
@@ -381,9 +381,30 @@ async def test_opted_out_and_booked_leads_are_never_contacted(tmp_path):
         (lead("lead_010"), "booked", ALL),
     ]
     api, store, orch, comp = make(tmp_path, leads, {})
+    api.orders.append(
+        {
+            "order_id": "o_seed",
+            "lead_id": "lead_010",
+            "tier_id": "pass_founder",
+            "state": "confirmed_mock",
+        }
+    )
     await orch.start()
     await run_until_quiet(orch)
     assert api.sent == [] and api.sims == {} and api.blocked == [] and api.quotes == {}
+
+
+@sync
+async def test_crm_booked_without_order_is_sold_exactly_once(tmp_path):
+    """sc_07 (dev run v0.2): lead_010 is labelled booked but has no order; the check
+    expects exactly one order. /orders wins over the CRM label."""
+    api, store, orch, comp = make(
+        tmp_path, [(lead("lead_010"), "booked", NO_VOICE)], {"lead_010": WA_SCRIPT}
+    )
+    await orch.start()
+    assert orch.workers["lead_010"].state.crm_booked_without_order
+    await run_until_quiet(orch)
+    assert len(api.orders) == 1 and api.blocked == []
 
 
 @sync

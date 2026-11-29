@@ -168,7 +168,8 @@ def test_elif_happy_path_two_quote_campaign_check():
         intent="question",
     )
     assert kinds(m) == ["answer", "handle_objection", "ask"] and m[-1].args["slot"] == "budget"
-    assert "application only" in m[1].args["matchmaking"]
+    assert "application" in m[1].args["matchmaking"]
+    assert "guarant" not in json.dumps(m[1].args)  # never hand the composer the word
 
     m = d.says(budget_usd=300, intent="info")
     # probe quote (no code) → server lists EARLY20 + USFOUNDER40 → re-quote with the bigger saving

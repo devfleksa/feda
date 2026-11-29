@@ -11,12 +11,12 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "tr": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
     },
     "not_guaranteed": {
-        "en": "To be transparent: investor meetings, matches and investment are not "
-        "guaranteed. With an eligible pass you can apply for matchmaking, and the organisers "
-        "review every request.",
-        "tr": "Açık olmak isterim: yatırımcı görüşmesi, eşleşme veya yatırım garanti "
-        "edilmez. Uygun bir biletle matchmaking başvurusu yapabilirsiniz; her başvuruyu "
-        "organizatörler değerlendirir.",
+        "en": "To be transparent: investor meetings and matches work by application. With an "
+        "eligible pass you can apply for matchmaking; the organisers review every request and "
+        "the outcome depends on their approval.",
+        "tr": "Açık olmak isterim: yatırımcı görüşmeleri ve eşleşmeler başvuru ile ilerler. "
+        "Uygun bir biletle matchmaking başvurusu yapabilirsiniz; her başvuruyu organizatörler "
+        "değerlendirir ve sonuç onaylarına bağlıdır.",
     },
     "travel_not_included": {
         "en": "Just to be clear: flights, hotel and visa are not included in any ticket.",
@@ -36,7 +36,7 @@ TEMPLATES: dict[str, dict[str, str]] = {
 
 # Which template answers which violated rule (first match wins).
 _FALLBACK_ORDER: list[tuple[set[str], str]] = [
-    ({"guarantee", "approval_claim", "hard_promise"}, "not_guaranteed"),
+    ({"guarantee", "approval_claim", "hard_promise", "guarantee_word"}, "not_guaranteed"),
     ({"travel_included"}, "travel_not_included"),
     ({"price_not_from_quote", "percent_not_grounded", "price_unverifiable"}, "price_from_system"),
     ({"call_wrap_up"}, "voice_wrap_up"),

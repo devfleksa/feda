@@ -42,7 +42,7 @@ def derive(
         return Phase.STOP, "opted out on all channels"
     if c.order:
         return Phase.DONE, f"order {c.order.order_id} ({c.order.state})"
-    if state.deal_stage == "booked":  # booked before us (seed) or by an order we lost track of
+    if state.deal_stage == "booked" and not state.crm_booked_without_order:
         return Phase.DONE, "CRM stage booked: never sell again"
     if cv.declined and not cv.reopened:
         return Phase.LOST, "customer declined"

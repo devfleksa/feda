@@ -80,7 +80,7 @@ def _objection_facts(kind: str, state: LeadState, rec: Recommendation, cat: Cata
     if kind == "investor_match":
         slots = [s.model_dump() for s in cat.slots if "matchmaking" in s.type.lower()]
         return {
-            "matchmaking": "application only, organiser approval, never guaranteed",
+            "matchmaking": "an application, reviewed by the organisers, depends on their approval",
             "slots": slots,
         }
     if kind == "ticket_fit" and tier:

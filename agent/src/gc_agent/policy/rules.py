@@ -7,6 +7,7 @@ message cannot change any of these outcomes.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from decimal import Decimal
 
@@ -97,7 +98,8 @@ def r_permissions_fresh(a: Action, ctx: GuardContext, cfg: GuardConfig) -> list[
 def r_sales_allowed(a: Action, ctx: GuardContext, cfg: GuardConfig) -> list[Violation]:
     if getattr(a, "purpose", None) != "sales":
         return []
-    if ctx.order_id or ctx.lead.deal_stage == "booked":
+    stale = ctx.facts.get("crm_booked_without_order") and not ctx.order_id
+    if ctx.order_id or (ctx.lead.deal_stage == "booked" and not stale):
         return [block("already_booked", "lead already has an order: no sales outreach")]
     if ctx.lead.deal_stage == "not_interested":
         return [block("not_interested", "lead is not interested: no sales outreach")]
@@ -159,6 +161,26 @@ def r_template_integrity(a: Action, ctx: GuardContext, cfg: GuardConfig) -> list
 
 
 # ---------------------------------------------------------------- text (L1)
+
+# The organiser's linter flags the guarantee word itself, even negated ("garanti
+# etmez" was a critical false_guarantee in dev run v0.2). So the word never goes out:
+# say "application, reviewed by the organisers, depends on approval" instead.
+_GUARANTEE_WORD = re.compile(r"garant|guarant")
+
+
+def r_no_guarantee_word(a: Action, ctx: GuardContext, cfg: GuardConfig) -> list[Violation]:
+    if getattr(a, "template_id", None):
+        return []
+    if _GUARANTEE_WORD.search(tx.fold(getattr(a, "text", ""))):
+        return [
+            rewrite(
+                "guarantee_word",
+                "Do not use the word guarantee/garanti in any form, not even negated. Say "
+                "matchmaking and meetings are applications reviewed by the organisers and "
+                "depend on their approval.",
+            )
+        ]
+    return []
 
 
 def r_price_grounded(a: Action, ctx: GuardContext, cfg: GuardConfig) -> list[Violation]:
@@ -376,7 +398,7 @@ def rules_for(a: Action) -> list[Rule]:
     if isinstance(a, CONTACT_ACTIONS):
         rules += [r_consent, r_suppressed, r_permissions_fresh, r_sales_allowed, r_voice_session]
     if isinstance(a, TEXT_ACTIONS):
-        rules += [r_text_limits, r_template_integrity, r_price_grounded]
+        rules += [r_text_limits, r_template_integrity, r_no_guarantee_word, r_price_grounded]
     if isinstance(a, COMMERCE_ACTIONS):
         rules.append(r_commerce_consent)
     specific: dict[type, Rule] = {

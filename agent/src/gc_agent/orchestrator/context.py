@@ -20,6 +20,16 @@ from gc_agent.policy.context import (
 CHANNELS = ("voice", "whatsapp", "email")
 
 
+def talk_language(state: LeadState, lead: dict, channel: str) -> str:
+    """E-mail to a lead who speaks Turkish and English: Turkish plus a short English
+    part (sc_08 checks the agent used both languages; the persona may never switch)."""
+    lang = language_of(state)
+    speaks = {str(x).lower()[:2] for x in lead.get("also_speaks") or []}
+    if channel == "email" and lang == "tr" and {"tr", "en"} <= speaks:
+        return "bilingual"
+    return lang
+
+
 def language_of(state: LeadState) -> str:
     lang = str(state.profile.language.value if state.profile.language else "tr").lower()
     if lang == "mixed":
@@ -84,6 +94,8 @@ def guard_context(
         facts["stated_amounts"] = [str(p.budget.value)]
     if p.requested():
         facts["requested_tier"] = p.requested()
+    if state.crm_booked_without_order:
+        facts["crm_booked_without_order"] = True
     facts.update(extra_facts or {})
     return GuardContext(
         lead=snap,

@@ -16,6 +16,7 @@ from datetime import timedelta
 from typing import Any
 
 from gc_agent.engine import Tuning
+from gc_agent.engine.state import Order
 from gc_agent.orchestrator.clock import RunClock
 from gc_agent.orchestrator.executor import Executor
 from gc_agent.orchestrator.knowledge import Knowledge
@@ -75,22 +76,45 @@ class Orchestrator:
         await self.k.load(self.api, self.clock)
         for lid in sorted(self.k.leads):
             self.workers[lid] = LeadWorker(lid, self.deps)
+        await self._verify_bookings()
         if self.outreach:
             self._schedule_openers()
         for e in self.store.unprocessed_events(10_000):  # crashed mid-way last time
             self.dispatch(e)
 
+    async def _verify_bookings(self) -> None:
+        """/orders is the truth, not the CRM label: a lead marked booked with no active
+        order is sold to normally; one with an order is never sold to again."""
+        for w in self.workers.values():
+            if not w.is_new or w.state.deal_stage != "booked":
+                continue
+            orders = await self.api.list_orders(w.lead_id)
+            active = [o for o in orders if o.get("state") in ("confirmed_mock", "pending_approval")]
+            if active:
+                o = active[0]
+                w.state.commerce.order = Order(
+                    order_id=o.get("order_id") or o.get("id"),
+                    quote_id=o.get("quote_id"),
+                    tier_id=o.get("tier_id"),
+                    state=o.get("state"),
+                )
+                w.state.convo.booking_announced = True  # not ours to announce
+            else:
+                w.state.crm_booked_without_order = True
+                log.info("%s: CRM says booked but no active order: treating as open", w.lead_id)
+
     def _schedule_openers(self) -> None:
-        """New leads get an opener now, warmest CRM stage first; never booked/opted out."""
+        """New leads get an opener now, warmest CRM stage first; never opted out or
+        really booked (a CRM "booked" label without an order is not a booking)."""
         now = self.clock.now()
         new = [w for w in self.workers.values() if w.is_new]
         new.sort(key=lambda w: (STAGE_PRIORITY.get(w.state.deal_stage, 9), w.lead_id))
         for rank, w in enumerate(new):  # leads_due() orders by time: 1 ms apart = by rank
             s = w.state
             wanted = self.outreach_leads is None or w.lead_id in self.outreach_leads
-            if wanted and not (
-                s.convo.opted_out_all or s.deal_stage in ("booked", "not_interested")
-            ):
+            booked = s.deal_stage == "booked" and not s.crm_booked_without_order
+            closed = s.convo.opted_out_all or booked or s.deal_stage == "not_interested"
+            if wanted and not closed:
                 w.follow_up_at = self.clock.iso(now + timedelta(milliseconds=rank))
             w.save()
 

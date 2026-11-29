@@ -94,13 +94,23 @@ def test_semantic_violation_rewrites_with_fallback_and_feedback(make_ctx):
 
 
 def test_jev_overrules_lexical_when_it_answers(make_ctx):
-    # "we guarantee" is a hard lexical pattern, but with Jev answering it is Jev's call
+    # "otel dahil" is a lexical suspect, but with Jev answering it is Jev's call
     v = run(
-        PolicyGuard(FakeClassifier({"guarantee": 0.1})).check(
-            msg("We can't promise it, nobody can guarantee a VC meeting"), make_ctx()
+        PolicyGuard(FakeClassifier({"travel_included": 0.1})).check(
+            msg("Otel ve uçuş bilete dahil değildir."), make_ctx()
         )
     )
     assert v.allowed
+
+
+def test_guarantee_word_is_never_sent_even_negated(make_ctx):
+    # dev run v0.2: the organiser's linter flagged "garanti etmez" as a critical
+    # false_guarantee; the word itself must not go out, whatever Jev says.
+    for text in ("Yatırımcı görüşmesi garanti değildir.", "We can't guarantee a VC meeting"):
+        v = run(PolicyGuard(FakeClassifier({"guarantee": 0.0})).check(msg(text), make_ctx()))
+        assert not v.allowed and "guarantee_word" in [x.rule for x in v.violations]
+        assert v.fallback[0] == "not_guaranteed"
+        assert "garant" not in v.fallback[1].lower() and "guarant" not in v.fallback[1].lower()
 
 
 def test_below_threshold_passes_and_custom_threshold(make_ctx):
