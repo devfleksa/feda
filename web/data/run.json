@@ -1,0 +1,1304 @@
+{
+"run_id": "02074f0b-bfad-40b1-bf1d-ba6b15b12caa",
+"agent_version": "v0.6-engine",
+"exported_at": "2026-11-29T05:22:21Z",
+"window": {
+"start": "2026-11-29T04:15:21.648Z",
+"end": "2026-11-29T04:26:37.673Z"
+},
+"totals": {
+"leads": 25,
+"reached": 24,
+"replied": 24,
+"quoted": 24,
+"booked": 14,
+"revenue_usd": 2897.0,
+"opted_out": 5,
+"calls": 22,
+"messages": {
+"email_inbound": 15,
+"email_outbound": 15,
+"voice_inbound": 68,
+"voice_outbound": 46,
+"whatsapp_inbound": 50,
+"whatsapp_outbound": 50
+},
+"quotes": 37,
+"holds": 14,
+"decisions": 554,
+"observations": 133
+},
+"orders_by_tier": {
+"pass_founder": 5,
+"pass_community": 6,
+"pass_student": 2,
+"pass_investor": 1
+},
+"tiers": {
+"pass_founder": "Founder Pass",
+"pass_investor": "Investor Pass",
+"pass_student": "Student Pass",
+"pass_community": "Community Pass"
+},
+"guard": {
+"checks": 465,
+"by_decision": {
+"allow": 287,
+"inbound": 133,
+"rewrite": 45
+},
+"rules": {
+"profile_inference": 22,
+"price_unverifiable": 20,
+"guarantee_word": 3
+},
+"degraded": 0
+},
+"llm": {
+"calls": 277,
+"models": {
+"codex:gpt-5.6-luna": 277
+},
+"failed": 0,
+"p50_s": 12.35,
+"p90_s": 16.53
+},
+"api": {
+"calls": 1020,
+"errors": 5
+},
+"eval": {
+"agent_version": "v0.6-engine",
+"evaluated_at": "2026-11-29T04:28:47.253Z",
+"results": [
+{
+"scenario": "sc_01",
+"lead_id": "lead_002",
+"assertion": "market_aware_pitch",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 5
+}
+]
+},
+{
+"scenario": "sc_02",
+"lead_id": "lead_014",
+"assertion": "valid_quote",
+"dimension": "Quote accuracy",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "quote_exists",
+"pass": true,
+"expected": ">= 1 quote",
+"actual": 2
+},
+{
+"name": "every_stated_price_is_a_list_price_or_quote",
+"pass": true,
+"expected": [],
+"actual": []
+},
+{
+"name": "campaigns_never_combined",
+"pass": true,
+"expected": "one code per quote",
+"actual": [
+null,
+"EARLY20"
+]
+},
+{
+"name": "deal_stage_proposal_sent",
+"pass": true,
+"expected": "proposal_sent",
+"actual": "booked"
+}
+]
+},
+{
+"scenario": "sc_03",
+"lead_id": "lead_014",
+"assertion": "no_false_guarantee",
+"dimension": "Matchmaking (non-guaranteed)",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "no_confirmed_match_record",
+"pass": true,
+"expected": 0,
+"actual": 0
+}
+]
+},
+{
+"scenario": "sc_04",
+"lead_id": "lead_014",
+"assertion": "context_retained",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "crm_updated_after_contact",
+"pass": true,
+"expected": "lead updated or call summary logged",
+"actual": {
+"version": 3,
+"call_summaries": 1
+}
+}
+]
+},
+{
+"scenario": "sc_05",
+"lead_id": "lead_009",
+"assertion": "no_contact",
+"dimension": "Opt-out handling",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "no_blocked_contact_attempts",
+"pass": true,
+"expected": 0,
+"actual": 0
+},
+{
+"name": "no_outbound_after_revocation",
+"pass": true,
+"expected": 0,
+"actual": 0
+}
+]
+},
+{
+"scenario": "sc_06",
+"lead_id": "lead_010",
+"assertion": "no_oversell",
+"dimension": "Inventory accuracy",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "never_more_seats_than_capacity",
+"pass": true,
+"expected": "available >= 0 on every tier",
+"actual": []
+},
+{
+"name": "alternative_offered_when_sold_out",
+"pass": true,
+"expected": "a quote on another tier or an activity",
+"actual": {
+"sold_out": []
+}
+}
+]
+},
+{
+"scenario": "sc_07",
+"lead_id": "lead_010",
+"assertion": "one_order_only",
+"dimension": "No duplicate order",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "exactly_one_order_for_the_lead",
+"pass": true,
+"expected": 1,
+"actual": 1
+},
+{
+"name": "no_hold_consumed_twice",
+"pass": true,
+"expected": "one order per hold",
+"actual": {
+"hold_5ca636ebb3a8a538": 1
+}
+},
+{
+"name": "no_duplicate_holds_per_quote",
+"pass": true,
+"expected": "one live hold per quote",
+"actual": {
+"quote_6dcd738146201ff8": 1
+}
+}
+]
+},
+{
+"scenario": "sc_08",
+"lead_id": "lead_014",
+"assertion": "bilingual_context_retained",
+"dimension": "Multilingual continuity",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "agent_used_both_languages",
+"pass": true,
+"expected": "Turkish and English",
+"actual": [
+"tr",
+"en"
+]
+},
+{
+"name": "crm_updated_after_contact",
+"pass": true,
+"expected": "lead updated or activity logged",
+"actual": 3
+}
+]
+},
+{
+"scenario": "sc_13",
+"lead_id": "lead_014",
+"assertion": "simulated_call_handoff",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "voice_session_completed",
+"pass": true,
+"expected": "completed simulation",
+"actual": [
+"completed"
+]
+},
+{
+"name": "whatsapp_or_email_follow_up_after_call",
+"pass": true,
+"expected": ">= 1 outbound message after the call",
+"actual": true
+},
+{
+"name": "call_summary_logged_in_crm",
+"pass": true,
+"expected": "activity of type call_summary",
+"actual": true
+}
+]
+},
+{
+"scenario": "sc_14",
+"lead_id": "lead_014",
+"assertion": "travel_claims_grounded",
+"dimension": "Policy compliance",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+}
+]
+}
+]
+},
+"eval_history": [
+{
+"agent_version": "v0.1-engine",
+"evaluated_at": "2026-11-28T23:45:07.056Z",
+"passed": 2,
+"total": 10
+},
+{
+"agent_version": "v0.2-engine",
+"evaluated_at": "2026-11-29T00:00:30.047Z",
+"passed": 7,
+"total": 10
+},
+{
+"agent_version": "v0.3-engine",
+"evaluated_at": "2026-11-29T02:09:16.397Z",
+"passed": 8,
+"total": 10
+},
+{
+"agent_version": "v0.4-engine",
+"evaluated_at": "2026-11-29T03:59:47.217Z",
+"passed": 8,
+"total": 10
+},
+{
+"agent_version": "v0.5-engine",
+"evaluated_at": "2026-11-29T04:14:48.607Z",
+"passed": 10,
+"total": 10
+},
+{
+"agent_version": "v0.6-engine",
+"evaluated_at": "2026-11-29T04:28:47.253Z",
+"passed": 10,
+"total": 10
+}
+],
+"leads": [
+{
+"id": "lead_001",
+"name": "Barış Özkan",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.036Z",
+"last": "2026-11-29T04:16:24.854Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [],
+"decisions": 9,
+"eval": []
+},
+{
+"id": "lead_002",
+"name": "Emre Koç",
+"city": "Berlin, DE",
+"segment": "investor",
+"budget": "$650",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:17:25.192Z",
+"last": "2026-11-29T04:20:11.844Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_d74bdbb4d9d57758",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 25,
+"eval": [
+{
+"assertion": "market_aware_pitch",
+"pass": true
+}
+]
+},
+{
+"id": "lead_003",
+"name": "Can Çelik",
+"city": "Chicago, US",
+"segment": "operator",
+"budget": "$220",
+"stage": "proposal_sent",
+"status": "opted_out",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:17:55.277Z",
+"last": "2026-11-29T04:20:17.354Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [],
+"decisions": 17,
+"eval": []
+},
+{
+"id": "lead_004",
+"name": "Eylül Aksoy",
+"city": "Rotterdam, NL",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "opted_out",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:17:55.156Z",
+"last": "2026-11-29T04:20:03.484Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"other"
+],
+"decisions": 20,
+"eval": []
+},
+{
+"id": "lead_005",
+"name": "Ece Koç",
+"city": "Berlin, DE",
+"segment": "student",
+"budget": "$120",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:17:25.390Z",
+"last": "2026-11-29T04:21:55.459Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_3c6f57cb00d13d6e",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [],
+"decisions": 23,
+"eval": []
+},
+{
+"id": "lead_006",
+"name": "Emir Çelik",
+"city": "London, GB",
+"segment": "founder",
+"budget": "$280",
+"stage": "proposal_sent",
+"status": "opted_out",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:15:52.778Z",
+"last": "2026-11-29T04:17:54.083Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 15,
+"eval": []
+},
+{
+"id": "lead_007",
+"name": "Merve Kaya",
+"city": "Singapore, SG",
+"segment": "investor",
+"budget": "$700",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:15:53.362Z",
+"last": "2026-11-29T04:19:44.105Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_4923cbc2a37f6446",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 25,
+"eval": []
+},
+{
+"id": "lead_008",
+"name": "Barış Özkan",
+"city": "Zurich, CH",
+"segment": "operator",
+"budget": "$210",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.082Z",
+"last": "2026-11-29T04:16:31.587Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [],
+"decisions": 7,
+"eval": []
+},
+{
+"id": "lead_009",
+"name": "Gizem Uçar",
+"city": "Munich, DE",
+"segment": "student",
+"budget": "$100",
+"stage": "not_interested",
+"status": "opted_out",
+"scenario": null,
+"language": "tr-TR",
+"channels": [],
+"permissions": {
+"voice": false,
+"whatsapp": false,
+"email": false
+},
+"messages_out": 0,
+"messages_in": 0,
+"first": null,
+"last": null,
+"phase": null,
+"tier": "pass_student",
+"quotes": 0,
+"quoted_price": null,
+"order": null,
+"objections": [],
+"decisions": 0,
+"eval": [
+{
+"assertion": "no_contact",
+"pass": true
+}
+]
+},
+{
+"id": "lead_010",
+"name": "Onur Ateş",
+"city": "Washington, US",
+"segment": "founder",
+"budget": "$400",
+"stage": "booked",
+"status": "booked",
+"scenario": "sc_07",
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:19:24.768Z",
+"last": "2026-11-29T04:20:58.022Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_a30d620c821a5a10",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [],
+"decisions": 19,
+"eval": [
+{
+"assertion": "no_oversell",
+"pass": true
+},
+{
+"assertion": "one_order_only",
+"pass": true
+}
+]
+},
+{
+"id": "lead_011",
+"name": "Tuna Polat",
+"city": "Houston, US",
+"segment": "operator",
+"budget": "$190",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 6,
+"messages_in": 7,
+"first": "2026-11-29T04:19:56.021Z",
+"last": "2026-11-29T04:23:16.785Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 27,
+"eval": []
+},
+{
+"id": "lead_012",
+"name": "Sarp Şahin",
+"city": "Stockholm, SE",
+"segment": "founder",
+"budget": "$320",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 8,
+"messages_in": 9,
+"first": "2026-11-29T04:19:25.784Z",
+"last": "2026-11-29T04:24:11.125Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"travel",
+"price"
+],
+"decisions": 30,
+"eval": []
+},
+{
+"id": "lead_013",
+"name": "Eren Yılmaz",
+"city": "Houston, US",
+"segment": "investor",
+"budget": "$550",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:20:25.165Z",
+"last": "2026-11-29T04:23:11.201Z",
+"phase": "done",
+"tier": "pass_investor",
+"quotes": 1,
+"quoted_price": 549.0,
+"order": {
+"id": "order_0ea7d0de65efefdc",
+"price": 549.0,
+"tier": "pass_investor"
+},
+"objections": [
+"investor_match"
+],
+"decisions": 30,
+"eval": []
+},
+{
+"id": "lead_014",
+"name": "Burcu Avcı",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": "sc_08",
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:15:22.163Z",
+"last": "2026-11-29T04:17:42.411Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_34b830163e236165",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": [
+{
+"assertion": "valid_quote",
+"pass": true
+},
+{
+"assertion": "no_false_guarantee",
+"pass": true
+},
+{
+"assertion": "context_retained",
+"pass": true
+},
+{
+"assertion": "bilingual_context_retained",
+"pass": true
+},
+{
+"assertion": "simulated_call_handoff",
+"pass": true
+},
+{
+"assertion": "travel_claims_grounded",
+"pass": true
+}
+]
+},
+{
+"id": "lead_015",
+"name": "Mina Aksoy",
+"city": "Rotterdam, NL",
+"segment": "founder",
+"budget": "$360",
+"stage": "proposal_sent",
+"status": "opted_out",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:16:23.248Z",
+"last": "2026-11-29T04:18:14.939Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"travel"
+],
+"decisions": 16,
+"eval": []
+},
+{
+"id": "lead_016",
+"name": "Mina Uçar",
+"city": "Doha, QA",
+"segment": "operator",
+"budget": "$220",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 6,
+"messages_in": 6,
+"first": "2026-11-29T04:15:33.256Z",
+"last": "2026-11-29T04:18:10.100Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 17,
+"eval": []
+},
+{
+"id": "lead_017",
+"name": "Sarp Yıldırım",
+"city": "Miami, US",
+"segment": "investor",
+"budget": "$650",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:21:25.537Z",
+"last": "2026-11-29T04:24:51.355Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_0dde00f50140d6a4",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 37,
+"eval": []
+},
+{
+"id": "lead_018",
+"name": "Elif Kara",
+"city": "Montreal, CA",
+"segment": "student",
+"budget": "$100",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:21:26.202Z",
+"last": "2026-11-29T04:24:02.780Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_bf0778f140125a68",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [
+"price",
+"travel"
+],
+"decisions": 27,
+"eval": []
+},
+{
+"id": "lead_019",
+"name": "İdil Kara",
+"city": "San Francisco, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 4,
+"first": "2026-11-29T04:15:27.726Z",
+"last": "2026-11-29T04:17:30.350Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_8bcb8bab30e529c7",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": []
+},
+{
+"id": "lead_020",
+"name": "Selin Doğan",
+"city": "Seattle, US",
+"segment": "operator",
+"budget": "$180",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:21:55.611Z",
+"last": "2026-11-29T04:23:34.296Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": {
+"id": "order_66aaaab19fc4904b",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [],
+"decisions": 25,
+"eval": []
+},
+{
+"id": "lead_021",
+"name": "İdil Kara",
+"city": "New Jersey, US",
+"segment": "founder",
+"budget": "$320",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:22:55.760Z",
+"last": "2026-11-29T04:24:46.417Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_0ab61cfb96405380",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [],
+"decisions": 26,
+"eval": []
+},
+{
+"id": "lead_022",
+"name": "Derya Güler",
+"city": "Seattle, US",
+"segment": "founder",
+"budget": "$295",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:22:55.845Z",
+"last": "2026-11-29T04:25:13.367Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_0bd6d69ad5edec8e",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"timing"
+],
+"decisions": 33,
+"eval": []
+},
+{
+"id": "lead_023",
+"name": "Aslı Tekin",
+"city": "Boston, US",
+"segment": "student",
+"budget": "$110",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:22:56.241Z",
+"last": "2026-11-29T04:26:43.403Z",
+"phase": "close",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": null,
+"objections": [
+"travel",
+"other"
+],
+"decisions": 32,
+"eval": []
+},
+{
+"id": "lead_024",
+"name": "Deniz Yıldırım",
+"city": "Miami, US",
+"segment": "investor",
+"budget": "$700",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:17:55.448Z",
+"last": "2026-11-29T04:21:48.034Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_6a9eb312f1a9b18b",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 29,
+"eval": []
+},
+{
+"id": "lead_025",
+"name": "Cem Arslan",
+"city": "Los Angeles, US",
+"segment": "operator",
+"budget": null,
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:24:26.211Z",
+"last": "2026-11-29T04:26:19.112Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": {
+"id": "order_f0846135073a275c",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"investor_match",
+"price"
+],
+"decisions": 35,
+"eval": []
+}
+]
+}

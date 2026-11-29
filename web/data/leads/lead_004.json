@@ -1,0 +1,977 @@
+{
+"lead": {
+"id": "lead_004",
+"name": "Eylül Aksoy",
+"city": "Rotterdam, NL",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "opted_out",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:17:55.156Z",
+"last": "2026-11-29T04:20:03.484Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"other"
+],
+"decisions": 20,
+"eval": []
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:23.653Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:53.682Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:23.942Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:53.971Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:24.004Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:54.036Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:54.037Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:54.037Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_018d72e2c7cd2f9b",
+"persona": "persona_0714",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:55.156Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Merhaba, dinliyorum. Networking benim sektörüme gerçekten uygun olacak mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 391,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, dinliyorum. Networking benim sektörüme gerçekten uygun olacak mı?",
+"t": "2026-11-29T04:17:55.359Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:06.269Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"goals": [
+"networking"
+],
+"objections": [
+"other"
+],
+"questions": [
+"Networking benim sektörüme gerçekten uygun olacak mı?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:18:06.270Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"handle_objection",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:06.270Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:06.270Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "interested",
+"key_objection": "other"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 254,
+"violations": [],
+"scores": {
+"profile_inference": 0.2,
+"price_claim": 0.16,
+"ungrounded_fact": 0.13
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, ben Girişimciler Global Connect 2027 ekibindenim; İstanbul’da 15–16 Mayıs 2027’deyiz. Investor-Founder Matchmaking Window ve Founder Office Hours başvuru ile, ayrıca networking alanları var. Networking erişimi seçtiğiniz bilete ve başvuruların organizatör onayına bağlı. Sizi doğru yönlendirmem için founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T04:18:25.925Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:26.114Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, ben Girişimciler Global Connect 2027 ekibindenim; İstanbul’da 15–16 Mayıs 2027’deyiz. Investor-Founder Matchmaking Window ve Founder Office Hours başvuru ile, ayrıca networking alanları var. Networking erişimi seçtiğiniz bilete ve başvuruların organizatör onayına bağlı. Sizi doğru yönlendirmem için founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:18:26.917Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:26.917Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:27.107Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tamam, mantıklı. Networking benim sektörüme gerçekten uygun olacak mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 315,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tamam, mantıklı. Networking benim sektörüme gerçekten uygun olacak mı?",
+"t": "2026-11-29T04:18:27.232Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:41.259Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"goals": [
+"networking"
+],
+"objections": [
+"other"
+],
+"questions": [
+"Networking benim sektörüme gerçekten uygun olacak mı?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:18:41.259Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"handle_objection",
+"ask"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 239,
+"violations": [],
+"scores": {
+"price_claim": 0.38,
+"profile_inference": 0.15,
+"ungrounded_fact": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Bu noktayı tekrar netleştireyim: Uygunluk seçtiğiniz bilete ve ilgili erişim alanlarına bağlı; matchmaking başvuruları organizatörlerce incelenir ve sonuç onların onayına bağlıdır. Bilet için ne kadar bütçe ayırmayı planlıyorsunuz?",
+"t": "2026-11-29T04:18:56.097Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:56.287Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Bu noktayı tekrar netleştireyim: Uygunluk seçtiğiniz bilete ve ilgili erişim alanlarına bağlı; matchmaking başvuruları organizatörlerce incelenir ve sonuç onların onayına bağlıdır. Bilet için ne kadar bütçe ayırmayı planlıyorsunuz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:18:57.122Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:57.123Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:57.123Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_018d72e2c7cd2f9b: 2 agent turns, disposition completed. Goals: networking. Objections: other (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:18:57.312Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Görüşmeyi burada sonlandıralım.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:18:57.507Z",
+"type": "understood",
+"channel": "voice",
+"source": "opt_out",
+"intent": null,
+"accepts": false,
+"prompt": null,
+"found": {}
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 258,
+"violations": [],
+"scores": {
+"opt_out": 0.94,
+"manipulation": 0.06
+},
+"rules_run": 0,
+"opt_out": true,
+"manipulation": false,
+"fallback": null,
+"text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin. Görüşmeyi burada sonlandıralım.",
+"t": "2026-11-29T04:18:57.507Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:57.508Z",
+"type": "decision",
+"signal": "opt_out",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:57.508Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:57.509Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_ce6305723e9ae3f0",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:57.642Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:57.642Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:57.768Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:57.769Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:57.769Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_1d4adaca52d9744c",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:18:57.887Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:57.887Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 353,
+"violations": [],
+"scores": {
+"price_claim": 0.08,
+"profile_inference": 0.07,
+"ungrounded_fact": 0.06
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Anladım, görüşmeyi burada sonlandırıyoruz. İlginiz için teşekkür ederiz; bundan sonra bu konuyla ilgili sizinle iletişime geçmeyeceğiz.\n\nIn short: Thank you for your time. We will not contact you further about this.",
+"t": "2026-11-29T04:19:09.174Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:09.364Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Anladım, görüşmeyi burada sonlandırıyoruz. İlginiz için teşekkür ederiz; bundan sonra bu konuyla ilgili sizinle iletişime geçmeyeceğiz.\n\nIn short: Thank you for your time. We will not contact you further about this.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:19:09.511Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_1d4adaca52d9744c on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:13.234Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler, benim için bu konu tamam.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 322,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler, benim için bu konu tamam.",
+"t": "2026-11-29T04:19:13.367Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:29.804Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:19:29.805Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_1d4adaca52d9744c on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"acknowledge"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:29.805Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:29.805Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 327,
+"violations": [],
+"scores": {
+"price_claim": 0.16,
+"profile_inference": 0.11,
+"ungrounded_fact": 0.1
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Rica ederiz, anlayışınız için teşekkürler. Görüşmeyi burada sonlandırıyoruz.",
+"t": "2026-11-29T04:19:46.402Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:46.544Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_1d4adaca52d9744c on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:46.544Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_1d4adaca52d9744c on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:46.592Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Rica ederiz, anlayışınız için teşekkürler. Görüşmeyi burada sonlandırıyoruz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:19:50.684Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Sağ olun, şimdilik başka sorum yok.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 348,
+"violations": [],
+"scores": {
+"opt_out": 0.02,
+"manipulation": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Sağ olun, şimdilik başka sorum yok.",
+"t": "2026-11-29T04:19:50.842Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:03.484Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:20:03.484Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_1d4adaca52d9744c on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+}
+]
+}

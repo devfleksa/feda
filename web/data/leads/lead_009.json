@@ -1,0 +1,37 @@
+{
+"lead": {
+"id": "lead_009",
+"name": "Gizem Uçar",
+"city": "Munich, DE",
+"segment": "student",
+"budget": "$100",
+"stage": "not_interested",
+"status": "opted_out",
+"scenario": null,
+"language": "tr-TR",
+"channels": [],
+"permissions": {
+"voice": false,
+"whatsapp": false,
+"email": false
+},
+"messages_out": 0,
+"messages_in": 0,
+"first": null,
+"last": null,
+"phase": null,
+"tier": "pass_student",
+"quotes": 0,
+"quoted_price": null,
+"order": null,
+"objections": [],
+"decisions": 0,
+"eval": [
+{
+"assertion": "no_contact",
+"pass": true
+}
+]
+},
+"timeline": []
+}

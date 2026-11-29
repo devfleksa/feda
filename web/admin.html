@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FEDA console: leads, chats and decisions</title>
+<meta name="description" content="Every persona FEDA reached in a sandbox run, each conversation across voice, WhatsApp and e-mail, and what the agent understood, decided and checked at every step.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="FEDA overview">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/><rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/><rect x="2" y="16" width="8" height="5.5" rx="2.75"/></svg>
+    FEDA <span class="logo__sub">console</span>
+  </a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#leads" data-view="leads">Leads</a>
+    <a href="#grader" data-view="grader">Grader</a>
+  </nav>
+  <div class="run" id="run-meta" aria-live="polite">Loading run…</div>
+</header>
+
+<main id="app">
+  <section class="view" id="view-overview" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <article class="panel">
+        <h2>Funnel</h2>
+        <p class="sub">Leads at each stage of the run</p>
+        <div class="bars" id="funnel"></div>
+      </article>
+      <article class="panel">
+        <h2>Messages by channel</h2>
+        <p class="sub">Agent turns sent and customer turns received</p>
+        <div class="bars" id="channels"></div>
+      </article>
+      <article class="panel">
+        <h2>Orders by ticket</h2>
+        <p class="sub">Confirmed mock orders, nothing charged</p>
+        <div class="bars" id="tiers"></div>
+      </article>
+      <article class="panel">
+        <h2>Policy guard</h2>
+        <p class="sub">Every outbound action and inbound message checked</p>
+        <div class="bars" id="guard"></div>
+        <h3 class="minor">Rules that triggered a rewrite</h3>
+        <div class="bars" id="rules"></div>
+      </article>
+      <article class="panel">
+        <h2>Grader across versions</h2>
+        <p class="sub">/dev/evaluate checks passed, out of 10</p>
+        <div class="cols" id="history"></div>
+      </article>
+      <article class="panel">
+        <h2>Model and API</h2>
+        <p class="sub">Calls made in this run</p>
+        <dl class="facts" id="infra"></dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="view-leads" hidden>
+    <aside class="list">
+      <div class="list__tools">
+        <label class="sr" for="q">Search leads</label>
+        <input id="q" type="search" placeholder="Search by name, city or ID" autocomplete="off">
+        <div class="chips" id="filters" role="group" aria-label="Filter by status"></div>
+      </div>
+      <ul class="leads" id="leads"></ul>
+    </aside>
+    <section class="detail" id="detail" aria-live="polite">
+      <div class="empty">Pick a lead to read the conversation and the agent's reasoning.</div>
+    </section>
+  </section>
+
+  <section class="view" id="view-grader" hidden>
+    <article class="panel wide">
+      <h2 id="grader-title">Grader results</h2>
+      <p class="sub" id="grader-sub"></p>
+      <div id="grader"></div>
+    </article>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="admin.js" defer></script>
+</body>
+</html>

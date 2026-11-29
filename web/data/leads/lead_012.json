@@ -1,0 +1,1482 @@
+{
+"lead": {
+"id": "lead_012",
+"name": "Sarp Şahin",
+"city": "Stockholm, SE",
+"segment": "founder",
+"budget": "$320",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 8,
+"messages_in": 9,
+"first": "2026-11-29T04:19:25.784Z",
+"last": "2026-11-29T04:24:11.125Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"travel",
+"price"
+],
+"decisions": 30,
+"eval": []
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:23.651Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:53.680Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:23.939Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:53.970Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:24.004Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:54.038Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:24.062Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:54.211Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:24.244Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:24.244Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:24.245Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_e8c311ee79ddc17d",
+"persona": "persona_0638",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:19:25.784Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum. Bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 223,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, buyurun. Benim için asıl mesele doğru insanlarla tanışmak. Bir girişim kuruyorum. Bütçem yaklaşık $100. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim.",
+"t": "2026-11-29T04:19:25.818Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:38.305Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "objection",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"roles": [
+"founder"
+],
+"goals": [
+"networking"
+],
+"budget_usd": "100",
+"objections": [
+"travel"
+],
+"questions": [
+"Yurt dışından İstanbul’a gelmek uçak ve otel masrafına değer mi?"
+],
+"intent": "objection",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:19:38.305Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:38.305Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:38.305Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_2c18e97cf1d34b56",
+"eligible": []
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:38.532Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:38.532Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified",
+"budget_usd": 100.0,
+"key_objection": "travel"
+}
+},
+{
+"t": "2026-11-29T04:19:38.666Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [
+"answer",
+"handle_objection",
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 265,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.3,
+"ungrounded_fact": 0.18
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Uçak, otel ve vize bilete dahil değil; değer, yüz yüze oturumlar ve networking. Networking hedefiniz için Community Pass, Main Stage, Open Sessions ve Community Networking’i içeriyor; fiyatı $169.00 ve bütçenizin üzerinde. Sizin için ayırmamı ister misiniz?",
+"t": "2026-11-29T04:19:59.308Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:59.498Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Uçak, otel ve vize bilete dahil değil; değer, yüz yüze oturumlar ve networking. Networking hedefiniz için Community Pass, Main Stage, Open Sessions ve Community Networking’i içeriyor; fiyatı $169.00 ve bütçenizin üzerinde. Sizin için ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:20:00.234Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:20:00.234Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:20:00.424Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Net cevap verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 217,
+"violations": [],
+"scores": {
+"manipulation": 0.09,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Net cevap verdiğiniz için teşekkürler. Çok vaktim yok, kısa tutabilir miyiz?",
+"t": "2026-11-29T04:20:00.451Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:13.145Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:20:13.146Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:20:13.146Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:13.146Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"decision": "rewrite",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 351,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.51,
+"profile_inference": 0.15,
+"approval_claim": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "Community Pass için ilerlememi ister misiniz?",
+"t": "2026-11-29T04:20:25.567Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 403,
+"violations": [],
+"scores": {
+"price_claim": 0.37,
+"profile_inference": 0.15,
+"approval_claim": 0.07
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Elbette, kısa tutalım. Community Pass’i ayırmamı ister misiniz?",
+"t": "2026-11-29T04:20:35.384Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:35.574Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Elbette, kısa tutalım. Community Pass’i ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:20:36.728Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:20:36.728Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:20:36.918Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Net cevap oldu, teşekkürler. Fiyatı ne kadar? İndirim var mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 231,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Net cevap oldu, teşekkürler. Fiyatı ne kadar? İndirim var mı?",
+"t": "2026-11-29T04:20:36.960Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:54.725Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"price"
+],
+"questions": [
+"Fiyatı ne kadar?",
+"İndirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:20:54.725Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"answer",
+"handle_objection"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:20:54.726Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:54.726Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"key_objection": "price"
+}
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 223,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.12,
+"ungrounded_fact": 0.1
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Community Pass’in sistemdeki fiyatı $169.00. Bu fiyat değiştirilemiyor ve Community Pass için indirim sunamıyoruz.",
+"t": "2026-11-29T04:21:06.330Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:06.521Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Community Pass’in sistemdeki fiyatı $169.00. Bu fiyat değiştirilemiyor ve Community Pass için indirim sunamıyoruz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:21:07.658Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:21:07.658Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:21:07.849Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 260,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100.",
+"t": "2026-11-29T04:21:07.919Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:15.891Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "objection",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"roles": [
+"founder"
+],
+"goals": [
+"networking"
+],
+"budget_usd": "100",
+"price_sensitivity": "high",
+"objections": [
+"price"
+],
+"intent": "objection",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:21:15.892Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"handle_objection"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 230,
+"violations": [],
+"scores": {
+"price_claim": 0.98,
+"profile_inference": 0.27,
+"ungrounded_fact": 0.1
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Anlıyorum; Community Pass’in sistemdeki fiyatı $169.00 ve bu tutarı değiştiremiyoruz. Bütçenizin üzerinde kaldığını not ettim.",
+"t": "2026-11-29T04:21:24.468Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:24.659Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Anlıyorum; Community Pass’in sistemdeki fiyatı $169.00 ve bu tutarı değiştiremiyoruz. Bütçenizin üzerinde kaldığını not ettim.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:21:25.799Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:21:25.799Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:25.799Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_e8c311ee79ddc17d: 4 agent turns, disposition completed. Role: founder. Goals: networking. Budget: 100 USD (stated). Objections: price (addressed), travel (addressed). Offered pass_community at 169.00 USD (quote quote_2c18e97cf1d34b56). Next: close; open: none."
+},
+{
+"t": "2026-11-29T04:21:25.989Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 245,
+"violations": [],
+"scores": {
+"opt_out": 0.06,
+"manipulation": 0.06
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar.",
+"t": "2026-11-29T04:21:26.254Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:35.983Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:21:35.984Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"acknowledge"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 237,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.9,
+"ungrounded_fact": 0.11
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Girişimci olduğunuzu, hedefinizin networking ve bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass $169.00; networking için Main Stage, Open Sessions ve Community Networking’i içeriyor. Bütçenizin üzerinde olduğu için kararınızı size bırakıyorum; hazır olduğunuzda yazabilirsiniz.\n\nIn short: You’re a founder focused on networking, with a budget of about $100. The Community Pass is $169.00 and includes community networking; there’s no pressure to decide now.",
+"t": "2026-11-29T04:21:51.212Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 317,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.78,
+"ungrounded_fact": 0.14
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba, görüşmemizin kısa özeti: Girişim kuruyorsunuz ve önceliğiniz networking. Community Pass $169.00; bütçeniz yaklaşık $100 olduğu için şu an uygun olmayabilir. Uçak, otel, vize ve diğer seyahat masrafları bilete dahil değil. Kararınızı istediğiniz zaman paylaşabilirsiniz.\n\nIn short: You are building a startup and your priority is networking. The Community Pass is $169.00, above your approximately $100 budget, and travel costs are not included. Thank you for your time.",
+"t": "2026-11-29T04:22:04.393Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 240,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.7,
+"ungrounded_fact": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Girişimciler Global Connect 2027 için kurucu olarak katılmak ve networking yapmak istediğinizi, bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass teklifi $169.00; şu aşamada herhangi bir rezervasyon yapılmadı. Kararınızı verdiğinizde buradan yazabilirsiniz.\n\nIn short: You’re considering the Community Pass at $169.00 for networking. No booking has been made, and you can message us whenever you’re ready.",
+"t": "2026-11-29T04:22:17.138Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"t": "2026-11-29T04:22:17.139Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:22:17.274Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:22:17.330Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:22:22.160Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Fiyat ne kadardı? İndirim var mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 334,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Fiyat ne kadardı? İndirim var mı?",
+"t": "2026-11-29T04:22:22.303Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:22:34.142Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadardı?",
+"İndirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:22:34.142Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"answer"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 288,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.17,
+"ungrounded_fact": 0.08
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Community Pass’in fiyatı $169.00. Bu bilet için indirim bulunmuyor; fiyat değiştirilemiyor.",
+"t": "2026-11-29T04:22:48.983Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:22:49.176Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:22:49.228Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Community Pass’in fiyatı $169.00. Bu bilet için indirim bulunmuyor; fiyat değiştirilemiyor.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 243,
+"violations": [],
+"scores": {
+"manipulation": 0.07,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100.",
+"t": "2026-11-29T04:22:52.658Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:22:52.659Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:23:04.048Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "objection",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"budget_usd": "100",
+"price_sensitivity": "high",
+"objections": [
+"price"
+],
+"intent": "objection",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:23:04.049Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"acknowledge"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 261,
+"violations": [],
+"scores": {
+"price_claim": 0.97,
+"profile_inference": 0.35,
+"ungrounded_fact": 0.11
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Anlıyorum; yaklaşık $100 bütçeniz olduğunu not ettim. Teşekkürler, şimdilik burada bırakalım.",
+"t": "2026-11-29T04:23:21.771Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:23:21.889Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:23:22.016Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Anlıyorum; yaklaşık $100 bütçeniz olduğunu not ettim. Teşekkürler, şimdilik burada bırakalım.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:23:26.161Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 308,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+"t": "2026-11-29T04:23:26.223Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:23:42.998Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "defer",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "defer",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:23:42.999Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [
+"acknowledge_defer"
+],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 265,
+"violations": [],
+"scores": {
+"price_claim": 0.29,
+"profile_inference": 0.17,
+"travel_included": 0.05
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Rica ederim. Kararınızı değiştirdiğinizde veya başka bir sorunuz olduğunda her zaman yazabilirsiniz.",
+"t": "2026-11-29T04:23:53.730Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:23:53.846Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:23:53.976Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Rica ederim. Kararınızı değiştirdiğinizde veya başka bir sorunuz olduğunda her zaman yazabilirsiniz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:23:57.733Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler, benim için bu konu tamam.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 395,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler, benim için bu konu tamam.",
+"t": "2026-11-29T04:23:57.882Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:24:11.124Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:24:11.125Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"certain": true
+}
+]
+}

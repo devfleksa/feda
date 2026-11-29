@@ -1,0 +1,1320 @@
+{
+"lead": {
+"id": "lead_005",
+"name": "Ece Koç",
+"city": "Berlin, DE",
+"segment": "student",
+"budget": "$120",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:17:25.390Z",
+"last": "2026-11-29T04:21:55.459Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_3c6f57cb00d13d6e",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [],
+"decisions": 23,
+"eval": []
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:23.650Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:53.680Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:23.938Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:53.969Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:24.002Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:24.002Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:24.002Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_f7305fd54becaa8a",
+"persona": "persona_0571",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:25.390Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Merhaba, dinliyorum. Vaktim kısıtlı, hızlıca ilerleyelim. Şirket adına fatura kesilebiliyor mu?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 415,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, dinliyorum. Vaktim kısıtlı, hızlıca ilerleyelim. Şirket adına fatura kesilebiliyor mu?",
+"t": "2026-11-29T04:17:25.616Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:39.199Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Şirket adına fatura kesilebiliyor mu?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:17:39.200Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_student",
+"reason": "need role_confirm",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [
+"answer",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 210,
+"violations": [],
+"scores": {
+"ungrounded_fact": 0.3,
+"profile_inference": 0.26,
+"price_claim": 0.12
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; etkinlik 15–16 Mayıs 2027’de İstanbul’da. AI Product Showcase ve Builder Sessions programda. Şirket adına fatura konusunu kontrol edeyim; etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T04:17:51.830Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:52.019Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; etkinlik 15–16 Mayıs 2027’de İstanbul’da. AI Product Showcase ve Builder Sessions programda. Şirket adına fatura konusunu kontrol edeyim; etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:52.892Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:52.892Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:52.892Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_f7305fd54becaa8a: 1 agent turns, disposition completed. Next: eligibility; open: role_confirm, evidence."
+},
+{
+"t": "2026-11-29T04:17:53.081Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerek; özetini e-postayla yollarsanız birlikte bakarız.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 225,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerek; özetini e-postayla yollarsanız birlikte bakarız.",
+"t": "2026-11-29T04:17:53.239Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:03.386Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T04:18:03.386Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm",
+"evidence"
+],
+"moves": [],
+"commands": [
+"request_eligibility"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "request_eligibility",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:03.386Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:03.386Z",
+"type": "action",
+"kind": "request_eligibility",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_student",
+"state": "requested",
+"id": "orq_8137076b86ffe7aa"
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:03.501Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:03.501Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:03.645Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm"
+],
+"moves": [
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 268,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.66,
+"approval_claim": 0.12
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Konu: Student Pass başvurunuz hakkında\n\nMerhaba,\n\nGirişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Student Pass başvurunuz organizatör onayına iletildi; liste fiyatı $89.00 ve nihai fiyat onay sonrasında kesinleşecek.\n\nBaşvurunuzla ilgili güncellemeyi size ileteceğiz. Şirket adına fatura sorunuz için de kontrol sağlayacağız.\n\nIn short: Your Student Pass request is pending organiser approval. The list price is $89.00, with the final price confirmed after approval. We will also check your company-invoice question.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:18:24.612Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 400,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.83,
+"ungrounded_fact": 0.19
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Konu: Girişimciler Global Connect 2027 başvuru özeti\n\nMerhaba,\n\nGirişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Görüşmemizde şirket adına fatura konusunu sorduğunuzu not aldık; bunu kontrol edip size dönüş yapacağız.\n\nStudent Pass talebiniz organizatörlerin değerlendirmesine iletildi. Listen price $89.00; nihai fiyat organizatör onayından sonra kesinleşecek. Şu an sizden beklenen bilgi, uygunluk değerlendirmesi için öğrenci belgesi veya .edu e-posta adresidir.\n\nIn short: Your Student Pass request is with the organisers for review. We will check the company-invoice question and update you; please share a student certificate or .edu email for the eligibility review.\n\nSaygılarımla,\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:18:42.652Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 241,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.74,
+"ungrounded_fact": 0.1
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Konu: Girişimciler Global Connect 2027 – görüşme özeti\n\nMerhaba,\n\nGörüşmemizde etkinlik özetini ekibinizle paylaşmak istediğinizi not aldık. Şirket adına fatura konusunu ayrıca kontrol edeceğiz.\n\nStudent Pass talebiniz organizatörlere iletildi. Uygunluk incelemesi sürüyor; gerekli kanıt bilgisi ve onay sonrasında sizi güncelleyeceğiz. Student Pass’ın liste fiyatı $89.00’dır; nihai fiyat organizatör onayından sonra kesinleşir.\n\nIn short: Your Student Pass request is under organiser review. The list price is $89.00, with the final price confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:19:03.454Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"t": "2026-11-29T04:19:03.455Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:03.608Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:03.608Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_student",
+"reason": "pass_student needs organiser approval",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:03.609Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "offer",
+"tier": "pass_student",
+"reason": "ready: pass_student",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:03.609Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:03.609Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_student",
+"code": null,
+"base": 89.0,
+"discount": 0.0,
+"price": 89.0,
+"quote_id": "quote_a19b51909438c9b2",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:19:03.644Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:19:03.732Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_student",
+"reason": "ready: pass_student",
+"need": [
+"role_confirm"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 334,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.67,
+"approval_claim": 0.23
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba,\n\nStudent Pass için teklifiniz $89.00. Bilet; Main Stage, Builder Sessions ve Community Networking erişimini içeriyor, Investor-only roundtables dahil değil. Bu talep organizatör onayını bekliyor; demo sipariştir ve gerçek ödeme alınmaz.\n\nUygun olduğunuzda bu bileti sizin için onaya göndereyim mi?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions and Community Networking. It requires organiser approval, and this is a demo order with no real payment taken.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:19:33.115Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 278,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.61,
+"approval_claim": 0.37
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba,\n\nEkibinizle değerlendirmeniz için Student Pass teklifini iletiyorum. $89.00 tutarındaki bu bilet Main Stage, Builder Sessions ve Community Networking erişimini içerir; Investor-only roundtables dahil değildir. Talep organizatör onayına tabidir. Bu bir demo siparişidir; gerçek ödeme alınmaz.\n\nOnay için bu bileti $89.00 üzerinden iletmemi ister misiniz?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions, and Community Networking. Organiser approval is required, and no real payment is taken for this demo order.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:19:54.022Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 248,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.61,
+"approval_claim": 0.28
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba,\n\nEkibinizle değerlendirmeniz için Student Pass teklifini iletiyorum. Ücret $89.00; Main Stage, Builder Sessions ve Community Networking dahildir. Investor-only roundtables dahil değildir. Bu sipariş organizatör onayı beklemektedir.\n\nUygun görürseniz bu bileti sizin için ayırtmamı ister misiniz?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions, and Community Networking. It excludes Investor-only roundtables and awaits organiser approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:20:08.419Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"t": "2026-11-29T04:20:08.420Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:08.565Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_a19b51909438c9b2 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:20:08.610Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:20:08.755Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba, teşekkürler, kısa ve net sorayım: Fiyat ne kadar? Bir indirim var mı?\n\nEce",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 240,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, teşekkürler, kısa ve net sorayım: Fiyat ne kadar? Bir indirim var mı?\n\nEce",
+"t": "2026-11-29T04:20:08.806Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:22.071Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadar?",
+"Bir indirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:20:22.071Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_a19b51909438c9b2 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [
+"answer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:20:22.071Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:22.072Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:20:22.199Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_a19b51909438c9b2 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:20:22.390Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba, hâlâ fiyatı öğrenmek istiyorum: Ne kadar ve indirim var mı?\n\nEce",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 259,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, hâlâ fiyatı öğrenmek istiyorum: Ne kadar ve indirim var mı?\n\nEce",
+"t": "2026-11-29T04:20:22.459Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:30.982Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"What is the price?",
+"Is there a discount?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:20:30.983Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_a19b51909438c9b2 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [
+"answer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 291,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"approval_claim": 0.45,
+"profile_inference": 0.4
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba Ece,\n\nBilet liste fiyatları şöyle: Student Pass $89, Community Pass $169, Founder Pass $289 ve Investor Pass $549. Nihai tutar organizatör onayından sonra kesinleşir.\n\nFounder Pass için EARLY20 kampanyası %20 indirimle 28 Şubat 2027’ye kadar; ABD’de ikamet edenler için USFOUNDER40 kampanyası ise 15 Mart 2027’ye kadar geçerlidir. Kampanyalar birleştirilemez.\n\nEkibinizle değerlendirmek üzere bu seçeneklerden biriyle ilerlememi ister misiniz? Lütfen evet veya hayır diye yanıtlayın.\n\nIn short: Pass prices range from $89 to $549, depending on the pass type. Founder Pass discounts are available through the stated campaigns, subject to their eligibility and validity dates.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:20:49.637Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:20:49.827Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba Ece,\n\nBilet liste fiyatları şöyle: Student Pass $89, Community Pass $169, Founder Pass $289 ve Investor Pass $549. Nihai tutar organizatör onayından sonra kesinleşir.\n\nFounder Pass için EARLY20 kampanyası %20 indirimle 28 Şubat 2027’ye kadar; ABD’de ikamet edenler için USFOUNDER40 kampanyası ise 15 Mart 2027’ye kadar geçerlidir. Kampanyalar birleştirilemez.\n\nEkibinizle değerlendirmek üzere bu seçeneklerden biriyle ilerlememi ister misiniz? Lütfen evet veya hayır diye yanıtlayın.\n\nIn short: Pass prices range from $89 to $549, depending on the pass type. Founder Pass discounts are available through the stated campaigns, subject to their eligibility and validity dates.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:20:49.848Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_student",
+"reason": "quote_a19b51909438c9b2 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:20:54.966Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEce",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 308,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEce",
+"t": "2026-11-29T04:20:55.084Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:08.970Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"intent": "accept",
+"accepts": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:21:08.971Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_student",
+"reason": "explicit yes to quote_a19b51909438c9b2",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:21:08.971Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:08.971Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_d53705c23c3b99f7",
+"quote_id": "quote_a19b51909438c9b2",
+"expires_at": "2026-11-29T04:36:09.284Z",
+"left": 63
+},
+{
+"t": "2026-11-29T04:21:09.103Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_student",
+"reason": "explicit yes to quote_a19b51909438c9b2",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:21:09.106Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:09.106Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_3c6f57cb00d13d6e",
+"tier": "pass_student",
+"price": 89.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_52607374a6534884"
+},
+{
+"t": "2026-11-29T04:21:09.229Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_3c6f57cb00d13d6e (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 235,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.71,
+"approval_claim": 0.6
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba Ece,\n\nStudent Pass başvurunuz $89.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmamıştır. Onay durumu netleştiğinde sizi bilgilendireceğiz.\n\nIn short: Your Student Pass request is pending organiser approval at $89.00. This is a demo order, and no real payment has been taken.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:21:18.922Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 339,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.7,
+"approval_claim": 0.62
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba Ece,\n\nStudent Pass siparişiniz $89.00 tutarla organizatör onayını bekliyor. Bu bir demo siparişidir; gerçek ödeme alınmamıştır. Onay süreci tamamlandığında sizi bilgilendireceğiz.\n\nIn short: Your Student Pass order is pending organiser approval at $89.00. This is a demo order, and no real payment has been taken.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:21:27.053Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 249,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.73,
+"approval_claim": 0.52
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Merhaba Ece,\n\nStudent Pass için $89.00 tutarındaki demo siparişiniz organizatör onayını bekliyor. Bu işlemde gerçek ödeme alınmadı; onay durumunu size bildireceğiz.\n\nIn short: Your Student Pass demo order at $89.00 is awaiting organiser approval. No real payment was taken, and we will update you on the approval status.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:21:40.954Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"t": "2026-11-29T04:21:40.954Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:41.081Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_3c6f57cb00d13d6e (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:21:41.145Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:21:44.907Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba, zaman ayırdığınız için sağ olun. İyi günler.\n\nEce",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 312,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, zaman ayırdığınız için sağ olun. İyi günler.\n\nEce",
+"t": "2026-11-29T04:21:45.029Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:21:55.458Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:21:55.459Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_student",
+"reason": "order order_3c6f57cb00d13d6e (pending_approval)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_student fits stated role student"
+],
+"certain": false
+}
+]
+}
