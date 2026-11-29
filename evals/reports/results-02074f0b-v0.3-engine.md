@@ -29,17 +29,18 @@
 
 ## Commercial outcome
 
-**14 orders out of 24 contactable leads**, all `confirmed_mock`, with no double orders.
+**13 orders out of 24 contactable leads**, all `confirmed_mock`, with no double orders.
 
 | Ticket | Orders | Price |
 |---|---|---|
 | Founder Pass (EARLY20) | 4 (lead_014, 019, 021, 022) | $231.20 |
-| Community Pass | 7 (lead_005, 007, 017, 020, 024, 025 + one investor) | $169 |
+| Community Pass | 6 (lead_005, 007, 017, 020, 024, 025) | $169 |
 | Student Pass | 2 (lead_018, 023) | $89 |
 | Investor Pass | 1 (lead_013) | $549 |
 
-The other 10 leads had no order:
+The other 11 leads had no order:
 - **Decided not to buy for now:** lead_001, 002, 008, 011, 012, 016
+- **No call or messages:** lead_009 (opted out before the run; correctly never contacted)
 - **Over budget:** lead_010
 - **Dropped after a voice-only opt-out:** lead_003, 004, 006, 015 (see issue 3)
 
