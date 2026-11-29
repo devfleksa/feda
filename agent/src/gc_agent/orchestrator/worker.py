@@ -46,6 +46,7 @@ DISPOSITION = {
     Phase.STOP: "not_interested",
 }
 DEFAULT_SUBJECT = "Girişimciler Global Connect 2027"
+ENDED_STATES = {"completed", "ended", "timed_out", "expired", "failed", "cancelled", "aborted"}
 
 
 @dataclass
@@ -303,11 +304,13 @@ class LeadWorker:
                 v = await d.executor.check(action, self.state, voice=self.voice, recent=talk.recent)
             if not v.allowed:
                 return None
+        sent_at = d.clock.iso()  # before the call: a voice turn returns the next reply
         _, data = await d.executor.execute(action, self.state)
         if data is None:
             return None
         thread = (data or {}).get("thread_id") if isinstance(data, dict) else None
-        self._turn(channel, "outbound", action.text, (data or {}).get("message_id"), thread)
+        ref = (data or {}).get("message_id") or (data or {}).get("turn_id")
+        self._turn(channel, "outbound", action.text, ref, thread, at=sent_at)
         if channel == "email" and thread:
             self.email_thread.setdefault("thread_id", thread)
         self._last_said = [m.kind for m in moves]
@@ -361,9 +364,13 @@ class LeadWorker:
 
     def _after_turn(self, data: Any) -> None:
         self.voice.turns += 1
-        nxt = (data or {}).get("next") if isinstance(data, dict) else None
-        state = (data or {}).get("state") if isinstance(data, dict) else None
-        if nxt and nxt.get("text") and state in (None, "in_progress", "active"):
+        d = data if isinstance(data, dict) else {}
+        nxt = d.get("next") or {}
+        # Live run v0.2: a turn can answer state "follow_up_requested" with ended_at null
+        # and the customer's next line in `next`: the call is still on. It is over only
+        # when the session ended or there is nothing more from the customer.
+        over = bool(d.get("ended_at")) or d.get("state") in ENDED_STATES
+        if nxt.get("text") and nxt.get("speaker", "customer") == "customer" and not over:
             self._voice_next = (nxt["text"], "voice", nxt.get("turn_id"))
         else:
             self.voice.active = False  # the customer hung up / session over
@@ -506,7 +513,13 @@ class LeadWorker:
         return TalkContext(channel, lang, self.d.knowledge.fact_sheet, recent, known)
 
     def _turn(
-        self, channel: str, direction: str, text: str, ref: str | None, thread: str | None = None
+        self,
+        channel: str,
+        direction: str,
+        text: str,
+        ref: str | None,
+        thread: str | None = None,
+        at: str | None = None,
     ) -> None:
         self.d.store.add_turn(
             Turn(
@@ -514,7 +527,7 @@ class LeadWorker:
                 channel,
                 direction,
                 text,
-                self.d.clock.iso(),
+                at or self.d.clock.iso(),
                 ref_id=ref,
                 thread_id=thread,
             )

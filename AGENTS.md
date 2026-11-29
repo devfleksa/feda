@@ -49,6 +49,8 @@ uv sync                          # install
 uv run python scripts/smoke.py   # check key + run clock against the sandbox
 uv run python scripts/llm_check.py   # check LLM key + model latency
 uv run python scripts/dump_state.py  # inspect the local SQLite store
+uv run gc-agent --minutes 12 --leads lead_014,lead_002 --evaluate   # dev-run test + /dev/evaluate
+uv run python scripts/trace_report.py   # Markdown trace of the latest run → evals/reports/trace-*.md
 uv run pytest                    # tests
 uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)

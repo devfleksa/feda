@@ -257,8 +257,12 @@ class FakeSandbox:
         self.sent.append({"lead_id": s["lead_id"], "channel": "voice", "text": text})
         q = self.replies.get(s["lead_id"])
         if q:
-            return {"state": "in_progress", "next": {"turn_id": self._id("t"), "text": q.pop(0)}}
-        return {"state": "completed", "next": None}
+            # live run v0.2: mid-call turns may say "follow_up_requested" with the call
+            # still open (ended_at null, next present)
+            state = "follow_up_requested" if len(s["turns"]) == 2 else "in_progress"
+            nxt = {"turn_id": self._id("t"), "speaker": "customer", "text": q.pop(0)}
+            return {"state": state, "ended_at": None, "next": nxt}
+        return {"state": "completed", "ended_at": NOW.isoformat(), "next": None}
 
     async def end_simulation(self, simulation_id, disposition, *, key=None):
         self.sims[simulation_id]["ended"] = disposition
