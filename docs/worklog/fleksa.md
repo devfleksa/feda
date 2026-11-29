@@ -79,3 +79,11 @@
 - The dev run is shared: tell each other before a reset or evaluation.
 
 **Learned about the API:** see `docs/challenge/api-notes.md` → Discovered behaviour (ETag `-gzip`, rate-limit bucket 60 refilling ~10/s, `event_type` field, our own PATCHes come back as `lead.updated` events, `/campaigns?at=`, campaign bounds in UTC).
+
+## 2026-11-29 09:15
+
+**Did:**
+- `web/`: static demo site for the judges. Landing page (`index.html`: what the agent does, the pipeline and its five layers, grader results, setup, FAQ) and admin console (`admin.html`: overview charts, every lead's timeline of messages, extract output, engine decisions, guard verdicts and API actions, grader table). nginx `Dockerfile`, `/health`. See `web/README.md`.
+- `scripts/export_dashboard.py`: exports one run from `data/agent.db` to `web/data/` (current generation only; logs are cut at the generation start). `--watch N` re-exports while a run is live; the console re-reads every 30 s.
+
+**Next:** host it (Coolify, base dir `/web`, port 3000); make the repo public and add a LICENSE, or drop "open source" from the landing page; re-export after the final run.

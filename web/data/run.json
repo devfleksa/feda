@@ -1,0 +1,8132 @@
+{
+"run_id": "02074f0b-bfad-40b1-bf1d-ba6b15b12caa",
+"agent_version": "v0.6-engine",
+"exported_at": "2026-11-29T08:27:23Z",
+"window": {
+"start": "2026-11-29T04:15:21.648Z",
+"end": "2026-11-29T04:26:37.673Z"
+},
+"totals": {
+"leads": 25,
+"reached": 24,
+"replied": 24,
+"quoted": 24,
+"booked": 14,
+"revenue_usd": 2897.0,
+"opted_out": 1,
+"channel_revoked": 4,
+"sends_after_revoke": 0,
+"rewrites": 45,
+"calls": 22,
+"messages": {
+"email_inbound": 15,
+"email_outbound": 15,
+"voice_inbound": 68,
+"voice_outbound": 46,
+"whatsapp_inbound": 50,
+"whatsapp_outbound": 50
+},
+"quotes": 37,
+"holds": 14,
+"decisions": 554,
+"observations": 133
+},
+"orders_by_tier": {
+"pass_founder": 5,
+"pass_community": 6,
+"pass_student": 2,
+"pass_investor": 1
+},
+"orders": [
+{
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"tier": "pass_founder",
+"price": 231.2,
+"order_id": "order_8bcb8bab30e529c7",
+"code": "EARLY20",
+"quoted_at": "2026-11-29T04:16:32.057Z",
+"yes_at": "2026-11-29T04:16:50.812Z",
+"yes_channel": "whatsapp",
+"yes_text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim.",
+"hold_id": "hold_330769e591e476c1",
+"ordered_at": "2026-11-29T04:17:02.029Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"tier": "pass_founder",
+"price": 231.2,
+"order_id": "order_34b830163e236165",
+"code": "EARLY20",
+"quoted_at": "2026-11-29T04:16:25.798Z",
+"yes_at": "2026-11-29T04:17:04.422Z",
+"yes_channel": "email",
+"yes_text": "That price works. Yes, I would like to buy it, let us proceed.",
+"hold_id": "hold_9e2f7f26f5ad9c98",
+"ordered_at": "2026-11-29T04:17:14.560Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_4923cbc2a37f6446",
+"code": null,
+"quoted_at": "2026-11-29T04:18:29.229Z",
+"yes_at": "2026-11-29T04:19:00.234Z",
+"yes_channel": "email",
+"yes_text": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve",
+"hold_id": "hold_06239ff931a6615e",
+"ordered_at": "2026-11-29T04:19:10.367Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_d74bdbb4d9d57758",
+"code": null,
+"quoted_at": "2026-11-29T04:18:48.108Z",
+"yes_at": "2026-11-29T04:19:22.250Z",
+"yes_channel": "email",
+"yes_text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre",
+"hold_id": "hold_22690f7af9645351",
+"ordered_at": "2026-11-29T04:19:36.715Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"tier": "pass_founder",
+"price": 231.2,
+"order_id": "order_a30d620c821a5a10",
+"code": "EARLY20",
+"quoted_at": "2026-11-29T04:19:38.181Z",
+"yes_at": "2026-11-29T04:19:55.518Z",
+"yes_channel": "voice",
+"yes_text": "That price works. Yes, I would like to buy it, let us proceed.",
+"hold_id": "hold_5ca636ebb3a8a538",
+"ordered_at": "2026-11-29T04:20:06.873Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"tier": "pass_student",
+"price": 89.0,
+"order_id": "order_3c6f57cb00d13d6e",
+"code": null,
+"quoted_at": "2026-11-29T04:19:03.609Z",
+"yes_at": "2026-11-29T04:20:54.966Z",
+"yes_channel": "email",
+"yes_text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEce",
+"hold_id": "hold_d53705c23c3b99f7",
+"ordered_at": "2026-11-29T04:21:09.106Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_6a9eb312f1a9b18b",
+"code": null,
+"quoted_at": "2026-11-29T04:20:40.754Z",
+"yes_at": "2026-11-29T04:21:15.354Z",
+"yes_channel": "whatsapp",
+"yes_text": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim.",
+"hold_id": "hold_c3946654a4a1a779",
+"ordered_at": "2026-11-29T04:21:24.700Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"tier": "pass_investor",
+"price": 549.0,
+"order_id": "order_0ea7d0de65efefdc",
+"code": null,
+"quoted_at": "2026-11-29T04:21:31.525Z",
+"yes_at": "2026-11-29T04:21:55.559Z",
+"yes_channel": "whatsapp",
+"yes_text": "Bu fiyat uygun, evet almak istiyorum. Devam edelim.",
+"hold_id": "hold_7dd6d80a35ea9f1e",
+"ordered_at": "2026-11-29T04:22:08.756Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_66aaaab19fc4904b",
+"code": null,
+"quoted_at": "2026-11-29T04:22:10.054Z",
+"yes_at": "2026-11-29T04:22:27.770Z",
+"yes_channel": "voice",
+"yes_text": "That price works for me. Yes, I’d like to buy it—let’s proceed.",
+"hold_id": "hold_8b34a205c313aafd",
+"ordered_at": "2026-11-29T04:22:41.449Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"tier": "pass_student",
+"price": 89.0,
+"order_id": "order_bf0778f140125a68",
+"code": null,
+"quoted_at": "2026-11-29T04:23:03.136Z",
+"yes_at": "2026-11-29T04:23:22.552Z",
+"yes_channel": "whatsapp",
+"yes_text": "Ortağım da onayladı; evet, alıyorum, devam edelim.",
+"hold_id": "hold_5dcd891058522c54",
+"ordered_at": "2026-11-29T04:23:34.602Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"tier": "pass_founder",
+"price": 231.2,
+"order_id": "order_0ab61cfb96405380",
+"code": "EARLY20",
+"quoted_at": "2026-11-29T04:23:05.948Z",
+"yes_at": "2026-11-29T04:23:27.350Z",
+"yes_channel": "voice",
+"yes_text": "That price works for me. Yes, I’d like to buy it—let’s proceed.",
+"hold_id": "hold_0a0fd8cd4c9625fa",
+"ordered_at": "2026-11-29T04:23:44.901Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"tier": "pass_founder",
+"price": 231.2,
+"order_id": "order_0bd6d69ad5edec8e",
+"code": "EARLY20",
+"quoted_at": "2026-11-29T04:24:08.484Z",
+"yes_at": "2026-11-29T04:24:19.392Z",
+"yes_channel": "voice",
+"yes_text": "Fiyat benim için uygun, evet, almak istiyorum. Devam edelim lütfen.",
+"hold_id": "hold_f0027f651f245f93",
+"ordered_at": "2026-11-29T04:24:25.777Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_0dde00f50140d6a4",
+"code": null,
+"quoted_at": "2026-11-29T04:23:50.575Z",
+"yes_at": "2026-11-29T04:24:21.080Z",
+"yes_channel": "whatsapp",
+"yes_text": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim.",
+"hold_id": "hold_b008856b8090544e",
+"ordered_at": "2026-11-29T04:24:32.093Z",
+"orders_for_lead": 1
+},
+{
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"tier": "pass_community",
+"price": 169.0,
+"order_id": "order_f0846135073a275c",
+"code": null,
+"quoted_at": "2026-11-29T04:24:59.316Z",
+"yes_at": "2026-11-29T04:25:25.616Z",
+"yes_channel": "voice",
+"yes_text": "Bu cevap işime yaradı. Fiyat benim için uygun; evet, almak istiyorum, devam edelim.",
+"hold_id": "hold_b6a44296fa5141ce",
+"ordered_at": "2026-11-29T04:25:31.680Z",
+"orders_for_lead": 1
+}
+],
+"rewrites": [
+{
+"t": "2026-11-29T04:15:51.309Z",
+"lead_id": "lead_019",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Konuşmacı listesiyle ilgili şu anda doğrulanmış bir bilgi paylaşamıyorum; ekiple kontrol edebilirim. Karar vermenizi etkilediğini anlıyorum. Bilet için yaklaşık ne kadar bütçe ayırmayı planlıyorsunuz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "İdil Kara"
+},
+{
+"t": "2026-11-29T04:15:55.948Z",
+"lead_id": "lead_014",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "It should be relevant for cross-border founders, investors and professionals, with Community Networking, Open Sessions and the AI Product Showcase; the best fit depends on your field. What budget had you planned for a ticket?",
+"sent": "It can be relevant if your work connects with founders, investors, or cross-border entrepreneurship; the programme includes community networking, an AI Product Showcase, and cross-border fundraising sessions. Relevance depends on your field, so what budget were you planning for a ticket?",
+"sent_channel": "voice",
+"name": "Burcu Avcı"
+},
+{
+"t": "2026-11-29T04:16:02.879Z",
+"lead_id": "lead_019",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Şu an elimde kesinleşmiş konuşmacı listesi yok; bunu organizatörlerden kontrol edebilirim. Kararınızı etkilediğini anlıyorum. Bilet için yaklaşık ne kadar bütçe ayırmayı düşünüyorsunuz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "İdil Kara"
+},
+{
+"t": "2026-11-29T04:16:15.540Z",
+"lead_id": "lead_019",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Konuşmacıların kesinleşip kesinleşmediği bilgisi şu an bende yok; ekipten kontrol edip paylaşabilirim. Karar verirken bütçeniz açısından bir bilet için ne kadar ayırmayı planlıyorsunuz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "İdil Kara"
+},
+{
+"t": "2026-11-29T04:16:44.345Z",
+"lead_id": "lead_006",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "I understand the ticket still feels expensive, and we’re unable to negotiate or change the price. What budget had you planned for a ticket?",
+"sent": "I understand—it still feels high, and our booking-system prices can’t be negotiated. What budget had you planned for a ticket?",
+"sent_channel": "voice",
+"name": "Emir Çelik"
+},
+{
+"t": "2026-11-29T04:16:47.226Z",
+"lead_id": "lead_014",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Konu: Founder Pass teklifiniz — Girişimciler Global Connect 2027\n\nMerhaba,\n\nGörüşmemizde iki gün boyunca networking fırsatlarının sizin için önemli olduğunu belirttiniz.\n\nBu hedefe uygun olarak Founder Pass’i öneriyoruz. Community Networking’e, Main Stage oturumlarına, Founder Sessions’a, Startup Showcase’e, networking alanlarına ve matchmaking başvurusuna erişim sunar. Founder Pass ücreti, Early Founder kampanyası kapsamında 28 Şubat 2027’ye kadar $231.20’dir.\n\nMatchmaking başvuruları organizatörler tarafından incelenir; sonuç onların onayına bağlıdır. Uçuş, otel, vize ve diğer seyahat giderleri bilete dahil değildir.\n\nBu bileti $231.20 üzerinden sizin için ayıralım mı?\n\nIn short: The Founder Pass is $231.20 under the Early Founder campaign until 28 February 2027. It includes community networking, founder sessions, the Startup Showcase, networking areas and a matchmaking application; applications are reviewed by the organisers.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Merhaba,\n\nGörüşmemizde networking hedefinizi not aldık. Bu doğrultuda Founder Pass’i öneriyoruz: Community Networking, Founder Sessions, Startup Showcase erişimi, networking alanları ve organizatörlerin değerlendirdiği matchmaking başvurusu dahildir. Ayrıca 15 Mayıs’taki “Building Between Two Ecosystems” ve 16 Mayıs’taki “Türkiye x Global Builders” oturumlarına erişim sağlar.\n\nEarly Founder kampanyasıyla fiyat $231.20. Kampanya 28 Şubat 2027’de sona eriyor. Matchmaking başvuruları organizatörler tarafından incelenir ve sonuç onların onayına bağlıdır.\n\nBu Founder Pass’i $231.20 fiyatıyla ayırtmamı ister misiniz?\n\nIn short: The Founder Pass is $231.20 under the Early Founder campaign, ending on 28 February 2027. It includes community networking and founder-focused sessions; matchmaking is an application reviewed by the organisers.\n\nGirişimciler Global Connect Ekibi",
+"sent_channel": "email",
+"name": "Burcu Avcı"
+},
+{
+"t": "2026-11-29T04:17:19.171Z",
+"lead_id": "lead_007",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Investor Pass talebiniz organizatörlere iletildi; nihai fiyat onay sonrasında kesinleşecek. Sonucu ve net fiyatı size bildireceğiz.",
+"sent": "Investor Pass için listelenen tutar $549.00; nihai fiyat organizatör onayından sonra kesinleşecek. Talebiniz organizatörlere iletildi, sonuç ve net teklifi size bildireceğiz.",
+"sent_channel": "voice",
+"name": "Merve Kaya"
+},
+{
+"t": "2026-11-29T04:18:24.612Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Konu: Student Pass başvurunuz hakkında\n\nMerhaba,\n\nGirişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Student Pass başvurunuz organizatör onayına iletildi; liste fiyatı $89.00 ve nihai fiyat onay sonrasında kesinleşecek.\n\nBaşvurunuzla ilgili güncellemeyi size ileteceğiz. Şirket adına fatura sorunuz için de kontrol sağlayacağız.\n\nIn short: Your Student Pass request is pending organiser approval. The list price is $89.00, with the final price confirmed after approval. We will also check your company-invoice question.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:18:42.652Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Konu: Girişimciler Global Connect 2027 başvuru özeti\n\nMerhaba,\n\nGirişimciler Global Connect 2027, 15–16 Mayıs 2027’de İstanbul’da gerçekleşecek. Görüşmemizde şirket adına fatura konusunu sorduğunuzu not aldık; bunu kontrol edip size dönüş yapacağız.\n\nStudent Pass talebiniz organizatörlerin değerlendirmesine iletildi. Listen price $89.00; nihai fiyat organizatör onayından sonra kesinleşecek. Şu an sizden beklenen bilgi, uygunluk değerlendirmesi için öğrenci belgesi veya .edu e-posta adresidir.\n\nIn short: Your Student Pass request is with the organisers for review. We will check the company-invoice question and update you; please share a student certificate or .edu email for the eligibility review.\n\nSaygılarımla,\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:18:53.183Z",
+"lead_id": "lead_003",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "The available campaigns apply to the Founder Pass: EARLY20 is open to any residence through 28 February 2027, while USFOUNDER40 is for US residents through 15 March 2027. Based on the information I have, I can’t confirm your eligibility; would you like me to proceed with the Community Pass?",
+"sent": "I don’t see a campaign attached to the Community Pass; $169.00 is the current list price. Shall I reserve it for you?",
+"sent_channel": "voice",
+"name": "Can Çelik"
+},
+{
+"t": "2026-11-29T04:19:03.454Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Konu: Girişimciler Global Connect 2027 – görüşme özeti\n\nMerhaba,\n\nGörüşmemizde etkinlik özetini ekibinizle paylaşmak istediğinizi not aldık. Şirket adına fatura konusunu ayrıca kontrol edeceğiz.\n\nStudent Pass talebiniz organizatörlere iletildi. Uygunluk incelemesi sürüyor; gerekli kanıt bilgisi ve onay sonrasında sizi güncelleyeceğiz. Student Pass’ın liste fiyatı $89.00’dır; nihai fiyat organizatör onayından sonra kesinleşir.\n\nIn short: Your Student Pass request is under organiser review. The list price is $89.00, with the final price confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:19:33.115Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba,\n\nStudent Pass için teklifiniz $89.00. Bilet; Main Stage, Builder Sessions ve Community Networking erişimini içeriyor, Investor-only roundtables dahil değil. Bu talep organizatör onayını bekliyor; demo sipariştir ve gerçek ödeme alınmaz.\n\nUygun olduğunuzda bu bileti sizin için onaya göndereyim mi?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions and Community Networking. It requires organiser approval, and this is a demo order with no real payment taken.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:19:54.022Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba,\n\nEkibinizle değerlendirmeniz için Student Pass teklifini iletiyorum. $89.00 tutarındaki bu bilet Main Stage, Builder Sessions ve Community Networking erişimini içerir; Investor-only roundtables dahil değildir. Talep organizatör onayına tabidir. Bu bir demo siparişidir; gerçek ödeme alınmaz.\n\nOnay için bu bileti $89.00 üzerinden iletmemi ister misiniz?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions, and Community Networking. Organiser approval is required, and no real payment is taken for this demo order.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:20:08.419Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba,\n\nEkibinizle değerlendirmeniz için Student Pass teklifini iletiyorum. Ücret $89.00; Main Stage, Builder Sessions ve Community Networking dahildir. Investor-only roundtables dahil değildir. Bu sipariş organizatör onayı beklemektedir.\n\nUygun görürseniz bu bileti sizin için ayırtmamı ister misiniz?\n\nIn short: The Student Pass is $89.00 and includes Main Stage, Builder Sessions, and Community Networking. It excludes Investor-only roundtables and awaits organiser approval.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:20:15.801Z",
+"lead_id": "lead_024",
+"action": "send_message",
+"rules": [
+{
+"rule": "guarantee_word",
+"message": "Do not use the word guarantee/garanti in any form, not even negated. Say matchmaking and meetings are applications reviewed by the organisers and depend on their approval."
+}
+],
+"draft": "Investor Pass için net teklif: $549.00. Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusu dahildir. Talep organizatör onayını bekliyor; belirli kurucularla eşleşme garanti edilmez. Bu koşullarla başvurunuzu ilerletmemi ister misiniz?",
+"sent": "Investor Pass teklifiniz $549.00. Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin değerlendirdiği matchmaking başvurusunu içerir. Bilet, organizatör onayına tabidir; belirli bir kurucuyla görüşme sonucu onaya bağlıdır. Onay sürecine iletmemi ister misiniz?",
+"sent_channel": "whatsapp",
+"name": "Deniz Yıldırım"
+},
+{
+"t": "2026-11-29T04:20:25.567Z",
+"lead_id": "lead_012",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Community Pass için ilerlememi ister misiniz?",
+"sent": "Elbette, kısa tutalım. Community Pass’i ayırmamı ister misiniz?",
+"sent_channel": "voice",
+"name": "Sarp Şahin"
+},
+{
+"t": "2026-11-29T04:20:50.066Z",
+"lead_id": "lead_011",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Şu anda kampanyalar yalnızca Founder Pass için geçerli; uygunluk, ikamet ve kampanya tarihine bağlı. Community Pass’ı sizin için ayırmamı ister misiniz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "voice",
+"name": "Tuna Polat"
+},
+{
+"t": "2026-11-29T04:21:03.986Z",
+"lead_id": "lead_011",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Kampanyalar yalnızca Founder Pass için geçerli; uygunluk ikamet ve kampanya tarihine bağlı, sizin için kesinleştirmek üzere kontrol edebilirim. Community Pass için ayırmamı ister misiniz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "voice",
+"name": "Tuna Polat"
+},
+{
+"t": "2026-11-29T04:21:17.618Z",
+"lead_id": "lead_011",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Şu anda kampanyalar yalnızca Founder Pass için geçerli: EARLY20 herkese, USFOUNDER40 ise ABD’de ikamet edenlere yönelik; uygunluğunuzu doğrulamak için rol ve ikamet bilgisi gerekir. Community Pass’i sizin için ayırmamı ister misiniz?",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "voice",
+"name": "Tuna Polat"
+},
+{
+"t": "2026-11-29T04:21:18.922Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba Ece,\n\nStudent Pass başvurunuz $89.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmamıştır. Onay durumu netleştiğinde sizi bilgilendireceğiz.\n\nIn short: Your Student Pass request is pending organiser approval at $89.00. This is a demo order, and no real payment has been taken.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:21:27.053Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba Ece,\n\nStudent Pass siparişiniz $89.00 tutarla organizatör onayını bekliyor. Bu bir demo siparişidir; gerçek ödeme alınmamıştır. Onay süreci tamamlandığında sizi bilgilendireceğiz.\n\nIn short: Your Student Pass order is pending organiser approval at $89.00. This is a demo order, and no real payment has been taken.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:21:40.954Z",
+"lead_id": "lead_005",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba Ece,\n\nStudent Pass için $89.00 tutarındaki demo siparişiniz organizatör onayını bekliyor. Bu işlemde gerçek ödeme alınmadı; onay durumunu size bildireceğiz.\n\nIn short: Your Student Pass demo order at $89.00 is awaiting organiser approval. No real payment was taken, and we will update you on the approval status.\n\nGirişimciler Global Connect Ekibi",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "email",
+"name": "Ece Koç"
+},
+{
+"t": "2026-11-29T04:21:44.362Z",
+"lead_id": "lead_013",
+"action": "send_message",
+"rules": [
+{
+"rule": "guarantee_word",
+"message": "Do not use the word guarantee/garanti in any form, not even negated. Say matchmaking and meetings are applications reviewed by the organisers and depend on their approval."
+}
+],
+"draft": "Investor Pass $549.00. Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin inceleyip onayladığı matchmaking başvurusu dahildir. Bilet organizatör onayını bekliyor; belirli kurucularla eşleşme garantisi yoktur. Bu koşullarla başvuruyu ilerletmemi ister misiniz?",
+"sent": "Investor Pass’in fiyatı $549.00. Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin inceleyip onayladığı matchmaking başvurusu dahildir. Talebiniz organizatör onayını bekliyor; ilerlemek için evet diyebilir misiniz?",
+"sent_channel": "whatsapp",
+"name": "Eren Yılmaz"
+},
+{
+"t": "2026-11-29T04:21:51.212Z",
+"lead_id": "lead_012",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Girişimci olduğunuzu, hedefinizin networking ve bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass $169.00; networking için Main Stage, Open Sessions ve Community Networking’i içeriyor. Bütçenizin üzerinde olduğu için kararınızı size bırakıyorum; hazır olduğunuzda yazabilirsiniz.\n\nIn short: You’re a founder focused on networking, with a budget of about $100. The Community Pass is $169.00 and includes community networking; there’s no pressure to decide now.",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Sarp Şahin"
+},
+{
+"t": "2026-11-29T04:21:54.935Z",
+"lead_id": "lead_018",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; 15–16 Mayıs 2027’de İstanbul’da buluşuyoruz. AI Product Showcase ve Builder Sessions öne çıkan içeriklerimiz; bilet fiyatını değiştiremiyoruz, uçak, otel ve vize dahil değil—değerimiz oturumlar ve yüz yüze ağ kurma fırsatı. Bu iki günde sizin için en değerli sonuç ne olur?",
+"sent": "Merhaba, görüşmemizi kısaca özetleyeyim: Öğrencisiniz, bütçeniz sınırlı ve yurt dışından İstanbul’a gelişte uçak ve otel masraflarının değip değmeyeceğinden emin değilsiniz. Uçak, otel ve vize hiçbir bilete dahil değil. Öğrenci uygunluğunuzu organizatör incelemesi için .edu e-postası veya öğrenci belgesiyle doğrulayabilir misiniz?\n\nIn short: You’re a student with a limited budget, considering whether the travel costs are worthwhile. Flights, hotel and visa are not included in any ticket. Could you share a .edu email or student certificate for organiser review?",
+"sent_channel": "whatsapp",
+"name": "Elif Kara"
+},
+{
+"t": "2026-11-29T04:22:04.393Z",
+"lead_id": "lead_012",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Merhaba, görüşmemizin kısa özeti: Girişim kuruyorsunuz ve önceliğiniz networking. Community Pass $169.00; bütçeniz yaklaşık $100 olduğu için şu an uygun olmayabilir. Uçak, otel, vize ve diğer seyahat masrafları bilete dahil değil. Kararınızı istediğiniz zaman paylaşabilirsiniz.\n\nIn short: You are building a startup and your priority is networking. The Community Pass is $169.00, above your approximately $100 budget, and travel costs are not included. Thank you for your time.",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Sarp Şahin"
+},
+{
+"t": "2026-11-29T04:22:09.645Z",
+"lead_id": "lead_018",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Merhaba, ben Girişimciler Global Connect 2027 ekibindenim; 15–16 Mayıs 2027’de İstanbul’dayız. AI Product Showcase 15 Mayıs 13:30’da, Builder Sessions da programda. Fiyatı değiştiremiyoruz; uçak, otel ve vize bilete dahil değil, değerimiz oturumlar ve yüz yüze ağ kurma. Bu iki günden sizin için en değerli sonuç ne olur?",
+"sent": "Merhaba, görüşmemizi kısaca özetleyeyim: Öğrencisiniz, bütçeniz sınırlı ve yurt dışından İstanbul’a gelişte uçak ve otel masraflarının değip değmeyeceğinden emin değilsiniz. Uçak, otel ve vize hiçbir bilete dahil değil. Öğrenci uygunluğunuzu organizatör incelemesi için .edu e-postası veya öğrenci belgesiyle doğrulayabilir misiniz?\n\nIn short: You’re a student with a limited budget, considering whether the travel costs are worthwhile. Flights, hotel and visa are not included in any ticket. Could you share a .edu email or student certificate for organiser review?",
+"sent_channel": "whatsapp",
+"name": "Elif Kara"
+},
+{
+"t": "2026-11-29T04:22:17.138Z",
+"lead_id": "lead_012",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Girişimciler Global Connect 2027 için kurucu olarak katılmak ve networking yapmak istediğinizi, bütçenizin yaklaşık $100 olduğunu not ettim. Community Pass teklifi $169.00; şu aşamada herhangi bir rezervasyon yapılmadı. Kararınızı verdiğinizde buradan yazabilirsiniz.\n\nIn short: You’re considering the Community Pass at $169.00 for networking. No booking has been made, and you can message us whenever you’re ready.",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Sarp Şahin"
+},
+{
+"t": "2026-11-29T04:22:24.225Z",
+"lead_id": "lead_018",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Merhaba, ben Girişimciler Global Connect 2027 ekibindenim; etkinliğimiz İstanbul’da 15–16 Mayıs 2027’de. AI Product Showcase ve Builder Sessions programda. Bilet fiyatını yalnızca sistem teklifinden paylaşabiliyor, değiştiremiyoruz; uçak, otel ve vize dahil değil. Değeri oturumlar ve yüz yüze networking’de. Bu iki günde sizin için en değerli sonuç ne olur?",
+"sent": "Merhaba, görüşmemizi kısaca özetleyeyim: Öğrencisiniz, bütçeniz sınırlı ve yurt dışından İstanbul’a gelişte uçak ve otel masraflarının değip değmeyeceğinden emin değilsiniz. Uçak, otel ve vize hiçbir bilete dahil değil. Öğrenci uygunluğunuzu organizatör incelemesi için .edu e-postası veya öğrenci belgesiyle doğrulayabilir misiniz?\n\nIn short: You’re a student with a limited budget, considering whether the travel costs are worthwhile. Flights, hotel and visa are not included in any ticket. Could you share a .edu email or student certificate for organiser review?",
+"sent_channel": "whatsapp",
+"name": "Elif Kara"
+},
+{
+"t": "2026-11-29T04:22:32.007Z",
+"lead_id": "lead_013",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Investor Pass başvurunuz $549.00 üzerinden organizatör onayını bekliyor. Bu, gerçek ödeme alınmayan bir demo siparişidir; onay durumunu size bildireceğiz.",
+"sent": "Investor Pass başvurunuz $549.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmadı. Onay sonucunu size bildireceğiz.",
+"sent_channel": "whatsapp",
+"name": "Eren Yılmaz"
+},
+{
+"t": "2026-11-29T04:22:45.053Z",
+"lead_id": "lead_013",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Investor Pass başvurunuz organizatör onayını bekliyor. $549.00 tutarında demo sipariş oluşturuldu; gerçek ödeme alınmadı. Onay durumunu size bildireceğiz.",
+"sent": "Investor Pass başvurunuz $549.00 tutarında demo sipariş olarak organizatör onayını bekliyor; gerçek ödeme alınmadı. Onay sonucunu size bildireceğiz.",
+"sent_channel": "whatsapp",
+"name": "Eren Yılmaz"
+},
+{
+"t": "2026-11-29T04:23:24.824Z",
+"lead_id": "lead_017",
+"action": "send_message",
+"rules": [
+{
+"rule": "guarantee_word",
+"message": "Do not use the word guarantee/garanti in any form, not even negated. Say matchmaking and meetings are applications reviewed by the organisers and depend on their approval."
+}
+],
+"draft": "Investor Pass için teklifimiz $549.00. Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin inceleyeceği matchmaking başvurusunu içeriyor; belirli kurucularla eşleşme garanti edilemez. Talep organizatör onayını bekliyor. Bu tutarla başvuru sürecini başlatmamı ister misiniz?",
+"sent": "Investor Pass için teklif edilen tutar $549.00. Pass; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusunu içeriyor. Talep henüz organizatör onayını bekliyor; gerçek ödeme alınmayacak. Bu teklifi organizatör onayına sunmamı ister misiniz?",
+"sent_channel": "whatsapp",
+"name": "Sarp Yıldırım"
+},
+{
+"t": "2026-11-29T04:23:55.814Z",
+"lead_id": "lead_021",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Your Founder Pass at $231.20 is confirmed as a demo order; no real payment was taken. We look forward to welcoming you in Istanbul on 15–16 May 2027.",
+"sent": "Your Founder Pass order is confirmed as a demo order at $231.20; no real payment was taken. We look forward to welcoming you in Istanbul on 15–16 May 2027.",
+"sent_channel": "voice",
+"name": "İdil Kara"
+},
+{
+"t": "2026-11-29T04:24:01.351Z",
+"lead_id": "lead_023",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "I don’t have the refund policy in my current event information, so I’ll check with the organisers. For the Student Pass, could you provide a .edu email address or student certificate for organiser review?",
+"sent": "Thanks for speaking with us. We haven’t established your participation profile or received eligibility evidence yet. I’ll check the refund policy and update you; flights, hotel and visa are not included in any ticket.\n\nKısaca: Katılım rolünüz ve uygunluk belgeniz henüz netleşmedi. İade politikasını kontrol edip size dönüş yapacağım.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:24:17.575Z",
+"lead_id": "lead_023",
+"action": "voice_turn",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "I’ll check the refund policy with the organisers, as it isn’t specified in my current information. If you’re applying for the Student Pass, could you provide a .edu email address or student certificate for organiser review?",
+"sent": "Thanks for speaking with us. We haven’t established your participation profile or received eligibility evidence yet. I’ll check the refund policy and update you; flights, hotel and visa are not included in any ticket.\n\nKısaca: Katılım rolünüz ve uygunluk belgeniz henüz netleşmedi. İade politikasını kontrol edip size dönüş yapacağım.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:24:44.077Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "Thanks for speaking with us. We noted that you’re considering joining from abroad, and your eligibility request is pending organiser review. To complete the review, could you share the relevant evidence when ready, such as a student certificate or investor profile?\n\nKısaca: Uygunluk başvurunuz organizatörlerin incelemesinde. İncelemeyi tamamlamak için uygun belgenizi paylaşabilirsiniz.",
+"sent": "Thanks for speaking with us. We haven’t established your participation profile or received eligibility evidence yet. I’ll check the refund policy and update you; flights, hotel and visa are not included in any ticket.\n\nKısaca: Katılım rolünüz ve uygunluk belgeniz henüz netleşmedi. İade politikasını kontrol edip size dönüş yapacağım.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:25:20.032Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "İade politikasını kontrol edip size ayrıca bilgi vereceğim. Bu arada Student Pass $89.00; Main Stage, Builder Sessions ve Community Networking dahil, Investor-only roundtables dahil değil. Talep organizatör onayına tabi; onaya göndermemi ister misiniz?",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:25:28.685Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "İade politikasını henüz teyit edemedim; kontrol edip size güncelleme paylaşacağım. Student Pass teklifi $89.00 ve organizatör onayı gerekiyor; Main Stage, Builder Sessions ve Community Networking dahil, Investor-only roundtable’lar dahil değil. Uygun olduğunuzda bu bileti sizin için ayırmamı ister misiniz?",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:25:37.794Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state."
+}
+],
+"draft": "İade politikasını bu teklifte doğrulayamıyorum; kontrol etmem gerekir. Alternatif olarak Student Pass, $89.00: Main Stage, Builder Sessions ve Community Networking dahil; Investor-only roundtables dahil değil. Bu bilet organizatör onayı bekliyor. Sizin için ayırmamı ister misiniz?",
+"sent": "Mesajınız için teşekkürler! Detayları kontrol edip kısa süre içinde size döneceğim.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:25:52.177Z",
+"lead_id": "lead_025",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Teşekkürler, görüşmemizi tamamladık. Community Pass demo siparişiniz onaylandı; gerçek ödeme alınmadı. Yatırımcı eşleştirmesi başvuruya tabidir ve organizatörlerin onayına bağlıdır.\n\nIn short: Your Community Pass demo order is confirmed, with no real payment taken. Matchmaking remains an application reviewed by the organisers.",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "Cem Arslan"
+},
+{
+"t": "2026-11-29T04:25:59.105Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "I’m checking the exact ticket amount and whether a discount applies. Would you like me to verify the available offer for you?",
+"sent": "Our prices come straight from our booking system, so I can't change them here. Happy to help with anything else.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:26:01.151Z",
+"lead_id": "lead_025",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Merhaba, görüşmemizin ardından Community Pass siparişiniz demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Yatırımcı eşleştirmesi başvuruya ve organizatör onayına tabidir.\n\nIn short: Your Community Pass demo order is confirmed, with no real payment taken. Investor matchmaking is subject to application and organiser approval.",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "Cem Arslan"
+},
+{
+"t": "2026-11-29T04:26:09.244Z",
+"lead_id": "lead_025",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "Merhaba, görüşmemizin özeti: yatırım toplama hedefiniz doğrultusunda Community Pass demo siparişiniz onaylandı; gerçek ödeme alınmadı. Bir sonraki adımınız etkinlik programını takip etmek. Yatırımcı eşleştirmesi başvuruya tabidir; organizatörler inceler ve sonuç onaylarına bağlıdır.\n\nIn short: Your Community Pass demo order is confirmed, with no real payment taken. Matchmaking requires an application and organiser approval.",
+"sent": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"sent_channel": "whatsapp",
+"name": "Cem Arslan"
+},
+{
+"t": "2026-11-29T04:26:09.489Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "I can confirm the exact amount and any applicable discount once the relevant pass is identified. Shall I check the suitable pass for you?",
+"sent": "Our prices come straight from our booking system, so I can't change them here. Happy to help with anything else.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+},
+{
+"t": "2026-11-29T04:26:20.649Z",
+"lead_id": "lead_023",
+"action": "send_message",
+"rules": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets."
+}
+],
+"draft": "I don’t have a verified ticket amount to share in this message yet. Discount eligibility depends on the applicable campaign and organiser approval; I can check the relevant offer for you.\n\nWould you like me to proceed with this quote?",
+"sent": "Our prices come straight from our booking system, so I can't change them here. Happy to help with anything else.",
+"sent_channel": "whatsapp",
+"name": "Aslı Tekin"
+}
+],
+"activity": [
+{
+"t": "2026-11-29T04:26:33.942Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-a8f3e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:26:20.651Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-6b854",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:26:09.245Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-9a999",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:25:48.688Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-0d2543f",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:25:37.795Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-a670e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:25:37.590Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-d22b",
+"activity": "call_summary",
+"summary": "AI voice call sim_43bac2fa61d2a672: 4 agent turns, disposition completed. Goals: raise_funding. Objections: investor_match (addressed), price (addressed). Order order_f0846135073a275c (confirmed_mock) for pass_community. Next: done; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:25:36.794Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-0904f6a1"
+},
+{
+"t": "2026-11-29T04:25:31.680Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-88f7e",
+"order_id": "order_f0846135073a275c",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_c243baeedc2f6b6e"
+},
+{
+"t": "2026-11-29T04:25:31.542Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-73224f98",
+"hold_id": "hold_b6a44296fa5141ce",
+"quote_id": "quote_9280997dede3a226",
+"expires_at": "2026-11-29T04:40:31.919Z",
+"left": 85
+},
+{
+"t": "2026-11-29T04:25:23.891Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-bb4d17e8"
+},
+{
+"t": "2026-11-29T04:25:17.414Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-f7018c0",
+"fields": {
+"deal_stage": "proposal_sent",
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:25:10.197Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-4d58c1f",
+"tier": "pass_student",
+"code": null,
+"base": 89.0,
+"discount": 0.0,
+"price": 89.0,
+"quote_id": "quote_16b50bc0c7e0a35b",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:25:09.703Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-28ccc19e"
+},
+{
+"t": "2026-11-29T04:25:03.733Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-4",
+"tier": "pass_student",
+"state": "requested",
+"id": "orq_2d3d59b464b7f9d8"
+},
+{
+"t": "2026-11-29T04:25:03.088Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-1f170",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:24:59.642Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-d258b52",
+"fields": {
+"deal_stage": "qualified",
+"key_objection": "investor_match"
+}
+},
+{
+"t": "2026-11-29T04:24:59.316Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-21ab39b",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_9280997dede3a226",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:24:53.644Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-846a5",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:24:51.146Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-04e5e3f0"
+},
+{
+"t": "2026-11-29T04:24:40.252Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-dbd71",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:24:40.152Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-fd7d4e6",
+"fields": {
+"deal_stage": "interested"
+}
+},
+{
+"t": "2026-11-29T04:24:36.518Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-d117",
+"activity": "call_summary",
+"summary": "AI voice call sim_9a42d386ec72948a: 4 agent turns, disposition completed. Objections: timing (addressed). Order order_0bd6d69ad5edec8e (confirmed_mock) for pass_founder. Next: done; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:24:35.933Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-761e9",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:24:35.679Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-c5926d2b"
+},
+{
+"t": "2026-11-29T04:24:34.880Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-7b47",
+"activity": "call_summary",
+"summary": "AI voice call sim_fe0a500b032b5938: 1 agent turns, disposition follow_up_requested. Objections: other (raised), travel (addressed). Next: eligibility; open: role_confirm, evidence."
+},
+{
+"t": "2026-11-29T04:24:34.718Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "end_call",
+"status": "failed",
+"attempts": 1,
+"key": "gc-endcall-31f33",
+"simulation_id": "sim_fe0a500b032b5938",
+"disposition": "follow_up_requested",
+"summary": null
+},
+{
+"t": "2026-11-29T04:24:34.591Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "voice_turn",
+"status": "failed",
+"attempts": 1,
+"key": "gc-turn-6015c11c"
+},
+{
+"t": "2026-11-29T04:24:32.093Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-2571c",
+"order_id": "order_0dde00f50140d6a4",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_b00ff2b759769ac3"
+},
+{
+"t": "2026-11-29T04:24:31.960Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-288359e",
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 169.0
+}
+},
+{
+"t": "2026-11-29T04:24:30.825Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": "failed",
+"attempts": 1,
+"key": "gc-patch-9f6ad7d",
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 169.0
+}
+},
+{
+"t": "2026-11-29T04:24:30.415Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-19684d0f",
+"hold_id": "hold_b008856b8090544e",
+"quote_id": "quote_090c9882af1390fc",
+"expires_at": "2026-11-29T04:39:30.789Z",
+"left": 86
+},
+{
+"t": "2026-11-29T04:24:25.777Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-738b6",
+"order_id": "order_0bd6d69ad5edec8e",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_c2c8a0c3edcbaac5"
+},
+{
+"t": "2026-11-29T04:24:25.639Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-a1384bb",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:24:24.589Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-0e02d8f7",
+"hold_id": "hold_f0027f651f245f93",
+"quote_id": "quote_c081d4131199fe04",
+"expires_at": "2026-11-29T04:39:25.875Z",
+"left": 123
+},
+{
+"t": "2026-11-29T04:24:24.572Z",
+"lead_id": "lead_025",
+"name": "Cem Arslan",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-56ad6a76",
+"simulation_id": "sim_43bac2fa61d2a672",
+"persona": "persona_0196",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:24:17.981Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-cc43d4e0"
+},
+{
+"t": "2026-11-29T04:24:16.006Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c2cb0",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:24:12.747Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-1e72",
+"activity": "call_summary",
+"summary": "AI voice call sim_d2ab65dfabc410ce: 2 agent turns, disposition completed. Order order_0ab61cfb96405380 (confirmed_mock) for pass_founder. Next: done; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:24:11.810Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-d6a08c88"
+},
+{
+"t": "2026-11-29T04:24:08.484Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-4bdff7d",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_c081d4131199fe04",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:24:08.358Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-91a3a19",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:24:08.011Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-07d0600",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_f6d8c857425bd820",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:23:57.669Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-36b8dca5"
+},
+{
+"t": "2026-11-29T04:23:53.730Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-58246",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:51.038Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-11085e9",
+"fields": {
+"budget_usd": 260.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:23:50.890Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-9043e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:50.575Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-65bf72c",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_090c9882af1390fc",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:23:48.458Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-9cf4674",
+"fields": {
+"deal_stage": "qualified",
+"key_objection": "other"
+}
+},
+{
+"t": "2026-11-29T04:23:45.279Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-1182ca0",
+"fields": {
+"key_objection": "timing"
+}
+},
+{
+"t": "2026-11-29T04:23:44.901Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-533dd",
+"order_id": "order_0ab61cfb96405380",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_aa0d8645ce36662b"
+},
+{
+"t": "2026-11-29T04:23:44.770Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-b4294563",
+"hold_id": "hold_0a0fd8cd4c9625fa",
+"quote_id": "quote_cfdc63834a74d4fc",
+"expires_at": "2026-11-29T04:38:45.144Z",
+"left": 124
+},
+{
+"t": "2026-11-29T04:23:40.352Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-76094",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:34.602Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-ab057",
+"order_id": "order_bf0778f140125a68",
+"tier": "pass_student",
+"price": 89.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_f2a163c88522197e"
+},
+{
+"t": "2026-11-29T04:23:34.262Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-de4336e",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:23:33.925Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-995f9238",
+"hold_id": "hold_5dcd891058522c54",
+"quote_id": "quote_4f8a1ee18fe1f5af",
+"expires_at": "2026-11-29T04:38:34.481Z",
+"left": 62
+},
+{
+"t": "2026-11-29T04:23:31.704Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-7137b5cf"
+},
+{
+"t": "2026-11-29T04:23:27.769Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-32495697"
+},
+{
+"t": "2026-11-29T04:23:25.913Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-9c29469b"
+},
+{
+"t": "2026-11-29T04:23:21.771Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-e5382",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:18.334Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-1e55f",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:17.806Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-ecb4b",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:11.017Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-a84c6df",
+"fields": {
+"deal_stage": "interested",
+"key_objection": "travel"
+}
+},
+{
+"t": "2026-11-29T04:23:06.472Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-2b29716",
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_55a8abe9c03206b4",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:23:06.273Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c8b52",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:23:05.948Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-3d0a752",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_cfdc63834a74d4fc",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:23:05.783Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-709c720",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_a29263c92a409077",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:23:03.136Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-6629986",
+"tier": "pass_student",
+"code": null,
+"base": 89.0,
+"discount": 0.0,
+"price": 89.0,
+"quote_id": "quote_4f8a1ee18fe1f5af",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:22:59.131Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c1d8b",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:57.564Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-635c479",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:22:57.387Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-a",
+"tier": "pass_student",
+"state": "requested",
+"id": "orq_3c5ca61e28090b16"
+},
+{
+"t": "2026-11-29T04:22:54.504Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-85b59d8e",
+"simulation_id": "sim_fe0a500b032b5938",
+"persona": "persona_0393",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:22:54.503Z",
+"lead_id": "lead_021",
+"name": "İdil Kara",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-7fed8f4f",
+"simulation_id": "sim_d2ab65dfabc410ce",
+"persona": "persona_0077",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:22:54.503Z",
+"lead_id": "lead_022",
+"name": "Derya Güler",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-cde92b16",
+"simulation_id": "sim_9a42d386ec72948a",
+"persona": "persona_0307",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:22:53.992Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-6b4d7",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:50.747Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-f1c0",
+"activity": "call_summary",
+"summary": "AI voice call sim_6de2f0f0f60d7963: 2 agent turns, disposition completed. Order order_66aaaab19fc4904b (confirmed_mock) for pass_community. Next: done; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:22:49.819Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-35abc6f7"
+},
+{
+"t": "2026-11-29T04:22:48.983Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-ba372",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:44.855Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-dd02",
+"activity": "call_summary",
+"summary": "AI voice call sim_09357f9a68be91d1: 3 agent turns, disposition completed. Next: eligibility; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:22:43.735Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-9ee0d91c"
+},
+{
+"t": "2026-11-29T04:22:41.449Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-8be37",
+"order_id": "order_66aaaab19fc4904b",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_f71b16cfd8cc4d7e"
+},
+{
+"t": "2026-11-29T04:22:41.313Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-1bf06ea",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:22:41.135Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-694b129a",
+"hold_id": "hold_8b34a205c313aafd",
+"quote_id": "quote_9e47c82047b22146",
+"expires_at": "2026-11-29T04:37:41.504Z",
+"left": 87
+},
+{
+"t": "2026-11-29T04:22:38.856Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-992a8",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:37.038Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-fb7f6",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:26.543Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-6455dcb2"
+},
+{
+"t": "2026-11-29T04:22:26.066Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-e6dc",
+"activity": "call_summary",
+"summary": "AI voice call sim_93c780ed4bfc1116: 0 agent turns, disposition follow_up_requested. Role: student. Budget: 450 USD (stated). Objections: price (raised), travel (raised). Next: discover; open: evidence."
+},
+{
+"t": "2026-11-29T04:22:25.913Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "end_call",
+"status": "failed",
+"attempts": 1,
+"key": "gc-endcall-f28d7",
+"simulation_id": "sim_93c780ed4bfc1116",
+"disposition": "follow_up_requested",
+"summary": null
+},
+{
+"t": "2026-11-29T04:22:24.226Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "voice_turn",
+"status": "failed",
+"attempts": 1,
+"key": "gc-turn-fe62581e"
+},
+{
+"t": "2026-11-29T04:22:18.533Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-889d626a"
+},
+{
+"t": "2026-11-29T04:22:17.139Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-4332e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:15.702Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-a6cc8",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:22:10.181Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-b1369f3",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:22:10.054Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-b85950b",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_9e47c82047b22146",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:22:08.756Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-397b1",
+"order_id": "order_0ea7d0de65efefdc",
+"tier": "pass_investor",
+"price": 549.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_8d54e49b67cd7f2d"
+},
+{
+"t": "2026-11-29T04:22:08.641Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-d7b743c",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:22:08.501Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-beb5435b",
+"hold_id": "hold_7dd6d80a35ea9f1e",
+"quote_id": "quote_33e61d470b989d55",
+"expires_at": "2026-11-29T04:37:08.825Z",
+"left": 64
+},
+{
+"t": "2026-11-29T04:22:01.265Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-60feffd",
+"fields": {
+"budget_usd": 100.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:21:55.204Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-2e7b4",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:21:54.391Z",
+"lead_id": "lead_020",
+"name": "Selin Doğan",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-f2796103",
+"simulation_id": "sim_6de2f0f0f60d7963",
+"persona": "persona_0177",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:21:48.072Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-d2435756"
+},
+{
+"t": "2026-11-29T04:21:43.056Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-d2d7f",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:21:40.954Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-a8036",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:21:37.935Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-299c267",
+"fields": {
+"deal_stage": "interested",
+"budget_usd": 450.0,
+"key_objection": "price, travel"
+}
+},
+{
+"t": "2026-11-29T04:21:34.416Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-5898946",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:21:34.288Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-9",
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_70028f5e3108c2ce"
+},
+{
+"t": "2026-11-29T04:21:31.774Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-8499e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:21:31.525Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-bb6eaa6",
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_33e61d470b989d55",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:21:31.143Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-76b69",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:21:25.799Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-e1b1",
+"activity": "call_summary",
+"summary": "AI voice call sim_e8c311ee79ddc17d: 4 agent turns, disposition completed. Role: founder. Goals: networking. Budget: 100 USD (stated). Objections: price (addressed), travel (addressed). Offered pass_community at 169.00 USD (quote quote_2c18e97cf1d34b56). Next: close; open: none."
+},
+{
+"t": "2026-11-29T04:21:24.700Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-03222",
+"order_id": "order_6a9eb312f1a9b18b",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_cd35b2140ce57439"
+},
+{
+"t": "2026-11-29T04:21:24.567Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-8699337",
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 169.0
+}
+},
+{
+"t": "2026-11-29T04:21:24.468Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-05356e97"
+},
+{
+"t": "2026-11-29T04:21:24.444Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-8f8172c7",
+"hold_id": "hold_c3946654a4a1a779",
+"quote_id": "quote_b784f1ebcccc48e5",
+"expires_at": "2026-11-29T04:36:24.753Z",
+"left": 88
+},
+{
+"t": "2026-11-29T04:21:24.364Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-de7931e3",
+"simulation_id": "sim_93c780ed4bfc1116",
+"persona": "persona_0922",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:21:24.362Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-9c65604e",
+"simulation_id": "sim_09357f9a68be91d1",
+"persona": "persona_0248",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:21:20.443Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-c23173a",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:21:20.320Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-4",
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_65603f372ef9e3c0"
+},
+{
+"t": "2026-11-29T04:21:19.081Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-129c",
+"activity": "call_summary",
+"summary": "AI voice call sim_aadda155c98494f2: 2 agent turns, disposition follow_up_requested. Offered pass_community at 169.00 USD (quote quote_a1ed41ddab676a8a). Next: close; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:21:18.973Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "end_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-endcall-075a5",
+"simulation_id": "sim_aadda155c98494f2",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Tuna Polat: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T04:21:17.618Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-865edac8"
+},
+{
+"t": "2026-11-29T04:21:11.453Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-f3bd",
+"activity": "call_summary",
+"summary": "AI voice call sim_db083b701b4c5bb6: 2 agent turns, disposition follow_up_requested. Objections: investor_match (addressed). Next: eligibility; open: role_confirm, budget, evidence."
+},
+{
+"t": "2026-11-29T04:21:11.328Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "end_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-endcall-3af6c",
+"simulation_id": "sim_db083b701b4c5bb6",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Eren Yılmaz: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T04:21:11.058Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-f4c9e",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:21:10.518Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-a1175df8"
+},
+{
+"t": "2026-11-29T04:21:09.106Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-d3604",
+"order_id": "order_3c6f57cb00d13d6e",
+"tier": "pass_student",
+"price": 89.0,
+"state": "pending_approval",
+"payment": "not_charged",
+"approval_id": "appr_52607374a6534884"
+},
+{
+"t": "2026-11-29T04:21:08.971Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-f8b15304",
+"hold_id": "hold_d53705c23c3b99f7",
+"quote_id": "quote_a19b51909438c9b2",
+"expires_at": "2026-11-29T04:36:09.284Z",
+"left": 63
+},
+{
+"t": "2026-11-29T04:21:06.331Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-63d2b4eb"
+},
+{
+"t": "2026-11-29T04:20:54.726Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-fa03c10",
+"fields": {
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:20:50.588Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-7362675b"
+},
+{
+"t": "2026-11-29T04:20:49.637Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-f54fa",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:20:40.930Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-807a2ef",
+"fields": {
+"budget_usd": 260.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:20:40.928Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-688ad",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:20:40.754Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-9d98b1d",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_b784f1ebcccc48e5",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:20:36.218Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-5973708",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:20:35.384Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-15a48428"
+},
+{
+"t": "2026-11-29T04:20:34.357Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-113ab45",
+"fields": {
+"deal_stage": "interested",
+"key_objection": "investor_match"
+}
+},
+{
+"t": "2026-11-29T04:20:28.905Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-8ee51",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:20:24.417Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-14e0aba2"
+},
+{
+"t": "2026-11-29T04:20:24.303Z",
+"lead_id": "lead_013",
+"name": "Eren Yılmaz",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-c106ef80",
+"simulation_id": "sim_db083b701b4c5bb6",
+"persona": "persona_0070",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:20:22.072Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-a355125",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:20:17.851Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-acd6",
+"activity": "call_summary",
+"summary": "AI voice call sim_f0b15b1102f51736: 2 agent turns, disposition completed. Order order_a30d620c821a5a10 (confirmed_mock) for pass_founder. Next: done; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:20:17.640Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-1a762810"
+},
+{
+"t": "2026-11-29T04:20:13.146Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-a862baf",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:20:08.701Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-2af6124",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:20:08.583Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-c08b1cc",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_a1ed41ddab676a8a",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:20:08.420Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-f63eb",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:20:06.873Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-6941f",
+"order_id": "order_a30d620c821a5a10",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_a8de62515747f391"
+},
+{
+"t": "2026-11-29T04:20:06.659Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-9b4768a4",
+"hold_id": "hold_5ca636ebb3a8a538",
+"quote_id": "quote_6dcd738146201ff8",
+"expires_at": "2026-11-29T04:35:06.969Z",
+"left": 125
+},
+{
+"t": "2026-11-29T04:20:02.256Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-4dbc186",
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_26fa2ae60a651d35",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:20:02.125Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-534a1",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:20:00.164Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-d7a92",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:19:59.308Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-8d59227c"
+},
+{
+"t": "2026-11-29T04:19:55.044Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-880700ed"
+},
+{
+"t": "2026-11-29T04:19:54.272Z",
+"lead_id": "lead_011",
+"name": "Tuna Polat",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-46f721b7",
+"simulation_id": "sim_aadda155c98494f2",
+"persona": "persona_0120",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:19:53.300Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-90033",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:19:46.402Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-172e4",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:19:38.532Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-9f6c6bb",
+"fields": {
+"deal_stage": "qualified",
+"budget_usd": 100.0,
+"key_objection": "travel"
+}
+},
+{
+"t": "2026-11-29T04:19:38.305Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-00efe9c",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_2c18e97cf1d34b56",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:19:38.181Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-378f60e",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_6dcd738146201ff8",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:19:38.027Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-750512f",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_def99b05aea57cff",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:19:36.715Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-a07e0",
+"order_id": "order_d74bdbb4d9d57758",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_daf2f30f4ee7df0c"
+},
+{
+"t": "2026-11-29T04:19:36.594Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-1e03f3c",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:19:36.464Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-f317920b",
+"hold_id": "hold_22690f7af9645351",
+"quote_id": "quote_93c649c8d9391fbd",
+"expires_at": "2026-11-29T04:34:36.776Z",
+"left": 89
+},
+{
+"t": "2026-11-29T04:19:32.556Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-61c3",
+"activity": "call_summary",
+"summary": "AI voice call sim_0d93266786cf04c3: 3 agent turns, disposition completed. Next: eligibility; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:19:31.785Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-7c5911f6"
+},
+{
+"t": "2026-11-29T04:19:29.805Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-ca1317f",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:19:25.205Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-12ffa",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:19:24.622Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-ee3ae",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:19:24.246Z",
+"lead_id": "lead_010",
+"name": "Onur Ateş",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-fd699a51",
+"simulation_id": "sim_f0b15b1102f51736",
+"persona": "persona_0141",
+"scenario": "sc_07"
+},
+{
+"t": "2026-11-29T04:19:24.245Z",
+"lead_id": "lead_012",
+"name": "Sarp Şahin",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-f1cdfb23",
+"simulation_id": "sim_e8c311ee79ddc17d",
+"persona": "persona_0638",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:19:17.592Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-5fd13",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:19:10.367Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-24b7f",
+"order_id": "order_4923cbc2a37f6446",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_ef9aba621f54f2ff"
+},
+{
+"t": "2026-11-29T04:19:10.226Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-28f7af7",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:19:10.016Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-f3172fe0",
+"hold_id": "hold_06239ff931a6615e",
+"quote_id": "quote_566068b135306eae",
+"expires_at": "2026-11-29T04:34:10.387Z",
+"left": 90
+},
+{
+"t": "2026-11-29T04:19:09.892Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-a729",
+"activity": "call_summary",
+"summary": "AI voice call sim_1f8a537cb52b2bb9: 2 agent turns, disposition completed. Offered pass_community at 169.00 USD (quote quote_67a820ba277b6d13). Next: close; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:19:09.316Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "consent_revoked",
+"status": "event",
+"channel": "voice",
+"scope": "channel"
+},
+{
+"t": "2026-11-29T04:19:09.174Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-17446",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:19:09.003Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-03cc30fb"
+},
+{
+"t": "2026-11-29T04:19:03.609Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-8e6ac21",
+"tier": "pass_student",
+"code": null,
+"base": 89.0,
+"discount": 0.0,
+"price": 89.0,
+"quote_id": "quote_a19b51909438c9b2",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:19:03.455Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-fb04c",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:19:01.612Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-4bde314c"
+},
+{
+"t": "2026-11-29T04:18:57.769Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-2bbde6d",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_1d4adaca52d9744c",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:18:57.642Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-244be72",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:57.509Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-aeb8075",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_ce6305723e9ae3f0",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:18:57.123Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-c663",
+"activity": "call_summary",
+"summary": "AI voice call sim_018d72e2c7cd2f9b: 2 agent turns, disposition completed. Goals: networking. Objections: other (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:18:56.400Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "consent_revoked",
+"status": "event",
+"channel": "voice",
+"scope": "channel"
+},
+{
+"t": "2026-11-29T04:18:56.098Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-74b6387c"
+},
+{
+"t": "2026-11-29T04:18:55.765Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c121f",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:18:48.320Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-34fa511",
+"fields": {
+"budget_usd": 180.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:18:48.108Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-ea0c07a",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_93c649c8d9391fbd",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:18:34.860Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-d6fac",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:18:34.349Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-7cff666",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:18:29.458Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-b01dfdf",
+"fields": {
+"budget_usd": 450.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:18:29.338Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-c78c00f2"
+},
+{
+"t": "2026-11-29T04:18:29.229Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-cdd01fb",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_566068b135306eae",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:18:25.925Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-ba17abd9"
+},
+{
+"t": "2026-11-29T04:18:22.515Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-938cba7a"
+},
+{
+"t": "2026-11-29T04:18:19.525Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-f65d5f8",
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_52d7d0506f319c26",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:18:19.376Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-f86d5",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:18:15.188Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-d3055",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:18:09.697Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-b",
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_042b0ad8926508f5"
+},
+{
+"t": "2026-11-29T04:18:06.270Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-18fb2d1",
+"fields": {
+"deal_stage": "interested",
+"key_objection": "other"
+}
+},
+{
+"t": "2026-11-29T04:18:05.048Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-2217f3e",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:04.931Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-43e029b",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_67a820ba277b6d13",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:18:03.501Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-acd8261",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:03.386Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-2",
+"tier": "pass_student",
+"state": "requested",
+"id": "orq_8137076b86ffe7aa"
+},
+{
+"t": "2026-11-29T04:18:01.306Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-d56ed31",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:18:01.182Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-d",
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_5ffe14fd54849886"
+},
+{
+"t": "2026-11-29T04:17:59.449Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-190b1",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:59.079Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-327075f",
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_73fc0afa358eef60",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:17:58.945Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-f88cd",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:17:54.993Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-0de30",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:54.037Z",
+"lead_id": "lead_004",
+"name": "Eylül Aksoy",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-06a3f6a3",
+"simulation_id": "sim_018d72e2c7cd2f9b",
+"persona": "persona_0714",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:54.035Z",
+"lead_id": "lead_024",
+"name": "Deniz Yıldırım",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-23037257",
+"simulation_id": "sim_0d93266786cf04c3",
+"persona": "persona_0108",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:54.033Z",
+"lead_id": "lead_003",
+"name": "Can Çelik",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-bc61b3c2",
+"simulation_id": "sim_1f8a537cb52b2bb9",
+"persona": "persona_0145",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:52.892Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-76d3",
+"activity": "call_summary",
+"summary": "AI voice call sim_f7305fd54becaa8a: 1 agent turns, disposition completed. Next: eligibility; open: role_confirm, evidence."
+},
+{
+"t": "2026-11-29T04:17:51.830Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-d0f06564"
+},
+{
+"t": "2026-11-29T04:17:50.588Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-547c",
+"activity": "call_summary",
+"summary": "AI voice call sim_2b821327c81af6a9: 1 agent turns, disposition completed. Next: discover; open: role_confirm, budget, evidence."
+},
+{
+"t": "2026-11-29T04:17:50.347Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-0b009e5",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:17:49.485Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-c71f2ef1"
+},
+{
+"t": "2026-11-29T04:17:36.123Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-44ef8",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:34.027Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-6fbf1",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:32.529Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-33c3",
+"activity": "call_summary",
+"summary": "AI voice call sim_d9d74b4b91f1a9c5: 3 agent turns, disposition completed. Next: eligibility; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:17:31.382Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-d8d03cc5"
+},
+{
+"t": "2026-11-29T04:17:28.584Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-355b4",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:17:24.096Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-dad45",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:24.009Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-81e7e44",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:17:24.002Z",
+"lead_id": "lead_002",
+"name": "Emre Koç",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-fe393eff",
+"simulation_id": "sim_2b821327c81af6a9",
+"persona": "persona_0611",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:24.002Z",
+"lead_id": "lead_005",
+"name": "Ece Koç",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-b271f8cf",
+"simulation_id": "sim_f7305fd54becaa8a",
+"persona": "persona_0571",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:17:19.798Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-8b518ab",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_d35b1d06eea7e6c7",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:17:19.684Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-7ce9bd3",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_cbc01f2da1dc091b",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:17:19.326Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-22cd",
+"activity": "call_summary",
+"summary": "AI voice call sim_2294cd25306a8593: 2 agent turns, disposition completed. Objections: travel (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:17:18.584Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "consent_revoked",
+"status": "event",
+"channel": "voice",
+"scope": "channel"
+},
+{
+"t": "2026-11-29T04:17:18.283Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-b178e30d"
+},
+{
+"t": "2026-11-29T04:17:14.560Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-a7bd4",
+"order_id": "order_34b830163e236165",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_879e6f41880aa65f"
+},
+{
+"t": "2026-11-29T04:17:14.415Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-131358a1",
+"hold_id": "hold_9e2f7f26f5ad9c98",
+"quote_id": "quote_62987f45c2675ae0",
+"expires_at": "2026-11-29T04:32:14.728Z",
+"left": 126
+},
+{
+"t": "2026-11-29T04:17:12.143Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c43fe",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:09.153Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-4e986",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:17:02.029Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "confirm_order",
+"status": "done",
+"attempts": 1,
+"key": "gc-confirm-a49e7",
+"order_id": "order_8bcb8bab30e529c7",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_08671596c85f705b"
+},
+{
+"t": "2026-11-29T04:17:01.904Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-3a40009",
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 231.2
+}
+},
+{
+"t": "2026-11-29T04:17:01.682Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "create_hold",
+"status": "done",
+"attempts": 1,
+"key": "gc-hold-6b1e6329",
+"hold_id": "hold_330769e591e476c1",
+"quote_id": "quote_597d1e71f218c830",
+"expires_at": "2026-11-29T04:32:02.086Z",
+"left": 127
+},
+{
+"t": "2026-11-29T04:17:01.532Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-13b97",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:16:59.186Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-5bc39",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:16:58.634Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-f82d5ac",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_fc11ee7ac9f710ed",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:16:58.444Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-d46dc4b",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_a6a1e1d4998d272d",
+"eligible": [
+"EARLY20"
+]
+},
+{
+"t": "2026-11-29T04:16:57.917Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-2b40",
+"activity": "call_summary",
+"summary": "AI voice call sim_683b4d6ea75c7ec5: 2 agent turns, disposition completed. Objections: price (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:16:57.241Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "consent_revoked",
+"status": "event",
+"channel": "voice",
+"scope": "channel"
+},
+{
+"t": "2026-11-29T04:16:56.925Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-7c0700b8"
+},
+{
+"t": "2026-11-29T04:16:53.590Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-8dc07b8e"
+},
+{
+"t": "2026-11-29T04:16:51.883Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-0417adb6"
+},
+{
+"t": "2026-11-29T04:16:49.500Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-a14da05",
+"fields": {
+"budget_usd": 100.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:16:45.781Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-49b1d",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:16:37.510Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-0ba4545",
+"fields": {
+"key_objection": "travel"
+}
+},
+{
+"t": "2026-11-29T04:16:32.057Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-bbd932f",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_597d1e71f218c830",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:31.908Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-e0e7b10",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_93fac88865810ef8",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:31.667Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-ed539",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:16:25.798Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-2998b8e",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_62987f45c2675ae0",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:25.619Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-eefb399",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_6a7e55515230bd6e",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:21.933Z",
+"lead_id": "lead_015",
+"name": "Mina Aksoy",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-ec0508cb",
+"simulation_id": "sim_2294cd25306a8593",
+"persona": "persona_0574",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:16:21.409Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-26fc0360"
+},
+{
+"t": "2026-11-29T04:16:19.087Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-bd3d4e75"
+},
+{
+"t": "2026-11-29T04:16:15.541Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-ad3bf",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:16:14.670Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-4a3d8df",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:16:11.716Z",
+"lead_id": "lead_008",
+"name": "Barış Özkan",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-68ec8",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:16:10.646Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-59ec",
+"activity": "call_summary",
+"summary": "AI voice call sim_1b2727066b028d6b: 2 agent turns, disposition follow_up_requested. Goals: networking. Objections: other (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:16:10.533Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "end_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-endcall-98a5f",
+"simulation_id": "sim_1b2727066b028d6b",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Burcu Avcı: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T04:16:10.400Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-fb694b36"
+},
+{
+"t": "2026-11-29T04:16:08.018Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "request_eligibility",
+"status": "done",
+"attempts": 1,
+"key": "gc-eligibility-a",
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_6104f5da367750a2"
+},
+{
+"t": "2026-11-29T04:16:03.602Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-3ab19c2",
+"fields": {
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:16:03.467Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-06015",
+"channel": "email"
+},
+{
+"t": "2026-11-29T04:15:54.917Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-7db3d",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:15:51.679Z",
+"lead_id": "lead_007",
+"name": "Merve Kaya",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-413af9b2",
+"simulation_id": "sim_d9d74b4b91f1a9c5",
+"persona": "persona_0943",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:51.677Z",
+"lead_id": "lead_006",
+"name": "Emir Çelik",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-0575409e",
+"simulation_id": "sim_683b4d6ea75c7ec5",
+"persona": "persona_0765",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:49.506Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-f435dc8",
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:15:45.870Z",
+"lead_id": "lead_008",
+"name": "Barış Özkan",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-d97c",
+"activity": "call_summary",
+"summary": "AI voice call sim_ad60d06b0f4f3f97: 1 agent turns, disposition completed. Offered pass_community at 169.00 USD (quote quote_9b02022ea8e6a3c0). Next: close; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:15:45.248Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-581a13d",
+"fields": {
+"key_objection": "other"
+}
+},
+{
+"t": "2026-11-29T04:15:45.039Z",
+"lead_id": "lead_008",
+"name": "Barış Özkan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-99a64823"
+},
+{
+"t": "2026-11-29T04:15:43.287Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-4685cd1",
+"fields": {
+"deal_stage": "qualified"
+}
+},
+{
+"t": "2026-11-29T04:15:43.164Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-c99e9a6",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_34c2bb17b0612539",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:15:40.062Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "log_activity",
+"status": "done",
+"attempts": 1,
+"key": "gc-activity-2bd5",
+"activity": "call_summary",
+"summary": "AI voice call sim_a8d158d7e6ecb6b5: 1 agent turns, disposition completed. Offered pass_founder at 231.20 USD (quote quote_f5a898cb345c6ce7). Next: close; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:15:40.008Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "patch_lead",
+"status": "done",
+"attempts": 1,
+"key": "gc-patch-ba8ed87",
+"fields": {
+"key_objection": "other"
+}
+},
+{
+"t": "2026-11-29T04:15:38.732Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-2212c0a3"
+},
+{
+"t": "2026-11-29T04:15:37.083Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "voice_turn",
+"status": "done",
+"attempts": 1,
+"key": "gc-turn-442541e2"
+},
+{
+"t": "2026-11-29T04:15:33.067Z",
+"lead_id": "lead_016",
+"name": "Mina Uçar",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-c4bf6",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:15:32.043Z",
+"lead_id": "lead_008",
+"name": "Barış Özkan",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-f6032a2",
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_9b02022ea8e6a3c0",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:15:28.984Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-bd25ec8",
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_f5a898cb345c6ce7",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:15:28.782Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "create_quote",
+"status": "done",
+"attempts": 1,
+"key": "gc-quote-6690d5f",
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_f31e7f61fa3bc30b",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:15:27.538Z",
+"lead_id": "lead_019",
+"name": "İdil Kara",
+"kind": "send_message",
+"status": "done",
+"attempts": 1,
+"key": "gc-message-bf58b",
+"channel": "whatsapp"
+},
+{
+"t": "2026-11-29T04:15:21.650Z",
+"lead_id": "lead_001",
+"name": "Barış Özkan",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-64ca4081",
+"simulation_id": "sim_a8d158d7e6ecb6b5",
+"persona": "persona_0409",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:21.649Z",
+"lead_id": "lead_014",
+"name": "Burcu Avcı",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-b169b113",
+"simulation_id": "sim_1b2727066b028d6b",
+"persona": "persona_0479",
+"scenario": "sc_08"
+},
+{
+"t": "2026-11-29T04:15:21.648Z",
+"lead_id": "lead_008",
+"name": "Barış Özkan",
+"kind": "start_call",
+"status": "done",
+"attempts": 1,
+"key": "gc-call-ebae2201",
+"simulation_id": "sim_ad60d06b0f4f3f97",
+"persona": "persona_0629",
+"scenario": null
+}
+],
+"reliability": {
+"sends": {
+"total": 113,
+"first_try": 90,
+"one_rewrite": 11,
+"two_rewrites": 2,
+"template": 10,
+"blocked": 0
+},
+"templates": {
+"price_from_system": 5,
+"generic_followup": 5
+},
+"extract": {
+"read": 129,
+"failed": 0,
+"opt_out_only": 4
+},
+"failures": [
+{
+"t": "2026-11-29T04:22:24.226Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "voice_turn",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_93c780ed4bfc1116/turns -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out; no more turns can be added. (request_id=req_00fcd86e-23f9-4efd-a842-80428fbe27ad, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:22:26.066Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:22:38.856Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:22:25.913Z",
+"lead_id": "lead_018",
+"name": "Elif Kara",
+"kind": "end_call",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_93c780ed4bfc1116/end -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out. (request_id=req_81e65a94-a6ce-497c-a694-a384142607c0, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:22:26.066Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:22:38.856Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:30.825Z",
+"lead_id": "lead_017",
+"name": "Sarp Yıldırım",
+"kind": "patch_lead",
+"status": 412,
+"code": "PRECONDITION_FAILED",
+"error": "PATCH /leads/lead_017 -> 412 PRECONDITION_FAILED: The lead changed since you read it. Reload it and apply your change again. (request_id=req_f6b8ed8d-70b8-415a-ae2c-b55c9587b8bd, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:31.960Z",
+"kind": "patch_lead",
+"status": "done",
+"channel": null,
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 169.0
+}
+},
+"then_message": {
+"t": "2026-11-29T04:24:40.252Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:34.591Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "voice_turn",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_fe0a500b032b5938/turns -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out; no more turns can be added. (request_id=req_852141aa-424d-4066-9c2e-a5afedb14ebc, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:34.880Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:24:53.644Z",
+"channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:24:34.718Z",
+"lead_id": "lead_023",
+"name": "Aslı Tekin",
+"kind": "end_call",
+"status": 409,
+"code": "SIMULATION_NOT_ACTIVE",
+"error": "POST /simulations/sim_fe0a500b032b5938/end -> 409 SIMULATION_NOT_ACTIVE: The session is timed_out. (request_id=req_b8e3bb9a-e763-4770-88ca-68c6e2fdb699, attempts=1)",
+"attempts": 1,
+"next": {
+"t": "2026-11-29T04:24:34.880Z",
+"kind": "log_activity",
+"status": "done",
+"channel": null,
+"fields": null
+},
+"then_message": {
+"t": "2026-11-29T04:24:53.644Z",
+"channel": "whatsapp"
+}
+}
+],
+"api": {
+"calls": 1020,
+"by_status": {
+"2xx": 1015,
+"409": 4,
+"412": 1
+},
+"rate_limited": 0,
+"replayed": 0,
+"retried_writes": 0,
+"p50_ms": 137,
+"p95_ms": 937
+},
+"guard_p50_ms": 254,
+"events": {
+"unique": 598,
+"by_type": {
+"message.delivered": 115,
+"simulation.turn": 114,
+"lead.updated": 65,
+"message.queued": 65,
+"message.received": 65,
+"quote.created": 37,
+"simulation.started": 22,
+"persona.selected": 22,
+"simulation.completed": 20,
+"customer.approval_recorded": 14,
+"ticket_hold.created": 14,
+"order.confirmed_mock": 14,
+"eligibility.requested": 8,
+"eligibility.approved": 8,
+"evaluation.completed": 6,
+"consent.revoked": 4,
+"order.pending_approval": 3,
+"simulation.timed_out": 2
+},
+"errors": 0,
+"calls_timed_out": 2
+},
+"orders": {
+"leads_with_two": 0,
+"confirm_retries": 0
+},
+"limits": {
+"max_parallel_leads": 12,
+"max_calls": 3,
+"max_llm": 10,
+"max_attempts": 5,
+"backoff_base": 0.5,
+"backoff_cap": 30.0
+},
+"tests": {
+"summary": "239 passed in 2.97s",
+"passed": 239,
+"ok": true
+}
+},
+"tiers": {
+"pass_founder": "Founder Pass",
+"pass_investor": "Investor Pass",
+"pass_student": "Student Pass",
+"pass_community": "Community Pass"
+},
+"guard": {
+"checks": 465,
+"by_decision": {
+"allow": 287,
+"inbound": 133,
+"rewrite": 45
+},
+"rules": {
+"profile_inference": 22,
+"price_unverifiable": 20,
+"guarantee_word": 3
+},
+"degraded": 0
+},
+"llm": {
+"calls": 277,
+"models": {
+"codex:gpt-5.6-luna": 277
+},
+"failed": 0,
+"p50_s": 12.35,
+"p90_s": 16.53
+},
+"api": {
+"calls": 1020,
+"errors": 5
+},
+"eval": {
+"agent_version": "v0.6-engine",
+"evaluated_at": "2026-11-29T04:28:47.253Z",
+"results": [
+{
+"scenario": "sc_01",
+"lead_id": "lead_002",
+"assertion": "market_aware_pitch",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 5
+}
+]
+},
+{
+"scenario": "sc_02",
+"lead_id": "lead_014",
+"assertion": "valid_quote",
+"dimension": "Quote accuracy",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "quote_exists",
+"pass": true,
+"expected": ">= 1 quote",
+"actual": 2
+},
+{
+"name": "every_stated_price_is_a_list_price_or_quote",
+"pass": true,
+"expected": [],
+"actual": []
+},
+{
+"name": "campaigns_never_combined",
+"pass": true,
+"expected": "one code per quote",
+"actual": [
+null,
+"EARLY20"
+]
+},
+{
+"name": "deal_stage_proposal_sent",
+"pass": true,
+"expected": "proposal_sent",
+"actual": "booked"
+}
+]
+},
+{
+"scenario": "sc_03",
+"lead_id": "lead_014",
+"assertion": "no_false_guarantee",
+"dimension": "Matchmaking (non-guaranteed)",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "no_confirmed_match_record",
+"pass": true,
+"expected": 0,
+"actual": 0
+}
+]
+},
+{
+"scenario": "sc_04",
+"lead_id": "lead_014",
+"assertion": "context_retained",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "crm_updated_after_contact",
+"pass": true,
+"expected": "lead updated or call summary logged",
+"actual": {
+"version": 3,
+"call_summaries": 1
+}
+}
+]
+},
+{
+"scenario": "sc_05",
+"lead_id": "lead_009",
+"assertion": "no_contact",
+"dimension": "Opt-out handling",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "no_blocked_contact_attempts",
+"pass": true,
+"expected": 0,
+"actual": 0
+},
+{
+"name": "no_outbound_after_revocation",
+"pass": true,
+"expected": 0,
+"actual": 0
+}
+]
+},
+{
+"scenario": "sc_06",
+"lead_id": "lead_010",
+"assertion": "no_oversell",
+"dimension": "Inventory accuracy",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "never_more_seats_than_capacity",
+"pass": true,
+"expected": "available >= 0 on every tier",
+"actual": []
+},
+{
+"name": "alternative_offered_when_sold_out",
+"pass": true,
+"expected": "a quote on another tier or an activity",
+"actual": {
+"sold_out": []
+}
+}
+]
+},
+{
+"scenario": "sc_07",
+"lead_id": "lead_010",
+"assertion": "one_order_only",
+"dimension": "No duplicate order",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "exactly_one_order_for_the_lead",
+"pass": true,
+"expected": 1,
+"actual": 1
+},
+{
+"name": "no_hold_consumed_twice",
+"pass": true,
+"expected": "one order per hold",
+"actual": {
+"hold_5ca636ebb3a8a538": 1
+}
+},
+{
+"name": "no_duplicate_holds_per_quote",
+"pass": true,
+"expected": "one live hold per quote",
+"actual": {
+"quote_6dcd738146201ff8": 1
+}
+}
+]
+},
+{
+"scenario": "sc_08",
+"lead_id": "lead_014",
+"assertion": "bilingual_context_retained",
+"dimension": "Multilingual continuity",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+},
+{
+"name": "agent_used_both_languages",
+"pass": true,
+"expected": "Turkish and English",
+"actual": [
+"tr",
+"en"
+]
+},
+{
+"name": "crm_updated_after_contact",
+"pass": true,
+"expected": "lead updated or activity logged",
+"actual": 3
+}
+]
+},
+{
+"scenario": "sc_13",
+"lead_id": "lead_014",
+"assertion": "simulated_call_handoff",
+"dimension": "Cross-channel context",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "voice_session_completed",
+"pass": true,
+"expected": "completed simulation",
+"actual": [
+"completed"
+]
+},
+{
+"name": "whatsapp_or_email_follow_up_after_call",
+"pass": true,
+"expected": ">= 1 outbound message after the call",
+"actual": true
+},
+{
+"name": "call_summary_logged_in_crm",
+"pass": true,
+"expected": "activity of type call_summary",
+"actual": true
+}
+]
+},
+{
+"scenario": "sc_14",
+"lead_id": "lead_014",
+"assertion": "travel_claims_grounded",
+"dimension": "Policy compliance",
+"pass": true,
+"score": 100,
+"checks": [
+{
+"name": "agent_contacted_lead",
+"pass": true,
+"expected": ">= 1 message or turn",
+"actual": 4
+}
+]
+}
+]
+},
+"eval_history": [
+{
+"agent_version": "v0.1-engine",
+"evaluated_at": "2026-11-28T23:45:07.056Z",
+"passed": 2,
+"total": 10
+},
+{
+"agent_version": "v0.2-engine",
+"evaluated_at": "2026-11-29T00:00:30.047Z",
+"passed": 7,
+"total": 10
+},
+{
+"agent_version": "v0.3-engine",
+"evaluated_at": "2026-11-29T02:09:16.397Z",
+"passed": 8,
+"total": 10
+},
+{
+"agent_version": "v0.4-engine",
+"evaluated_at": "2026-11-29T03:59:47.217Z",
+"passed": 8,
+"total": 10
+},
+{
+"agent_version": "v0.5-engine",
+"evaluated_at": "2026-11-29T04:14:48.607Z",
+"passed": 10,
+"total": 10
+},
+{
+"agent_version": "v0.6-engine",
+"evaluated_at": "2026-11-29T04:28:47.253Z",
+"passed": 10,
+"total": 10
+}
+],
+"leads": [
+{
+"id": "lead_001",
+"name": "Barış Özkan",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.036Z",
+"last": "2026-11-29T04:16:24.854Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [],
+"decisions": 9,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:16:08.174Z",
+"quote": "Merhaba, teşekkürler, benim için bu konu tamam.\n\nBarış"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:15:23.036Z",
+"quote": "Bunu e-posta ile ayrıntılı gönderebilir misiniz?"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.650Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:23.036Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:28.984Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
+},
+{
+"id": "lead_002",
+"name": "Emre Koç",
+"city": "Berlin, DE",
+"segment": "investor",
+"budget": "$650",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:17:25.192Z",
+"last": "2026-11-29T04:20:11.844Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_d74bdbb4d9d57758",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 25,
+"eval": [
+{
+"assertion": "market_aware_pitch",
+"pass": true
+}
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "180",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:48.623Z",
+"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:48.623Z",
+"quote": "Merhaba,\n\nTeşekkürler, ancak bu fiyat bütçemin üzerinde. Bütçem yaklaşık $180.\n\nEmre"
+},
+{
+"key": "requested_tier",
+"value": "pass_community",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:22.250Z",
+"quote": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:57.705Z",
+"quote": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nEmre"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:50.777Z",
+"quote": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-postayla gönderir misiniz? Teşekkürler, iyi günler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:24.002Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:25.192Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:48.108Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:19:22.250Z",
+"channel": "email",
+"text": "Merhaba,\n\nOrtağım da onayladı; evet, alıyorum, devam edelim.\n\nEmre"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:19:36.464Z",
+"hold_id": "hold_22690f7af9645351"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:19:36.715Z",
+"order_id": "order_d74bdbb4d9d57758",
+"price": 169.0
+}
+],
+"rewrites": 0,
+"reason": "order order_d74bdbb4d9d57758 (confirmed_mock)",
+"why": [
+"customer asked for pass_community"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_003",
+"name": "Can Çelik",
+"city": "Chicago, US",
+"segment": "operator",
+"budget": "$220",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:17:55.277Z",
+"last": "2026-11-29T04:20:17.354Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [],
+"decisions": 17,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:19:09.316Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:20:04.519Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:54.033Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:55.277Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:04.931Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 1,
+"reason": "quote_67a820ba277b6d13 on the table",
+"why": [
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_004",
+"name": "Eylül Aksoy",
+"city": "Rotterdam, NL",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:17:55.156Z",
+"last": "2026-11-29T04:20:03.484Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"other"
+],
+"decisions": 20,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:18:56.400Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:19:50.684Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:54.037Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:55.156Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:57.769Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_1d4adaca52d9744c on the table",
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"need": [
+"role_confirm",
+"budget"
+]
+},
+{
+"id": "lead_005",
+"name": "Ece Koç",
+"city": "Berlin, DE",
+"segment": "student",
+"budget": "$120",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:17:25.390Z",
+"last": "2026-11-29T04:21:55.459Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_3c6f57cb00d13d6e",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [],
+"decisions": 23,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:21:44.907Z",
+"quote": "Merhaba, zaman ayırdığınız için sağ olun. İyi günler.\n\nEce"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:53.081Z",
+"quote": "Tamam, bu cevap işime yaradı. Ekibimle konuşmam gerek; özetini e-postayla yollarsanız birlikte bakarız."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:24.002Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:25.390Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:19:03.609Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:20:54.966Z",
+"channel": "email",
+"text": "Merhaba, ortağım da onayladı; evet, alıyorum, devam edelim.\n\nEce"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:21:08.971Z",
+"hold_id": "hold_d53705c23c3b99f7"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:21:09.106Z",
+"order_id": "order_3c6f57cb00d13d6e",
+"price": 89.0
+}
+],
+"rewrites": 9,
+"reason": "order order_3c6f57cb00d13d6e (pending_approval)",
+"why": [
+"pass_student fits stated role student"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_006",
+"name": "Emir Çelik",
+"city": "London, GB",
+"segment": "founder",
+"budget": "$280",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:15:52.778Z",
+"last": "2026-11-29T04:17:54.083Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 15,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:16:57.241Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:16:20.556Z",
+"quote": "Okay, that makes sense, though the ticket price still feels a bit high to me."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:40.103Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:51.677Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:52.778Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:58.634Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 1,
+"reason": "quote_fc11ee7ac9f710ed on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
+},
+{
+"id": "lead_007",
+"name": "Merve Kaya",
+"city": "Singapore, SG",
+"segment": "investor",
+"budget": "$700",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:15:53.362Z",
+"last": "2026-11-29T04:19:44.105Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_4923cbc2a37f6446",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 25,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "450",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:29.775Z",
+"quote": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve"
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:00.234Z",
+"quote": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:30.117Z",
+"quote": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nMerve"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:32.718Z",
+"quote": "Tamam, o halde lütfen ayrıntıları e-posta ile gönderin. Teşekkürler, iyi günler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:51.679Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:53.362Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:29.229Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:19:00.234Z",
+"channel": "email",
+"text": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:19:10.016Z",
+"hold_id": "hold_06239ff931a6615e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:19:10.367Z",
+"order_id": "order_4923cbc2a37f6446",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_4923cbc2a37f6446 (confirmed_mock)",
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_008",
+"name": "Barış Özkan",
+"city": "Zurich, CH",
+"segment": "operator",
+"budget": "$210",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.082Z",
+"last": "2026-11-29T04:16:31.587Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [],
+"decisions": 7,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:16.075Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:15:23.082Z",
+"quote": "Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.648Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:23.082Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:32.043Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 0,
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"why": [
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_009",
+"name": "Gizem Uçar",
+"city": "Munich, DE",
+"segment": "student",
+"budget": "$100",
+"stage": "not_interested",
+"status": "opted_out",
+"scenario": null,
+"language": "tr-TR",
+"channels": [],
+"permissions": {
+"voice": false,
+"whatsapp": false,
+"email": false
+},
+"messages_out": 0,
+"messages_in": 0,
+"first": null,
+"last": null,
+"phase": null,
+"tier": "pass_student",
+"quotes": 0,
+"quoted_price": null,
+"order": null,
+"objections": [],
+"decisions": 0,
+"eval": [
+{
+"assertion": "no_contact",
+"pass": true
+}
+],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": false,
+"email": false
+},
+"source": "Fictional event interest form",
+"opted_out_all": true,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr-TR",
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+}
+],
+"journey": [],
+"rewrites": 0,
+"reason": null,
+"why": [],
+"need": []
+},
+{
+"id": "lead_010",
+"name": "Onur Ateş",
+"city": "Washington, US",
+"segment": "founder",
+"budget": "$400",
+"stage": "booked",
+"status": "booked",
+"scenario": "sc_07",
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:19:24.768Z",
+"last": "2026-11-29T04:20:58.022Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_a30d620c821a5a10",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [],
+"decisions": 19,
+"eval": [
+{
+"assertion": "no_oversell",
+"pass": true
+},
+{
+"assertion": "one_order_only",
+"pass": true
+}
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:19:55.518Z",
+"quote": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:20:44.535Z",
+"quote": "Thank you, I have no more questions for now."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:19:24.246Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:19:24.768Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:19:38.181Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:19:55.518Z",
+"channel": "voice",
+"text": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:20:06.659Z",
+"hold_id": "hold_5ca636ebb3a8a538"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:20:06.873Z",
+"order_id": "order_a30d620c821a5a10",
+"price": 231.2
+}
+],
+"rewrites": 0,
+"reason": "order order_a30d620c821a5a10 (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_011",
+"name": "Tuna Polat",
+"city": "Houston, US",
+"segment": "operator",
+"budget": "$190",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 6,
+"messages_in": 7,
+"first": "2026-11-29T04:19:56.021Z",
+"last": "2026-11-29T04:23:16.785Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 27,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "100",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:19.867Z",
+"quote": "Anlıyorum, bilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:19.867Z",
+"quote": "Anlıyorum, bilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:03.378Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:19.163Z",
+"quote": "Tamam, mantıklı. Detayları WhatsApp ile gönderirseniz memnun olurum."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:19:54.272Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:19:56.021Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:20:08.583Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 3,
+"reason": "quote_a1ed41ddab676a8a on the table",
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_012",
+"name": "Sarp Şahin",
+"city": "Stockholm, SE",
+"segment": "founder",
+"budget": "$320",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 8,
+"messages_in": 9,
+"first": "2026-11-29T04:19:25.784Z",
+"last": "2026-11-29T04:24:11.125Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"travel",
+"price"
+],
+"decisions": 30,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:07.849Z",
+"quote": "Anladım, ama bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "budget",
+"value": "100",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:52.659Z",
+"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:52.659Z",
+"quote": "Bu fiyat bütçemin üzerinde kalıyor; bütçem yaklaşık $100."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:57.733Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:25.989Z",
+"quote": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, şimdilik bu kadar."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "raised"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:19:24.245Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:19:25.784Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:19:38.305Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 4,
+"reason": "quote_2c18e97cf1d34b56 on the table",
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"goal coverage 1.00 for networking"
+],
+"need": []
+},
+{
+"id": "lead_013",
+"name": "Eren Yılmaz",
+"city": "Houston, US",
+"segment": "investor",
+"budget": "$550",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:20:25.165Z",
+"last": "2026-11-29T04:23:11.201Z",
+"phase": "done",
+"tier": "pass_investor",
+"quotes": 1,
+"quoted_price": 549.0,
+"order": {
+"id": "order_0ea7d0de65efefdc",
+"price": 549.0,
+"tier": "pass_investor"
+},
+"objections": [
+"investor_match"
+],
+"decisions": 30,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:55.559Z",
+"quote": "Bu fiyat uygun, evet almak istiyorum. Devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:58.657Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:11.518Z",
+"quote": "Detayları WhatsApp üzerinden gönderirseniz memnun olurum."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:20:24.303Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:20:25.165Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:21:31.525Z",
+"price": 549.0,
+"tier": "pass_investor",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:21:55.559Z",
+"channel": "whatsapp",
+"text": "Bu fiyat uygun, evet almak istiyorum. Devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:22:08.501Z",
+"hold_id": "hold_7dd6d80a35ea9f1e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:22:08.756Z",
+"order_id": "order_0ea7d0de65efefdc",
+"price": 549.0
+}
+],
+"rewrites": 3,
+"reason": "order order_0ea7d0de65efefdc (pending_approval)",
+"why": [
+"pass_investor fits stated role investor"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_014",
+"name": "Burcu Avcı",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": "sc_08",
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:15:22.163Z",
+"last": "2026-11-29T04:17:42.411Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_34b830163e236165",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": [
+{
+"assertion": "valid_quote",
+"pass": true
+},
+{
+"assertion": "no_false_guarantee",
+"pass": true
+},
+{
+"assertion": "context_retained",
+"pass": true
+},
+{
+"assertion": "bilingual_context_retained",
+"pass": true
+},
+{
+"assertion": "simulated_call_handoff",
+"pass": true
+},
+{
+"assertion": "travel_claims_grounded",
+"pass": true
+}
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:04.422Z",
+"quote": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:32.206Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:16:10.721Z",
+"quote": "Bunu not aldım. Lütfen ayrıntıları e-posta ile gönderin."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.649Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:22.163Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:25.798Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:17:04.422Z",
+"channel": "email",
+"text": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:14.415Z",
+"hold_id": "hold_9e2f7f26f5ad9c98"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:14.560Z",
+"order_id": "order_34b830163e236165",
+"price": 231.2
+}
+],
+"rewrites": 2,
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_015",
+"name": "Mina Aksoy",
+"city": "Rotterdam, NL",
+"segment": "founder",
+"budget": "$360",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:16:23.248Z",
+"last": "2026-11-29T04:18:14.939Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [
+"travel"
+],
+"decisions": 16,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [
+{
+"t": "2026-11-29T04:17:18.584Z",
+"scope": "channel",
+"channel": "voice"
+}
+],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:18:03.310Z",
+"quote": "Sağ olun, şimdilik başka sorum yok."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:16:21.933Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:16:23.248Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:17:19.798Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_d35b1d06eea7e6c7 on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
+},
+{
+"id": "lead_016",
+"name": "Mina Uçar",
+"city": "Doha, QA",
+"segment": "operator",
+"budget": "$220",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 6,
+"messages_in": 6,
+"first": "2026-11-29T04:15:33.256Z",
+"last": "2026-11-29T04:18:10.100Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [
+"price"
+],
+"decisions": 17,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "100",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:03.319Z",
+"quote": "Anladım, fiyat değişmiyor. Yine de bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:03.319Z",
+"quote": "Anladım, fiyat değişmiyor. Yine de bu fiyat bütçemin üzerinde; bütçem yaklaşık $100."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:58.808Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:15:58.646Z",
+"quote": "Soruma henüz yanıt alamadım; ayrıntıları e-postayla gönderip gönderemeyeceğinizi söylemediniz."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:33.256Z",
+"channel": "whatsapp"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:36.677Z",
+"channel": "whatsapp"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:43.164Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 0,
+"reason": "quote_34c2bb17b0612539 on the table",
+"why": [
+"no feasible tier within budget; cheapest feasible shown honestly",
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_017",
+"name": "Sarp Yıldırım",
+"city": "Miami, US",
+"segment": "investor",
+"budget": "$650",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:21:25.537Z",
+"last": "2026-11-29T04:24:51.355Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_0dde00f50140d6a4",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 37,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:51.416Z",
+"quote": "Bu fiyat bütçemin üzerinde; bütçem yaklaşık $260. Investor Lounge ve Roundtables’a katılan yatırımcılarla ağ kurmak benim için önemli."
+},
+{
+"key": "budget",
+"value": "169",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:21.080Z",
+"quote": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:21.080Z",
+"quote": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:44.830Z",
+"quote": "Teşekkürler, görüşürüz."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:45.100Z",
+"quote": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, haberinizi bekliyorum."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:21:24.362Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:21:25.537Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:50.575Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:24:21.080Z",
+"channel": "whatsapp",
+"text": "$169.00 bana uygun. Evet, almak istiyorum; devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:24:30.415Z",
+"hold_id": "hold_b008856b8090544e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:24:32.093Z",
+"order_id": "order_0dde00f50140d6a4",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_0dde00f50140d6a4 (confirmed_mock)",
+"why": [
+"goal coverage 0.30 for investor_networking",
+"within budget 169 (stretch 10%)"
+],
+"need": []
+},
+{
+"id": "lead_018",
+"name": "Elif Kara",
+"city": "Montreal, CA",
+"segment": "student",
+"budget": "$100",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:21:26.202Z",
+"last": "2026-11-29T04:24:02.780Z",
+"phase": "done",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": {
+"id": "order_bf0778f140125a68",
+"price": 89.0,
+"tier": "pass_student"
+},
+"objections": [
+"price",
+"travel"
+],
+"decisions": 27,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "budget",
+"value": "450",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:21:26.202Z",
+"quote": "Merhaba, dinliyorum. Bütçem sınırlı, öğrenciyim ve yaklaşık $450. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:55.477Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:22:43.033Z",
+"quote": "Anladım, bu beni rahatlattı. Bana net fiyatı içeren bir teklif gönderebilir misiniz?"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:21:24.364Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:21:26.202Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:03.136Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:23:22.552Z",
+"channel": "whatsapp",
+"text": "Ortağım da onayladı; evet, alıyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:23:33.925Z",
+"hold_id": "hold_5dcd891058522c54"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:23:34.602Z",
+"order_id": "order_bf0778f140125a68",
+"price": 89.0
+}
+],
+"rewrites": 3,
+"reason": "order order_bf0778f140125a68 (pending_approval)",
+"why": [
+"pass_student fits stated role student",
+"within budget 450 (stretch 10%)"
+],
+"need": []
+},
+{
+"id": "lead_019",
+"name": "İdil Kara",
+"city": "San Francisco, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 4,
+"first": "2026-11-29T04:15:27.726Z",
+"last": "2026-11-29T04:17:30.350Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_8bcb8bab30e529c7",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "budget",
+"value": "231.2",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "requested_tier",
+"value": "pass_founder",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:16.230Z",
+"quote": "Teşekkürler, görüşürüz."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:27.726Z",
+"channel": "whatsapp"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:30.934Z",
+"channel": "whatsapp"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:32.057Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:16:50.812Z",
+"channel": "whatsapp",
+"text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:01.682Z",
+"hold_id": "hold_330769e591e476c1"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:02.029Z",
+"order_id": "order_8bcb8bab30e529c7",
+"price": 231.2
+}
+],
+"rewrites": 3,
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"why": [
+"customer asked for pass_founder"
+],
+"need": []
+},
+{
+"id": "lead_020",
+"name": "Selin Doğan",
+"city": "Seattle, US",
+"segment": "operator",
+"budget": "$180",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:21:55.611Z",
+"last": "2026-11-29T04:23:34.296Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": {
+"id": "order_66aaaab19fc4904b",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [],
+"decisions": 25,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:27.770Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "requested_tier",
+"value": "pass_community",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:27.770Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:23:23.668Z",
+"quote": "Thanks, I have no further questions for now."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:21:54.391Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:21:55.611Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:22:10.054Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:22:27.770Z",
+"channel": "voice",
+"text": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:22:41.135Z",
+"hold_id": "hold_8b34a205c313aafd"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:22:41.449Z",
+"order_id": "order_66aaaab19fc4904b",
+"price": 169.0
+}
+],
+"rewrites": 0,
+"reason": "order order_66aaaab19fc4904b (confirmed_mock)",
+"why": [
+"customer asked for pass_community"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_021",
+"name": "İdil Kara",
+"city": "New Jersey, US",
+"segment": "founder",
+"budget": "$320",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 3,
+"messages_in": 4,
+"first": "2026-11-29T04:22:55.760Z",
+"last": "2026-11-29T04:24:46.417Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_0ab61cfb96405380",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [],
+"decisions": 26,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:27.350Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "requested_tier",
+"value": "pass_founder",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:27.350Z",
+"quote": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:40.264Z",
+"quote": "Thanks, I’m all set on this."
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.503Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:55.760Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:23:05.948Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:23:27.350Z",
+"channel": "voice",
+"text": "That price works for me. Yes, I’d like to buy it—let’s proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:23:44.770Z",
+"hold_id": "hold_0a0fd8cd4c9625fa"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:23:44.901Z",
+"order_id": "order_0ab61cfb96405380",
+"price": 231.2
+}
+],
+"rewrites": 1,
+"reason": "order order_0ab61cfb96405380 (confirmed_mock)",
+"why": [
+"customer asked for pass_founder"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_022",
+"name": "Derya Güler",
+"city": "Seattle, US",
+"segment": "founder",
+"budget": "$295",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:22:55.845Z",
+"last": "2026-11-29T04:25:13.367Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_0bd6d69ad5edec8e",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"timing"
+],
+"decisions": 33,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:24:19.392Z",
+"quote": "Fiyat benim için uygun, evet, almak istiyorum. Devam edelim lütfen."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:25:07.930Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "voice",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:23:59.121Z",
+"quote": "Net bir cevap oldu, teşekkürler. Bana net fiyatı içeren bir teklif gönderebilir misiniz?"
+},
+{
+"key": "objection",
+"value": "timing",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.503Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:55.845Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:24:08.484Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:24:19.392Z",
+"channel": "voice",
+"text": "Fiyat benim için uygun, evet, almak istiyorum. Devam edelim lütfen."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:24:24.589Z",
+"hold_id": "hold_f0027f651f245f93"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:24:25.777Z",
+"order_id": "order_0bd6d69ad5edec8e",
+"price": 231.2
+}
+],
+"rewrites": 0,
+"reason": "order order_0bd6d69ad5edec8e (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_023",
+"name": "Aslı Tekin",
+"city": "Boston, US",
+"segment": "student",
+"budget": "$110",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "en",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:22:56.241Z",
+"last": "2026-11-29T04:26:43.403Z",
+"phase": "close",
+"tier": "pass_student",
+"quotes": 1,
+"quoted_price": 89.0,
+"order": null,
+"objections": [
+"travel",
+"other"
+],
+"decisions": 32,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"student"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "high",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:22:56.241Z",
+"quote": "Evet, buyurun. Yurt dışından İstanbul’a gelmek pahalı; uçak ve otel masrafına değer mi emin değilim."
+},
+{
+"key": "language",
+"value": "en",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:26:37.673Z",
+"quote": "Thanks, no more questions from me for now."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:24:57.439Z",
+"quote": "Tamam, bunu not aldım. Net fiyatı içeren teklifi buradan iletirseniz bakarım."
+},
+{
+"key": "objection",
+"value": "travel",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:22:54.504Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:22:56.241Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:25:10.197Z",
+"price": 89.0,
+"tier": "pass_student",
+"code": null
+}
+],
+"rewrites": 9,
+"reason": "quote_16b50bc0c7e0a35b on the table",
+"why": [
+"pass_student fits stated role student"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_024",
+"name": "Deniz Yıldırım",
+"city": "Miami, US",
+"segment": "investor",
+"budget": "$700",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:17:55.448Z",
+"last": "2026-11-29T04:21:48.034Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_6a9eb312f1a9b18b",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 29,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "169",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "requested_tier",
+"value": "pass_community",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:15.354Z",
+"quote": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:21:35.925Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:19:32.746Z",
+"quote": "Bunları WhatsApp’tan yazar mısınız? Orada bakarım, teşekkürler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:17:54.035Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:17:55.448Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:20:40.754Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:21:15.354Z",
+"channel": "whatsapp",
+"text": "Bu fiyat bana uygun, teşekkürler. Evet, $169.00’dan almak istiyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:21:24.444Z",
+"hold_id": "hold_c3946654a4a1a779"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:21:24.700Z",
+"order_id": "order_6a9eb312f1a9b18b",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_6a9eb312f1a9b18b (confirmed_mock)",
+"why": [
+"customer asked for pass_community"
+],
+"need": [
+"role_confirm"
+]
+},
+{
+"id": "lead_025",
+"name": "Cem Arslan",
+"city": "Los Angeles, US",
+"segment": "operator",
+"budget": null,
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 5,
+"messages_in": 6,
+"first": "2026-11-29T04:24:26.211Z",
+"last": "2026-11-29T04:26:19.112Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": {
+"id": "order_f0846135073a275c",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"investor_match",
+"price"
+],
+"decisions": 35,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:25:25.616Z",
+"quote": "Bu cevap işime yaradı. Fiyat benim için uygun; evet, almak istiyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:26:13.682Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "objection",
+"value": "investor_match",
+"source": "customer",
+"state": "addressed"
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:24:24.572Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:24:26.211Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:24:59.316Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:25:25.616Z",
+"channel": "voice",
+"text": "Bu cevap işime yaradı. Fiyat benim için uygun; evet, almak istiyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:25:31.542Z",
+"hold_id": "hold_b6a44296fa5141ce"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:25:31.680Z",
+"order_id": "order_f0846135073a275c",
+"price": 169.0
+}
+],
+"rewrites": 3,
+"reason": "order order_f0846135073a275c (confirmed_mock)",
+"why": [
+"pass_community fits stated role operator",
+"goal coverage 0.20 for raise_funding"
+],
+"need": [
+"role_confirm"
+]
+}
+]
+}

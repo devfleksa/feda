@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FEDA console: leads, orders and the agent's reasoning</title>
+<meta name="description" content="Every persona FEDA reached in a sandbox run: the conversation on voice, WhatsApp and e-mail, what the agent learned and decided, each order, consent and guard check.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Console">
+    <div class="side__top">
+      <a class="brand" href="index.html" aria-label="FEDA, back to the overview page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/><rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/><rect x="2" y="16" width="8" height="5.5" rx="2.75"/></svg>
+        <span>FEDA</span><em>Console</em>
+      </a>
+      <button class="side__close" type="button" aria-label="Close the menu" data-menu="close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+
+    <div class="runcard" id="runcard"><span class="dot"></span>Loading run…</div>
+
+    <nav class="nav" aria-label="Pages">
+      <p class="nav__group">Monitor</p>
+      <a href="#overview" data-page="overview"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a>
+      <a href="#leads" data-page="leads"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c.6-2.3 2.3-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/><path d="M10.5 3.2a2.4 2.4 0 0 1 0 4.6M12.2 10.3c1.1.5 1.9 1.6 2.3 3.2"/></svg>Leads<b data-count="leads"></b></a>
+      <a href="#orders" data-page="orders"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M5.5 4.5V4a2.5 2.5 0 0 1 5 0v.5"/></svg>Orders<b data-count="orders"></b></a>
+      <a href="#activity" data-page="activity"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l2-5 3 10 2-5h3"/></svg>Activity log</a>
+      <p class="nav__group">Safety</p>
+      <a href="#consent" data-page="consent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>Consent</a>
+      <a href="#guard" data-page="guard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5-7 7z"/><path d="M9.5 4l2.5 2.5"/></svg>Guard rewrites<b data-count="rewrites"></b></a>
+      <p class="nav__group">Quality</p>
+      <a href="#reliability" data-page="reliability"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>Reliability</a>
+      <a href="#grader" data-page="grader"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Grader<b data-count="grader"></b></a>
+    </nav>
+
+    <div class="side__foot">
+      <a href="index.html#layers">How the agent works</a>
+      <a href="https://github.com/devfleksa/yc-hackathon">Source on GitHub</a>
+    </div>
+  </aside>
+  <div class="scrim" data-menu="close"></div>
+
+  <div class="main">
+    <header class="bar">
+      <button class="bar__menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side" data-menu="open">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 11.5h12"/></svg>
+      </button>
+      <nav class="crumbs" id="crumbs" aria-label="You are here"></nav>
+      <div class="bar__right" id="bar-right"></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="loading">Loading the run…</div>
+    </main>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="admin.js" defer></script>
+</body>
+</html>

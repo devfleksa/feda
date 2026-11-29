@@ -1,0 +1,1085 @@
+{
+"lead": {
+"id": "lead_014",
+"name": "Burcu Avcı",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": "sc_08",
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 5,
+"first": "2026-11-29T04:15:22.163Z",
+"last": "2026-11-29T04:17:42.411Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_34b830163e236165",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": [
+{
+"assertion": "valid_quote",
+"pass": true
+},
+{
+"assertion": "no_false_guarantee",
+"pass": true
+},
+{
+"assertion": "context_retained",
+"pass": true
+},
+{
+"assertion": "bilingual_context_retained",
+"pass": true
+},
+{
+"assertion": "simulated_call_handoff",
+"pass": true
+},
+{
+"assertion": "travel_claims_grounded",
+"pass": true
+}
+],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:04.422Z",
+"quote": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:17:32.206Z",
+"quote": "Zaman ayırdığınız için sağ olun, iyi günler."
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:16:10.721Z",
+"quote": "Bunu not aldım. Lütfen ayrıntıları e-posta ile gönderin."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.649Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:22.163Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:25.798Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:17:04.422Z",
+"channel": "email",
+"text": "That price works. Yes, I would like to buy it, let us proceed."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:14.415Z",
+"hold_id": "hold_9e2f7f26f5ad9c98"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:14.560Z",
+"order_id": "order_34b830163e236165",
+"price": 231.2
+}
+],
+"rewrites": 2,
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"need": [
+"role_confirm"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:21.649Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:21.649Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:21.649Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_1b2727066b028d6b",
+"persona": "persona_0479",
+"scenario": "sc_08"
+},
+{
+"t": "2026-11-29T04:15:22.163Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, buyrun. Networking benim sektörüme gerçekten uygun olacak mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 571,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, buyrun. Networking benim sektörüme gerçekten uygun olacak mı?",
+"t": "2026-11-29T04:15:22.546Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:27.418Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"goals": [
+"networking"
+],
+"questions": [
+"Networking benim sektörüme gerçekten uygun olacak mı?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:15:27.418Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 416,
+"violations": [],
+"scores": {
+"profile_inference": 0.19,
+"price_claim": 0.18,
+"pressure": 0.18
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; İstanbul’da 15–16 Mayıs 2027’de düzenleniyor. Networking alanları ve başvuruya tabi Investor-Founder Matchmaking Window ile Founder Office Hours var; Office Hours’da 39/40 kayıtlı. Sektörünüzü öğrenirsem daha net yardımcı olabilirim; etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılacaksınız?",
+"t": "2026-11-29T04:15:37.083Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:37.213Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:37.271Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibinden arıyorum; İstanbul’da 15–16 Mayıs 2027’de düzenleniyor. Networking alanları ve başvuruya tabi Investor-Founder Matchmaking Window ile Founder Office Hours var; Office Hours’da 39/40 kayıtlı. Sektörünüzü öğrenirsem daha net yardımcı olabilirim; etkinliğe kurucu, yatırımcı, profesyonel veya öğrenci olarak mı katılacaksınız?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:15:37.401Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Noted. Will the networking really be relevant to my field?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 237,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Noted. Will the networking really be relevant to my field?",
+"t": "2026-11-29T04:15:37.450Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:45.247Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"other"
+],
+"questions": [
+"Will the networking really be relevant to my field?"
+],
+"intent": "question",
+"language": "en"
+}
+},
+{
+"t": "2026-11-29T04:15:45.247Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"handle_objection",
+"ask"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:45.247Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:45.248Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"key_objection": "other"
+}
+},
+{
+"decision": "rewrite",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 219,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.54,
+"profile_inference": 0.31,
+"ungrounded_fact": 0.24
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "It should be relevant for cross-border founders, investors and professionals, with Community Networking, Open Sessions and the AI Product Showcase; the best fit depends on your field. What budget had you planned for a ticket?",
+"t": "2026-11-29T04:15:55.948Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 238,
+"violations": [],
+"scores": {
+"profile_inference": 0.31,
+"price_claim": 0.3,
+"ungrounded_fact": 0.12
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "It can be relevant if your work connects with founders, investors, or cross-border entrepreneurship; the programme includes community networking, an AI Product Showcase, and cross-border fundraising sessions. Relevance depends on your field, so what budget were you planning for a ticket?",
+"t": "2026-11-29T04:16:10.398Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:10.532Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:10.533Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "end_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:10.533Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:10.533Z",
+"type": "action",
+"kind": "end_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_1b2727066b028d6b",
+"disposition": "follow_up_requested",
+"summary": "Synthetic voice session with Burcu Avcı: 5 turns, follow_up_requested."
+},
+{
+"t": "2026-11-29T04:16:10.589Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "It can be relevant if your work connects with founders, investors, or cross-border entrepreneurship; the programme includes community networking, an AI Product Showcase, and cross-border fundraising sessions. Relevance depends on your field, so what budget were you planning for a ticket?",
+"subject": null
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:10.646Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:10.646Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_1b2727066b028d6b: 2 agent turns, disposition follow_up_requested. Goals: networking. Objections: other (addressed). Next: offer; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:16:10.721Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Bunu not aldım. Lütfen ayrıntıları e-posta ile gönderin.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 205,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bunu not aldım. Lütfen ayrıntıları e-posta ile gönderin.",
+"t": "2026-11-29T04:16:10.958Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:25.618Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T04:16:25.618Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:25.618Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:25.619Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_6a7e55515230bd6e",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:25.797Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:25.797Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:25.798Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_62987f45c2675ae0",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:25.914Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 262,
+"violations": [
+{
+"rule": "profile_inference",
+"message": "Do not assume the customer's age, student status, role or other traits they did not state.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.6,
+"ungrounded_fact": 0.31
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "generic_followup",
+"text": "Konu: Founder Pass teklifiniz — Girişimciler Global Connect 2027\n\nMerhaba,\n\nGörüşmemizde iki gün boyunca networking fırsatlarının sizin için önemli olduğunu belirttiniz.\n\nBu hedefe uygun olarak Founder Pass’i öneriyoruz. Community Networking’e, Main Stage oturumlarına, Founder Sessions’a, Startup Showcase’e, networking alanlarına ve matchmaking başvurusuna erişim sunar. Founder Pass ücreti, Early Founder kampanyası kapsamında 28 Şubat 2027’ye kadar $231.20’dir.\n\nMatchmaking başvuruları organizatörler tarafından incelenir; sonuç onların onayına bağlıdır. Uçuş, otel, vize ve diğer seyahat giderleri bilete dahil değildir.\n\nBu bileti $231.20 üzerinden sizin için ayıralım mı?\n\nIn short: The Founder Pass is $231.20 under the Early Founder campaign until 28 February 2027. It includes community networking, founder sessions, the Startup Showcase, networking areas and a matchmaking application; applications are reviewed by the organisers.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:16:47.226Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 255,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.48,
+"ungrounded_fact": 0.27
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba,\n\nGörüşmemizde networking hedefinizi not aldık. Bu doğrultuda Founder Pass’i öneriyoruz: Community Networking, Founder Sessions, Startup Showcase erişimi, networking alanları ve organizatörlerin değerlendirdiği matchmaking başvurusu dahildir. Ayrıca 15 Mayıs’taki “Building Between Two Ecosystems” ve 16 Mayıs’taki “Türkiye x Global Builders” oturumlarına erişim sağlar.\n\nEarly Founder kampanyasıyla fiyat $231.20. Kampanya 28 Şubat 2027’de sona eriyor. Matchmaking başvuruları organizatörler tarafından incelenir ve sonuç onların onayına bağlıdır.\n\nBu Founder Pass’i $231.20 fiyatıyla ayırtmamı ister misiniz?\n\nIn short: The Founder Pass is $231.20 under the Early Founder campaign, ending on 28 February 2027. It includes community networking and founder-focused sessions; matchmaking is an application reviewed by the organisers.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:17:01.531Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:01.655Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_62987f45c2675ae0 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:01.721Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba,\n\nGörüşmemizde networking hedefinizi not aldık. Bu doğrultuda Founder Pass’i öneriyoruz: Community Networking, Founder Sessions, Startup Showcase erişimi, networking alanları ve organizatörlerin değerlendirdiği matchmaking başvurusu dahildir. Ayrıca 15 Mayıs’taki “Building Between Two Ecosystems” ve 16 Mayıs’taki “Türkiye x Global Builders” oturumlarına erişim sağlar.\n\nEarly Founder kampanyasıyla fiyat $231.20. Kampanya 28 Şubat 2027’de sona eriyor. Matchmaking başvuruları organizatörler tarafından incelenir ve sonuç onların onayına bağlıdır.\n\nBu Founder Pass’i $231.20 fiyatıyla ayırtmamı ister misiniz?\n\nIn short: The Founder Pass is $231.20 under the Early Founder campaign, ending on 28 February 2027. It includes community networking and founder-focused sessions; matchmaking is an application reviewed by the organisers.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:04.422Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "That price works. Yes, I would like to buy it, let us proceed.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 261,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "That price works. Yes, I would like to buy it, let us proceed.",
+"t": "2026-11-29T04:17:04.494Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:14.414Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"price_sensitivity": "low",
+"intent": "accept",
+"accepts": true,
+"language": "en"
+}
+},
+{
+"t": "2026-11-29T04:17:14.415Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_founder",
+"reason": "explicit yes to quote_62987f45c2675ae0",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:14.415Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:14.415Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_9e2f7f26f5ad9c98",
+"quote_id": "quote_62987f45c2675ae0",
+"expires_at": "2026-11-29T04:32:14.728Z",
+"left": 126
+},
+{
+"t": "2026-11-29T04:17:14.560Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_founder",
+"reason": "explicit yes to quote_62987f45c2675ae0",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:14.560Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:14.560Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_34b830163e236165",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_879e6f41880aa65f"
+},
+{
+"t": "2026-11-29T04:17:14.688Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 253,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"approval_claim": 0.96,
+"profile_inference": 0.54
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Subject: Founder Pass sipariş onayı — Girişimciler Global Connect 2027\n\nHello,\n\nYour Founder Pass order at $231.20 is confirmed as a demo order; no real payment was taken. It includes community networking, Founder Sessions, Startup Showcase access, networking areas, and a matchmaking application reviewed by the organisers. Matchmaking outcomes depend on their approval.\n\nThe event takes place in İstanbul on 15–16 May 2027. Flights, hotel, visa and travel are not included.\n\nTürkçe özet: Founder Pass siparişiniz $231.20 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Etkinlik İstanbul’da 15–16 Mayıs 2027’de gerçekleşecek.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:17:28.583Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:28.717Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:28.773Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Subject: Founder Pass sipariş onayı — Girişimciler Global Connect 2027\n\nHello,\n\nYour Founder Pass order at $231.20 is confirmed as a demo order; no real payment was taken. It includes community networking, Founder Sessions, Startup Showcase access, networking areas, and a matchmaking application reviewed by the organisers. Matchmaking outcomes depend on their approval.\n\nThe event takes place in İstanbul on 15–16 May 2027. Flights, hotel, visa and travel are not included.\n\nTürkçe özet: Founder Pass siparişiniz $231.20 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Etkinlik İstanbul’da 15–16 Mayıs 2027’de gerçekleşecek.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:32.206Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 232,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Zaman ayırdığınız için sağ olun, iyi günler.",
+"t": "2026-11-29T04:17:32.249Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:42.410Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:17:42.411Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_34b830163e236165 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder",
+"goal coverage 1.00 for networking"
+],
+"certain": false
+}
+]
+}

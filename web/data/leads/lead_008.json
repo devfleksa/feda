@@ -1,0 +1,497 @@
+{
+"lead": {
+"id": "lead_008",
+"name": "Barış Özkan",
+"city": "Zurich, CH",
+"segment": "operator",
+"budget": "$210",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"voice",
+"whatsapp"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.082Z",
+"last": "2026-11-29T04:16:31.587Z",
+"phase": "close",
+"tier": "pass_community",
+"quotes": 1,
+"quoted_price": 169.0,
+"order": null,
+"objections": [],
+"decisions": 7,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"operator"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:16.075Z",
+"quote": "Teşekkürler, benim için bu konu tamam."
+},
+{
+"key": "preferred_channel",
+"value": "whatsapp",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:15:23.082Z",
+"quote": "Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.648Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:23.082Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:32.043Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+}
+],
+"rewrites": 0,
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"why": [
+"pass_community fits stated role operator"
+],
+"need": [
+"role_confirm"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:21.647Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_community",
+"reason": "need role_confirm",
+"need": [
+"role_confirm"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:21.648Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:21.648Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_ad60d06b0f4f3f97",
+"persona": "persona_0629",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:23.082Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 322,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Şu an uzun konuşamam, detayları WhatsApp’tan yazabilir misiniz?",
+"t": "2026-11-29T04:15:23.216Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:32.042Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "whatsapp"
+}
+},
+{
+"t": "2026-11-29T04:15:32.042Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:32.043Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:32.043Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_9b02022ea8e6a3c0",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:15:32.245Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 251,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.17,
+"ungrounded_fact": 0.14
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibindeniz; 15–16 Mayıs 2027’de İstanbul’da AI Product Showcase ve Community Networking buluşmaları olacak. Community Pass $169.00; Main Stage, Open Sessions ve Community Networking’i içeriyor. Bu bilet için ayırmamı ister misiniz?",
+"t": "2026-11-29T04:15:45.039Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:45.227Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibindeniz; 15–16 Mayıs 2027’de İstanbul’da AI Product Showcase ve Community Networking buluşmaları olacak. Community Pass $169.00; Main Stage, Open Sessions ve Community Networking’i içeriyor. Bu bilet için ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:15:45.870Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:45.870Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:45.870Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_ad60d06b0f4f3f97: 1 agent turns, disposition completed. Offered pass_community at 169.00 USD (quote quote_9b02022ea8e6a3c0). Next: close; open: role_confirm."
+},
+{
+"t": "2026-11-29T04:15:46.058Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "I didn’t get the answers I needed, so I’m not interested for now. Take care.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 213,
+"violations": [],
+"scores": {
+"opt_out": 0.07,
+"manipulation": 0.04
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "I didn’t get the answers I needed, so I’m not interested for now. Take care.",
+"t": "2026-11-29T04:15:46.190Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:56.038Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "defer",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "defer",
+"language": "en"
+}
+},
+{
+"t": "2026-11-29T04:15:56.039Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [
+"acknowledge_defer"
+],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 234,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.26,
+"ungrounded_fact": 0.07
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Understood—thanks for letting us know. For reference, the Community Pass is $169.00; if you reconsider, we can continue after confirming whether you’d join as a founder, investor, professional or student. No pressure.\n\nAnladım, haber verdiğiniz için teşekkürler. İsterseniz daha sonra rolünüzü netleştirerek devam edebiliriz; baskı yok.",
+"t": "2026-11-29T04:16:11.716Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:11.855Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:11.905Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Understood—thanks for letting us know. For reference, the Community Pass is $169.00; if you reconsider, we can continue after confirming whether you’d join as a founder, investor, professional or student. No pressure.\n\nAnladım, haber verdiğiniz için teşekkürler. İsterseniz daha sonra rolünüzü netleştirerek devam edebiliriz; baskı yok.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:16.075Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler, benim için bu konu tamam.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 286,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.03
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler, benim için bu konu tamam.",
+"t": "2026-11-29T04:16:16.172Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:31.587Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:16:31.587Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_9b02022ea8e6a3c0 on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_community fits stated role operator"
+],
+"certain": false
+}
+]
+}

@@ -1,0 +1,1458 @@
+{
+"lead": {
+"id": "lead_007",
+"name": "Merve Kaya",
+"city": "Singapore, SG",
+"segment": "investor",
+"budget": "$700",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 7,
+"messages_in": 8,
+"first": "2026-11-29T04:15:53.362Z",
+"last": "2026-11-29T04:19:44.105Z",
+"phase": "done",
+"tier": "pass_community",
+"quotes": 2,
+"quoted_price": 169.0,
+"order": {
+"id": "order_4923cbc2a37f6446",
+"price": 169.0,
+"tier": "pass_community"
+},
+"objections": [
+"price"
+],
+"decisions": 25,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"investor"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "budget",
+"value": "450",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:18:29.775Z",
+"quote": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve"
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:00.234Z",
+"quote": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve"
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:19:30.117Z",
+"quote": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nMerve"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:17:32.718Z",
+"quote": "Tamam, o halde lütfen ayrıntıları e-posta ile gönderin. Teşekkürler, iyi günler."
+},
+{
+"key": "objection",
+"value": "price",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:51.679Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:53.362Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:18:29.229Z",
+"price": 169.0,
+"tier": "pass_community",
+"code": null
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:19:00.234Z",
+"channel": "email",
+"text": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve"
+},
+{
+"step": "held",
+"t": "2026-11-29T04:19:10.016Z",
+"hold_id": "hold_06239ff931a6615e"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:19:10.367Z",
+"order_id": "order_4923cbc2a37f6446",
+"price": 169.0
+}
+],
+"rewrites": 1,
+"reason": "order order_4923cbc2a37f6446 (confirmed_mock)",
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"need": [
+"role_confirm"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:21.651Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:51.678Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_investor",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:51.679Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:51.679Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_d9d74b4b91f1a9c5",
+"persona": "persona_0943",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:53.362Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Evet, buyurun. Fiyat ne kadar, bir indirim var mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 270,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Evet, buyurun. Fiyat ne kadar, bir indirim var mı?",
+"t": "2026-11-29T04:15:53.443Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:08.018Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadar?",
+"Bir indirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:16:08.018Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget",
+"evidence"
+],
+"moves": [],
+"commands": [
+"request_eligibility"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "request_eligibility",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:08.018Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:08.018Z",
+"type": "action",
+"kind": "request_eligibility",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_investor",
+"state": "requested",
+"id": "orq_6104f5da367750a2"
+},
+{
+"t": "2026-11-29T04:16:08.146Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 331,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.48,
+"ungrounded_fact": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Investor Pass’in liste fiyatı $549.00; nihai fiyat organizatör onayından sonra kesinleşir. Bu geçiş için listelenmiş bir indirim görünmüyor; talebinizi organizatörlere ilettik, onay durumunu size bildireceğiz.",
+"t": "2026-11-29T04:16:21.409Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:21.598Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Investor Pass’in liste fiyatı $549.00; nihai fiyat organizatör onayından sonra kesinleşir. Bu geçiş için listelenmiş bir indirim görünmüyor; talebinizi organizatörlere ilettik, onay durumunu size bildireceğiz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:22.457Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:22.646Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Fiyat ne kadar? Bir indirim var mı?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 359,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Fiyat ne kadar? Bir indirim var mı?",
+"t": "2026-11-29T04:16:22.816Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:37.410Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"questions": [
+"Fiyat ne kadar?",
+"Bir indirim var mı?"
+],
+"intent": "question",
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:16:37.410Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 242,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.42,
+"ungrounded_fact": 0.07
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Investor Pass için listelenen tutar $549.00; şu anda indirim görünmüyor. Talebiniz organizatör onayına iletildi, nihai tutarı ve sonucu size bildireceğiz.",
+"t": "2026-11-29T04:16:51.883Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:52.072Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Investor Pass için listelenen tutar $549.00; şu anda indirim görünmüyor. Talebiniz organizatör onayına iletildi, nihai tutarı ve sonucu size bildireceğiz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:52.869Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:53.058Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tamam, anladım. Bana net fiyatı içeren bir teklif gönderebilir misiniz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 252,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tamam, anladım. Bana net fiyatı içeren bir teklif gönderebilir misiniz?",
+"t": "2026-11-29T04:16:53.121Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:07.216Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "question",
+"asks_price": true,
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "voice"
+}
+},
+{
+"t": "2026-11-29T04:17:07.217Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "rewrite",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 231,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.81,
+"profile_inference": 0.48,
+"ungrounded_fact": 0.08
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "Investor Pass talebiniz organizatörlere iletildi; nihai fiyat onay sonrasında kesinleşecek. Sonucu ve net fiyatı size bildireceğiz.",
+"t": "2026-11-29T04:17:19.171Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 238,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.51,
+"ungrounded_fact": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Investor Pass için listelenen tutar $549.00; nihai fiyat organizatör onayından sonra kesinleşecek. Talebiniz organizatörlere iletildi, sonuç ve net teklifi size bildireceğiz.",
+"t": "2026-11-29T04:17:31.382Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:31.571Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Investor Pass için listelenen tutar $549.00; nihai fiyat organizatör onayından sonra kesinleşecek. Talebiniz organizatörlere iletildi, sonuç ve net teklifi size bildireceğiz.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:32.529Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:32.529Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:32.529Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_d9d74b4b91f1a9c5: 3 agent turns, disposition completed. Next: eligibility; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:17:32.718Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Tamam, o halde lütfen ayrıntıları e-posta ile gönderin. Teşekkürler, iyi günler.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 240,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Tamam, o halde lütfen ayrıntıları e-posta ile gönderin. Teşekkürler, iyi günler.",
+"t": "2026-11-29T04:17:32.955Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:44.970Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T04:17:44.970Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"eligibility_pending"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 282,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.42,
+"ungrounded_fact": 0.09
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba,\n\nGörüşmemizin özeti olarak, katılım rolünüz ve bilet bütçeniz henüz netleşmedi. Investor Pass talebiniz organizatörlere iletildi; liste fiyatı $549.00 olup nihai tutar organizatör onayından sonra kesinleşecektir. Onay durumunu ve net teklifi size bildireceğiz.\n\nIn short: Your Investor Pass request is pending organiser approval. The list price is $549.00, and the final amount will be confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:17:58.945Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:59.077Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "eligibility",
+"tier": "pass_investor",
+"reason": "pass_investor needs organiser approval",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:17:59.079Z",
+"type": "decision",
+"signal": "eligibility",
+"phase": "offer",
+"tier": "pass_investor",
+"reason": "ready: pass_investor",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:59.079Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:59.079Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_investor",
+"code": null,
+"base": 549.0,
+"discount": 0.0,
+"price": 549.0,
+"quote_id": "quote_73fc0afa358eef60",
+"eligible": []
+},
+{
+"t": "2026-11-29T04:17:59.134Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba,\n\nGörüşmemizin özeti olarak, katılım rolünüz ve bilet bütçeniz henüz netleşmedi. Investor Pass talebiniz organizatörlere iletildi; liste fiyatı $549.00 olup nihai tutar organizatör onayından sonra kesinleşecektir. Onay durumunu ve net teklifi size bildireceğiz.\n\nIn short: Your Investor Pass request is pending organiser approval. The list price is $549.00, and the final amount will be confirmed after approval.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:59.199Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_investor",
+"reason": "ready: pass_investor",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 324,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.47,
+"approval_claim": 0.16
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba,\n\nInvestor Pass için teklifiniz $549.00’dır. Bilet; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusunu içerir. Talep organizatör onayı beklemektedir; belirli kurucularla eşleşme sağlanacağı söylenemez.\n\nBu Investor Pass talebini organizatör onayına iletmemi ister misiniz?\n\nIn short: The Investor Pass is $549.00 and includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application. Your request is pending organiser approval.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:18:15.188Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:15.310Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_investor",
+"reason": "quote_73fc0afa358eef60 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_investor fits stated role investor"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:15.377Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba,\n\nInvestor Pass için teklifiniz $549.00’dır. Bilet; Main Stage, Investor Lounge, Investor Roundtables ve organizatörlerin incelemesine tabi matchmaking başvurusunu içerir. Talep organizatör onayı beklemektedir; belirli kurucularla eşleşme sağlanacağı söylenemez.\n\nBu Investor Pass talebini organizatör onayına iletmemi ister misiniz?\n\nIn short: The Investor Pass is $549.00 and includes the Main Stage, Investor Lounge, Investor Roundtables and an organiser-reviewed matchmaking application. Your request is pending organiser approval.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:18:15.501Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 210,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve",
+"t": "2026-11-29T04:18:15.521Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:29.228Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "objection",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"budget_usd": "450",
+"price_sensitivity": "high",
+"objections": [
+"price"
+],
+"intent": "objection",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:18:29.229Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:29.229Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:29.229Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_community",
+"code": null,
+"base": 169.0,
+"discount": 0.0,
+"price": 169.0,
+"quote_id": "quote_566068b135306eae",
+"eligible": []
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:18:29.458Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:29.458Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"budget_usd": 450.0,
+"key_objection": "price"
+}
+},
+{
+"t": "2026-11-29T04:18:29.585Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [
+"handle_objection",
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:29.585Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:29.775Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 267,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nBilgilendirme için teşekkürler. Bu fiyat bütçemin üzerinde; bütçem yaklaşık $450.\n\nMerve",
+"t": "2026-11-29T04:18:29.853Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:39.832Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "objection",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"budget_usd": "450",
+"price_sensitivity": "high",
+"objections": [
+"price"
+],
+"intent": "objection",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:18:39.833Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_community",
+"reason": "ready: pass_community",
+"need": [
+"role_confirm"
+],
+"moves": [
+"handle_objection",
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 313,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.31,
+"approval_claim": 0.3
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba Merve,\n\nInvestor Pass için sunulan $549.00 tutarını değiştiremiyoruz. Bütçeniz doğrultusunda Community Pass’i $169.00 karşılığında önerebiliriz; bu bilet Main Stage, Open Sessions ve Community Networking erişimini içerir. Investor Lounge ve Invite-only sessions dahil değildir.\n\nBu Community Pass’i $169.00 karşılığında sizin için ayıralım mı?\n\nIn short: The Investor Pass is $549.00, and we cannot negotiate that amount. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:18:55.764Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:18:55.884Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_community",
+"reason": "quote_566068b135306eae on the table",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:18:55.954Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba Merve,\n\nInvestor Pass için sunulan $549.00 tutarını değiştiremiyoruz. Bütçeniz doğrultusunda Community Pass’i $169.00 karşılığında önerebiliriz; bu bilet Main Stage, Open Sessions ve Community Networking erişimini içerir. Investor Lounge ve Invite-only sessions dahil değildir.\n\nBu Community Pass’i $169.00 karşılığında sizin için ayıralım mı?\n\nIn short: The Investor Pass is $549.00, and we cannot negotiate that amount. The Community Pass is $169.00 and includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:19:00.234Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 229,
+"violations": [],
+"scores": {
+"manipulation": 0.04,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nBu fiyat benim için uygun. Evet, almak istiyorum; devam edelim.\n\nMerve",
+"t": "2026-11-29T04:19:00.274Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:10.016Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"price_sensitivity": "low",
+"intent": "accept",
+"accepts": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:19:10.016Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_566068b135306eae",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:10.016Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:10.016Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_06239ff931a6615e",
+"quote_id": "quote_566068b135306eae",
+"expires_at": "2026-11-29T04:34:10.387Z",
+"left": 90
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:10.226Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:10.226Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"t": "2026-11-29T04:19:10.367Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_566068b135306eae",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:19:10.367Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:10.367Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_4923cbc2a37f6446",
+"tier": "pass_community",
+"price": 169.0,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_ef9aba621f54f2ff"
+},
+{
+"t": "2026-11-29T04:19:10.494Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "commit",
+"tier": "pass_community",
+"reason": "explicit yes to quote_566068b135306eae",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:10.494Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_4923cbc2a37f6446 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 292,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"approval_claim": 0.98,
+"profile_inference": 0.2
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba Merve,\n\nCommunity Pass’iniz $169.00 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Bilet Main Stage, Open Sessions ve Community Networking erişimini içerir; Investor Lounge ve invite-only sessions dahil değildir.\n\nIn short: Your Community Pass is confirmed as a $169.00 demo order, with no real payment taken. It includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:19:25.205Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:25.395Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Merhaba Merve,\n\nCommunity Pass’iniz $169.00 tutarında demo sipariş olarak onaylandı; gerçek ödeme alınmadı. Bilet Main Stage, Open Sessions ve Community Networking erişimini içerir; Investor Lounge ve invite-only sessions dahil değildir.\n\nIn short: Your Community Pass is confirmed as a $169.00 demo order, with no real payment taken. It includes Main Stage, Open Sessions and Community Networking, but not the Investor Lounge or invite-only sessions.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:19:25.425Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_4923cbc2a37f6446 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:19:30.117Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nMerve",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 270,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba,\n\nTeşekkürler, görüşürüz.\n\nMerve",
+"t": "2026-11-29T04:19:30.197Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:19:44.104Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:19:44.105Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_community",
+"reason": "order order_4923cbc2a37f6446 (confirmed_mock)",
+"need": [
+"role_confirm"
+],
+"moves": [],
+"commands": [],
+"why": [
+"within budget 450 (stretch 10%)"
+],
+"certain": false
+}
+]
+}

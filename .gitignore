@@ -24,3 +24,8 @@ evals/reports/raw/
 .DS_Store
 .idea/
 .vscode/
+
+# Web demo: the exported run (synthetic sandbox data) is committed so the static site deploys as is
+!web/data/
+web/shots/
+web/.taste-skill/

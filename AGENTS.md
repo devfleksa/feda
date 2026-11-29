@@ -38,7 +38,8 @@ A code-only **orchestrator** polls `/events`, dedupes them and routes each one t
 | `agent/prompts/` | Versioned prompt files |
 | `agent/tests/` | Unit tests |
 | `evals/reports/` | Committed `/dev/evaluate` results, trace and replay reports (evidence for `docs/experiments/`) |
-| `scripts/` | Dev utilities (smoke test, reset run, dump state) |
+| `scripts/` | Dev utilities (smoke test, reset run, dump state, export a run for the web console) |
+| `web/` | Static demo site: landing page and admin console over an exported run (`web/README.md`) |
 | `docs/` | Everything we know and decided. Start at `docs/README.md` |
 
 ## Commands
@@ -53,6 +54,7 @@ uv run gc-agent --minutes 30 --idle-exit 120 --evaluate              # all leads
 uv run gc-agent --minutes 35 --idle-exit 120 --scenario-personas sc_07,sc_08 --evaluate  # dev only: our calls ask the sandbox for those scenarios' personas
 uv run python scripts/trace_report.py   # Markdown trace of the latest run → evals/reports/trace-*.md
 uv run python scripts/replay_extract.py # re-run logged extract inputs on the current prompt; diff then vs now
+uv run python scripts/export_dashboard.py  # latest run → web/data/ for the admin console (web/README.md)
 uv run pytest                    # tests
 uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)

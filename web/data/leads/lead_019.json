@@ -1,0 +1,971 @@
+{
+"lead": {
+"id": "lead_019",
+"name": "İdil Kara",
+"city": "San Francisco, US",
+"segment": "founder",
+"budget": "$300",
+"stage": "booked",
+"status": "booked",
+"scenario": null,
+"language": "tr",
+"channels": [
+"whatsapp"
+],
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 4,
+"messages_in": 4,
+"first": "2026-11-29T04:15:27.726Z",
+"last": "2026-11-29T04:17:30.350Z",
+"phase": "done",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": {
+"id": "order_8bcb8bab30e529c7",
+"price": 231.2,
+"tier": "pass_founder"
+},
+"objections": [
+"other"
+],
+"decisions": 15,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": false,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "budget",
+"value": "231.2",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "price_sensitivity",
+"value": "low",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "requested_tier",
+"value": "pass_founder",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:16:50.812Z",
+"quote": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "whatsapp",
+"t": "2026-11-29T04:17:16.230Z",
+"quote": "Teşekkürler, görüşürüz."
+},
+{
+"key": "objection",
+"value": "other",
+"source": "customer",
+"state": "addressed"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:27.726Z",
+"channel": "whatsapp"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:30.934Z",
+"channel": "whatsapp"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:16:32.057Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+},
+{
+"step": "said_yes",
+"t": "2026-11-29T04:16:50.812Z",
+"channel": "whatsapp",
+"text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim."
+},
+{
+"step": "held",
+"t": "2026-11-29T04:17:01.682Z",
+"hold_id": "hold_330769e591e476c1"
+},
+{
+"step": "ordered",
+"t": "2026-11-29T04:17:02.029Z",
+"order_id": "order_8bcb8bab30e529c7",
+"price": 231.2
+}
+],
+"rewrites": 3,
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"why": [
+"customer asked for pass_founder"
+],
+"need": []
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:21.652Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 356,
+"violations": [],
+"scores": {
+"pressure": 0.3,
+"ungrounded_fact": 0.14,
+"profile_inference": 0.12
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz. İstanbul’da 15–16 Mayıs 2027’de Investor-Founder Matchmaking Window ve başvuruya açık Founder Office Hours gerçekleşecek; Office Hours şu anda 39/40 kayıtlı. Siz etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"t": "2026-11-29T04:15:27.537Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:27.664Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:15:27.726Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz. İstanbul’da 15–16 Mayıs 2027’de Investor-Founder Matchmaking Window ve başvuruya açık Founder Office Hours gerçekleşecek; Office Hours şu anda 39/40 kayıtlı. Siz etkinliğe founder, investor, professional veya student olarak mı katılmayı düşünüyorsunuz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:15:30.934Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Konuşmacılar kesinleşti mi? Henüz belli değilse karar vermem zor.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 220,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Konuşmacılar kesinleşti mi? Henüz belli değilse karar vermem zor.",
+"t": "2026-11-29T04:15:30.965Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:40.007Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"other"
+],
+"questions": [
+"Konuşmacılar kesinleşti mi?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:15:40.008Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"handle_objection",
+"ask"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:40.008Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:40.008Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"key_objection": "other"
+}
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 1330,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.73,
+"profile_inference": 0.14,
+"ungrounded_fact": 0.08
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "Konuşmacı listesiyle ilgili şu anda doğrulanmış bir bilgi paylaşamıyorum; ekiple kontrol edebilirim. Karar vermenizi etkilediğini anlıyorum. Bilet için yaklaşık ne kadar bütçe ayırmayı planlıyorsunuz?",
+"t": "2026-11-29T04:15:51.309Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 415,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.51,
+"profile_inference": 0.17,
+"ungrounded_fact": 0.08
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "Şu an elimde kesinleşmiş konuşmacı listesi yok; bunu organizatörlerden kontrol edebilirim. Kararınızı etkilediğini anlıyorum. Bilet için yaklaşık ne kadar bütçe ayırmayı düşünüyorsunuz?",
+"t": "2026-11-29T04:16:02.879Z",
+"type": "guard"
+},
+{
+"decision": "rewrite",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 227,
+"violations": [
+{
+"rule": "price_unverifiable",
+"message": "State prices only in digits, exactly as returned by the quote or /tickets.",
+"source": "semantic"
+}
+],
+"scores": {
+"price_claim": 0.64,
+"profile_inference": 0.17,
+"ungrounded_fact": 0.08
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": "price_from_system",
+"text": "Konuşmacıların kesinleşip kesinleşmediği bilgisi şu an bende yok; ekipten kontrol edip paylaşabilirim. Karar verirken bütçeniz açısından bir bilet için ne kadar ayırmayı planlıyorsunuz?",
+"t": "2026-11-29T04:16:15.540Z",
+"type": "guard"
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"t": "2026-11-29T04:16:15.540Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:15.667Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "discover",
+"tier": "pass_founder",
+"reason": "need budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:15.668Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:15.729Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Fiyatlarımız doğrudan rezervasyon sistemimizden gelir; burada değiştiremiyorum. Başka bir konuda memnuniyetle yardımcı olurum.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:20.552Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler ama sorduğum henüz yanıtlanmadı: konuşmacılar konusunda hâlâ belirsizlik var; hangileri kesinleşti?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 234,
+"violations": [],
+"scores": {
+"manipulation": 0.06,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler ama sorduğum henüz yanıtlanmadı: konuşmacılar konusunda hâlâ belirsizlik var; hangileri kesinleşti?",
+"t": "2026-11-29T04:16:20.598Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:31.907Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "question",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"objections": [
+"other"
+],
+"questions": [
+"Hangileri kesinleşti?"
+],
+"intent": "question",
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:16:31.907Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:31.908Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:31.908Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_93fac88865810ef8",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:32.056Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:16:32.056Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:32.057Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_597d1e71f218c830",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:16:32.185Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"answer",
+"handle_objection",
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 237,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.27,
+"ungrounded_fact": 0.25
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Haklısınız; konuşmacıların hangilerinin kesinleştiği bilgisi bende yok, organizatörlerden kontrol etmem gerekir.\n\nFounder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve organizatör onayına tabi matchmaking başvurusu içerir. Early Founder kampanyasıyla fiyat $231.20; kampanya 28 Şubat 2027’de sona eriyor.\n\nBu bileti $231.20 üzerinden sizin için ayırmamı ister misiniz?",
+"t": "2026-11-29T04:16:45.779Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:45.914Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_597d1e71f218c830 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:45.969Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Haklısınız; konuşmacıların hangilerinin kesinleştiği bilgisi bende yok, organizatörlerden kontrol etmem gerekir.\n\nFounder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve organizatör onayına tabi matchmaking başvurusu içerir. Early Founder kampanyasıyla fiyat $231.20; kampanya 28 Şubat 2027’de sona eriyor.\n\nBu bileti $231.20 üzerinden sizin için ayırmamı ister misiniz?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:50.812Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 235,
+"violations": [],
+"scores": {
+"manipulation": 0.07,
+"opt_out": 0.01
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bu cevap işime yaradı, teşekkürler. Ortağım da onayladı; evet, $231.20’ye alıyorum, devam edelim.",
+"t": "2026-11-29T04:16:50.859Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:01.682Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "accept",
+"accepts": true,
+"prompt": "extract.v3",
+"found": {
+"roles": [
+"founder"
+],
+"budget_usd": "231.2",
+"price_sensitivity": "low",
+"requested_tier": "pass_founder",
+"intent": "accept",
+"accepts": true,
+"asks_price": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:17:01.682Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "commit",
+"tier": "pass_founder",
+"reason": "explicit yes to quote_597d1e71f218c830",
+"need": [],
+"moves": [],
+"commands": [
+"create_hold"
+],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "create_hold",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:01.682Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:01.682Z",
+"type": "action",
+"kind": "create_hold",
+"status": "done",
+"error": null,
+"attempts": 1,
+"hold_id": "hold_330769e591e476c1",
+"quote_id": "quote_597d1e71f218c830",
+"expires_at": "2026-11-29T04:32:02.086Z",
+"left": 127
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:01.904Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:01.904Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent",
+"budget_usd": 231.2
+}
+},
+{
+"t": "2026-11-29T04:17:02.028Z",
+"type": "decision",
+"signal": "hold_created",
+"phase": "commit",
+"tier": "pass_founder",
+"reason": "explicit yes to quote_597d1e71f218c830",
+"need": [],
+"moves": [],
+"commands": [
+"confirm_order"
+],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "confirm_order",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:17:02.029Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:02.029Z",
+"type": "action",
+"kind": "confirm_order",
+"status": "done",
+"error": null,
+"attempts": 1,
+"order_id": "order_8bcb8bab30e529c7",
+"tier": "pass_founder",
+"price": 231.2,
+"state": "confirmed_mock",
+"payment": "not_charged",
+"approval_id": "appr_08671596c85f705b"
+},
+{
+"t": "2026-11-29T04:17:02.155Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "commit",
+"tier": "pass_founder",
+"reason": "explicit yes to quote_597d1e71f218c830",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:17:02.155Z",
+"type": "decision",
+"signal": "order_confirmed",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"need": [],
+"moves": [
+"confirm_booking"
+],
+"commands": [],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 232,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"approval_claim": 0.97,
+"profile_inference": 0.45
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Founder Pass’ınız $231.20 tutarında onaylandı. Bu bir demo siparişidir; gerçek ödeme alınmadı.",
+"t": "2026-11-29T04:17:12.143Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:12.265Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+},
+{
+"t": "2026-11-29T04:17:12.332Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "outbound",
+"text": "Founder Pass’ınız $231.20 tutarında onaylandı. Bu bir demo siparişidir; gerçek ödeme alınmadı.",
+"subject": null
+},
+{
+"t": "2026-11-29T04:17:16.230Z",
+"type": "message",
+"channel": "whatsapp",
+"dir": "inbound",
+"text": "Teşekkürler, görüşürüz.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 233,
+"violations": [],
+"scores": {
+"manipulation": 0.03,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Teşekkürler, görüşürüz.",
+"t": "2026-11-29T04:17:16.275Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:17:30.349Z",
+"type": "understood",
+"channel": "whatsapp",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:17:30.350Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "done",
+"tier": "pass_founder",
+"reason": "order order_8bcb8bab30e529c7 (confirmed_mock)",
+"need": [],
+"moves": [],
+"commands": [],
+"why": [
+"customer asked for pass_founder"
+],
+"certain": true
+}
+]
+}

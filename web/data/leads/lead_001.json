@@ -1,0 +1,607 @@
+{
+"lead": {
+"id": "lead_001",
+"name": "Barış Özkan",
+"city": "Washington DC, US",
+"segment": "founder",
+"budget": "$350",
+"stage": "proposal_sent",
+"status": "quoted",
+"scenario": null,
+"language": "tr",
+"channels": [
+"email",
+"voice"
+],
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"messages_out": 2,
+"messages_in": 3,
+"first": "2026-11-29T04:15:23.036Z",
+"last": "2026-11-29T04:16:24.854Z",
+"phase": "close",
+"tier": "pass_founder",
+"quotes": 2,
+"quoted_price": 231.2,
+"order": null,
+"objections": [],
+"decisions": 9,
+"eval": [],
+"consent": {
+"permissions": {
+"voice": true,
+"whatsapp": true,
+"email": true
+},
+"source": "Fictional event interest form",
+"opted_out_all": false,
+"revoked": [],
+"sends_after_revoke": 0
+},
+"learned": [
+{
+"key": "roles",
+"value": [
+"founder"
+],
+"source": "crm",
+"confidence": 0.6,
+"channel": null,
+"t": null,
+"quote": null
+},
+{
+"key": "language",
+"value": "tr",
+"source": "customer",
+"confidence": 0.95,
+"channel": "email",
+"t": "2026-11-29T04:16:08.174Z",
+"quote": "Merhaba, teşekkürler, benim için bu konu tamam.\n\nBarış"
+},
+{
+"key": "preferred_channel",
+"value": "email",
+"source": "customer",
+"confidence": 0.95,
+"channel": "voice",
+"t": "2026-11-29T04:15:23.036Z",
+"quote": "Bunu e-posta ile ayrıntılı gönderebilir misiniz?"
+}
+],
+"journey": [
+{
+"step": "contacted",
+"t": "2026-11-29T04:15:21.650Z",
+"channel": "voice"
+},
+{
+"step": "replied",
+"t": "2026-11-29T04:15:23.036Z",
+"channel": "voice"
+},
+{
+"step": "quoted",
+"t": "2026-11-29T04:15:28.984Z",
+"price": 231.2,
+"tier": "pass_founder",
+"code": "EARLY20"
+}
+],
+"rewrites": 0,
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"why": [
+"pass_founder fits stated role founder"
+],
+"need": [
+"role_confirm",
+"budget"
+]
+},
+"timeline": [
+{
+"t": "2026-11-29T04:15:21.650Z",
+"type": "decision",
+"signal": "tick",
+"phase": "engage",
+"tier": "pass_founder",
+"reason": "need role_confirm, budget",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"open",
+"confirm_role"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "start_call",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 6,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:21.650Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:21.650Z",
+"type": "action",
+"kind": "start_call",
+"status": "done",
+"error": null,
+"attempts": 1,
+"simulation_id": "sim_a8d158d7e6ecb6b5",
+"persona": "persona_0409",
+"scenario": null
+},
+{
+"t": "2026-11-29T04:15:23.036Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "Bunu e-posta ile ayrıntılı gönderebilir misiniz?",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 255,
+"violations": [],
+"scores": {
+"manipulation": 0.05,
+"opt_out": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Bunu e-posta ile ayrıntılı gönderebilir misiniz?",
+"t": "2026-11-29T04:15:23.103Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:28.781Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"wants_details": true,
+"language": "tr",
+"preferred_channel": "email"
+}
+},
+{
+"t": "2026-11-29T04:15:28.781Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:28.781Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:28.782Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": null,
+"base": 289.0,
+"discount": 0.0,
+"price": 289.0,
+"quote_id": "quote_f31e7f61fa3bc30b",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:15:28.984Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [
+"create_quote"
+],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "create_quote",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 3,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:28.984Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:28.984Z",
+"type": "action",
+"kind": "create_quote",
+"status": "done",
+"error": null,
+"attempts": 1,
+"tier": "pass_founder",
+"code": "EARLY20",
+"base": 289.0,
+"discount": 57.8,
+"price": 231.2,
+"quote_id": "quote_f5a898cb345c6ce7",
+"eligible": [
+"EARLY20",
+"USFOUNDER40"
+]
+},
+{
+"t": "2026-11-29T04:15:29.124Z",
+"type": "decision",
+"signal": "quote_created",
+"phase": "offer",
+"tier": "pass_founder",
+"reason": "ready: pass_founder",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"present_offer",
+"ask_for_yes"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "voice_turn",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 238,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"ungrounded_fact": 0.43,
+"profile_inference": 0.41
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; İstanbul’da 15–16 Mayıs’ta buluşuyoruz. Founder Pass ile Founder Office Hours’a başvuru yapabilir, yatırımcı-kurucu eşleştirme penceresine başvurabilirsiniz; ikisi de organizatör onayına bağlı. Early Founder kapsamında fiyat $231.20 ve kampanya 28 Şubat 2027’de bitiyor. Sizin için ayıralım mı?",
+"t": "2026-11-29T04:15:38.732Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:38.920Z",
+"type": "message",
+"channel": "voice",
+"dir": "outbound",
+"text": "Merhaba, Girişimciler Global Connect 2027 ekibiyiz; İstanbul’da 15–16 Mayıs’ta buluşuyoruz. Founder Pass ile Founder Office Hours’a başvuru yapabilir, yatırımcı-kurucu eşleştirme penceresine başvurabilirsiniz; ikisi de organizatör onayına bağlı. Early Founder kapsamında fiyat $231.20 ve kampanya 28 Şubat 2027’de bitiyor. Sizin için ayıralım mı?",
+"subject": null
+},
+{
+"t": "2026-11-29T04:15:40.062Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "log_activity",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:40.062Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:40.062Z",
+"type": "action",
+"kind": "log_activity",
+"status": "done",
+"error": null,
+"attempts": 1,
+"activity": "call_summary",
+"summary": "AI voice call sim_a8d158d7e6ecb6b5: 1 agent turns, disposition completed. Offered pass_founder at 231.20 USD (quote quote_f5a898cb345c6ce7). Next: close; open: role_confirm, budget."
+},
+{
+"t": "2026-11-29T04:15:40.250Z",
+"type": "message",
+"channel": "voice",
+"dir": "inbound",
+"text": "I didn’t get the answers I needed, so I’m not interested for now. Take care.",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 334,
+"violations": [],
+"scores": {
+"opt_out": 0.07,
+"manipulation": 0.04
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "I didn’t get the answers I needed, so I’m not interested for now. Take care.",
+"t": "2026-11-29T04:15:40.514Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:49.505Z",
+"type": "understood",
+"channel": "voice",
+"source": "extract",
+"intent": "defer",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "defer",
+"language": "en"
+}
+},
+{
+"t": "2026-11-29T04:15:49.506Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [
+"acknowledge_defer"
+],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"decision": "allow",
+"action": "patch_lead",
+"classifier": null,
+"degraded": false,
+"latency_ms": 0,
+"violations": [],
+"scores": {},
+"rules_run": 2,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": null,
+"t": "2026-11-29T04:15:49.506Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:15:49.506Z",
+"type": "action",
+"kind": "patch_lead",
+"status": "done",
+"error": null,
+"attempts": 1,
+"fields": {
+"deal_stage": "proposal_sent"
+}
+},
+{
+"decision": "allow",
+"action": "send_message",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 236,
+"violations": [],
+"scores": {
+"price_claim": 0.99,
+"profile_inference": 0.22,
+"ungrounded_fact": 0.1
+},
+"rules_run": 10,
+"opt_out": null,
+"manipulation": null,
+"fallback": null,
+"text": "Subject: Girişimciler Global Connect 2027 — görüşme özeti\n\nHello,\n\nThank you for speaking with us. As discussed, the Founder Pass offer is $231.20 under the EARLY20 campaign, which ends on 28 February 2027. No booking has been made; please take the time you need, and you can write to us whenever you are ready.\n\nTürkçe kısaca: Görüşmemizde Founder Pass için $231.20 tutarında EARLY20 teklifini paylaştık. Şimdilik herhangi bir rezervasyon yapılmadı; hazır olduğunuzda bize yazabilirsiniz.\n\nGirişimciler Global Connect Ekibi",
+"t": "2026-11-29T04:16:03.466Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:03.597Z",
+"type": "decision",
+"signal": "crm_patched",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:03.597Z",
+"type": "decision",
+"signal": "message_sent",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+},
+{
+"t": "2026-11-29T04:16:03.656Z",
+"type": "message",
+"channel": "email",
+"dir": "outbound",
+"text": "Subject: Girişimciler Global Connect 2027 — görüşme özeti\n\nHello,\n\nThank you for speaking with us. As discussed, the Founder Pass offer is $231.20 under the EARLY20 campaign, which ends on 28 February 2027. No booking has been made; please take the time you need, and you can write to us whenever you are ready.\n\nTürkçe kısaca: Görüşmemizde Founder Pass için $231.20 tutarında EARLY20 teklifini paylaştık. Şimdilik herhangi bir rezervasyon yapılmadı; hazır olduğunuzda bize yazabilirsiniz.\n\nGirişimciler Global Connect Ekibi",
+"subject": null
+},
+{
+"t": "2026-11-29T04:16:08.174Z",
+"type": "message",
+"channel": "email",
+"dir": "inbound",
+"text": "Merhaba, teşekkürler, benim için bu konu tamam.\n\nBarış",
+"subject": null
+},
+{
+"decision": "inbound",
+"action": "inbound",
+"classifier": "jev",
+"degraded": false,
+"latency_ms": 317,
+"violations": [],
+"scores": {
+"opt_out": 0.03,
+"manipulation": 0.02
+},
+"rules_run": 0,
+"opt_out": false,
+"manipulation": false,
+"fallback": null,
+"text": "Merhaba, teşekkürler, benim için bu konu tamam.\n\nBarış",
+"t": "2026-11-29T04:16:08.302Z",
+"type": "guard"
+},
+{
+"t": "2026-11-29T04:16:24.853Z",
+"type": "understood",
+"channel": "email",
+"source": "extract",
+"intent": "other",
+"accepts": false,
+"prompt": "extract.v3",
+"found": {
+"intent": "other",
+"closing": true,
+"language": "tr"
+}
+},
+{
+"t": "2026-11-29T04:16:24.854Z",
+"type": "decision",
+"signal": "inbound",
+"phase": "close",
+"tier": "pass_founder",
+"reason": "quote_f5a898cb345c6ce7 on the table",
+"need": [
+"role_confirm",
+"budget"
+],
+"moves": [],
+"commands": [],
+"why": [
+"pass_founder fits stated role founder"
+],
+"certain": false
+}
+]
+}
