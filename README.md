@@ -69,33 +69,31 @@ Add the Jev guard classifier ($0.10 for 1,343 checks) and the whole run cost **$
 
 ```mermaid
 flowchart TB
-    API[("Sandbox API<br/>/events · /messages · /simulations<br/>/quotes · /ticket-holds · /orders · /leads")]
+    EVT[("Sandbox API<br/>events")]
+    ORCH["<b>Orchestrator</b><br/>dedupes events,<br/>one worker per lead"]
 
-    subgraph ORCH["Orchestrator: plain code"]
-        POLL["Poller<br/>GET /events, dedupe by event_id"]
-        SCHED["Scheduler<br/>run clock, lead / call / LLM slots"]
+    subgraph WORKER["Lead worker: one memory for voice, WhatsApp, e-mail"]
+        EXT["<b>Extract</b><br/>text → facts"]
+        ENG["<b>Sales engine</b><br/>picks the ticket,<br/>plans the next step"]
+        COMP["<b>Compose</b><br/>plan → message"]
+        GUARD["<b>Policy guard</b><br/>code rules + Jev"]
+        EXEC["<b>Executor</b><br/>idempotent writes"]
     end
 
-    subgraph WORKER["Lead worker: one per lead, serial, one memory across voice, WhatsApp and e-mail"]
-        IN["Inbound check<br/>opt-out, manipulation"]
-        EXT["Extract<br/><i>gpt-5.6-luna</i><br/>text → Observation"]
-        ENG["<b>Sales engine</b><br/><b>pure code</b><br/>needs → recommend() → phase → plan"]
-        COMP["Compose<br/><i>gpt-5.6-luna</i><br/>moves → message"]
-        GUARD["Policy guard<br/>code rules + Jev classifier"]
-        EXEC["Executor<br/>outbox, idempotency keys,<br/>confirm-timeout recovery"]
-    end
+    OUT[("Sandbox API<br/>messages, calls,<br/>quotes, orders")]
+    DB[("SQLite<br/>append-only log")]
 
-    DB[("SQLite<br/>append-only log of events, decisions,<br/>guard verdicts, API and LLM calls")]
-
-    API -- events --> POLL --> IN
-    SCHED -- due leads --> ENG
-    IN --> EXT --> ENG
-    ENG -- "commands: quote, hold, confirm, CRM patch" --> GUARD
+    EVT --> ORCH --> EXT --> ENG
     ENG -- moves --> COMP --> GUARD
-    GUARD -. "rejected: rewrite with the reason (max 2), then a safe template" .-> COMP
-    GUARD -- allowed --> EXEC --> API
-    WORKER --- DB
+    ENG -- "quote, hold,<br/>confirm" --> GUARD
+    GUARD -- allowed --> EXEC --> OUT
+    EXEC -.-> DB
+
+    classDef llm fill:#1f2de6,stroke:#1f2de6,color:#ffffff
+    class EXT,COMP llm
 ```
+
+The two blue boxes are the only places a model (`gpt-5.6-luna`) runs; everything else is plain code. When the guard rejects a draft, it goes back to Compose with the reason (at most two rewrites), and then a safe template is sent instead.
 
 | Layer | Package | Job | Never does |
 |---|---|---|---|
@@ -229,8 +227,6 @@ FEDA is our team name, and we kept it for the agent.
     <td align="center" width="160"><a href="https://github.com/EnsarDuner"><img src="https://github.com/EnsarDuner.png?size=120" width="80" alt=""><br><b>@EnsarDuner</b></a></td>
   </tr>
 </table>
-
-The teammates' working branches (`sendag`, `osman`, `ensar`) are kept in this repo as they were at the end of the event.
 
 ## Acknowledgements
 
