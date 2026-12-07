@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FEDA: open-source AI sales agent for event tickets</title>
-<meta name="description" content="FEDA sells tickets over AI voice calls, WhatsApp and e-mail, takes every price from the quote API and books only after the customer says yes.">
+<meta name="description" content="FEDA sells event tickets over AI voice calls, WhatsApp and e-mail for $0.008 per lead, takes every price from the quote API and books only after the customer says yes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FEDA: open-source AI sales agent for event tickets">
 <meta property="og:description" content="Voice, WhatsApp and e-mail sales with prices from the quote API and a policy guard on every send.">
-<meta property="og:image" content="https://feda.favci.com/share.jpg">
+<meta property="og:image" content="https://devfleksa.github.io/feda/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eef0f3">
-<link rel="canonical" href="https://feda.favci.com/">
-<meta property="og:url" content="https://feda.favci.com/">
+<link rel="canonical" href="https://devfleksa.github.io/feda/">
+<meta property="og:url" content="https://devfleksa.github.io/feda/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,18 +43,10 @@
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
 <link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
   /* hero: the lead list in the kit window, one order card over its lower-left corner */
   .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
@@ -69,51 +61,16 @@
   .o-line { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .06); color: #3d4247; }
   .o-line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #eef0f3; color: #0b0c0e; font-style: normal; font-size: 12px; font-weight: 500; }
   .o-line b { font-weight: 500; color: #16181a; }
-  .hero__proof { font-size: var(--t-small); color: var(--muted); }
   @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
 
-  /* app-frame (sections-library.md, app-frame): the lead list beside the open conversation */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app .ui-chat { height: 100%; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
-  /* the pipeline band: one diagram across the wrap */
-  #layers .frame { --p-h: 496px; }
-  @media (max-width: 639px) { #layers .frame { --p-h: 496px; } }
-
-  /* the two layer sections: one panel height for both groups */
-  #acts .panel { --p-h: 340px; }
-  @media (max-width: 1279px) { #acts .panel--dg { background: var(--p-bg); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #acts .panel { --p-h: 260px; } }
-  @media (max-width: 639px) { #acts .panel { --p-h: 168px; } }
-
-
-
-  /* the guard loop, unrolled: one row per draft, bars scaled to the 113 replies */
+  /* the guard loop, unrolled: one row per draft, bars scaled to the 613 sends */
   .tries { padding: 22px 24px; display: grid; gap: 6px; font: 400 14px/1.45 var(--font-text); color: #2b2f36; }
   .tries__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
   .tries__head b { font-weight: 500; font-size: 15px; color: #0b0c0e; } .tries__head span { font-size: 13px; color: #5d6470; }
   .try { display: grid; grid-template-columns: 118px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 6px; padding: 12px 0; border-top: 1px solid var(--u-line); }
   .try__k { grid-row: span 2; display: grid; align-content: start; }
   .try__k b { font-weight: 500; color: #0b0c0e; } .try__k span { font-size: 13px; color: #5d6470; }
-  .try__bar { display: flex; gap: 2px; height: 14px; width: calc(var(--n) / 113 * 100%); min-width: 22px; }
+  .try__bar { display: flex; gap: 2px; height: 14px; width: calc(var(--n) / 613 * 100%); min-width: 22px; }
   .try__bar i { flex: var(--v) 0 0; border-radius: 3px; min-width: 3px; }
   .try__bar .ok { background: #1f2de6; } .try__bar .no { background: #e2766a; } .try__bar .tpl { background: #9aa1ad; }
   .try__v { display: flex; gap: 14px; font: 400 13px/1.3 var(--font-mono); }
@@ -122,11 +79,45 @@
   .try__back span { font-size: 15px; }
   .tries__foot { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--u-line); font-size: 13.5px; color: #0b0c0e; }
   @media (max-width: 639px) { .try { grid-template-columns: 1fr; } .try__k { grid-row: auto; display: flex; gap: 8px; align-items: baseline; } .try__back { margin-left: 0; } }
-  /* costs: one reply's time, and the known limits */
-  #loop .frame { --p-h: 640px; }
-  #costs .panel { --p-h: 680px; }
-  @media (min-width: 640px) and (max-width: 1023px) { #loop .frame { --p-h: 440px; } #costs .panel { --p-h: 520px; } }
-  @media (max-width: 639px) { #loop .frame { --p-h: 420px; } #costs .panel { --p-h: 520px; } }
+  #guard .frame { --p-h: 560px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #guard .frame { --p-h: 440px; } }
+  @media (max-width: 639px) { #guard .frame { --p-h: 420px; } }
+  /* speed and cost: one table of every step, then the comparison */
+  .spec-card { margin-top: var(--s-7); padding: 6px 28px 4px; background: #fff; }
+  .spec { width: 100%; border-collapse: collapse; font-size: 15px; color: #2b2f36; }
+  .spec th, .spec td { padding: 13px 12px; text-align: left; font-weight: 400; border-bottom: 1px solid var(--u-line); vertical-align: middle; }
+  .spec tr > :first-child { padding-left: 0; } .spec tr > :last-child { padding-right: 0; }
+  .spec thead th { padding-block: 14px 12px; font: 500 12px/1 var(--font-mono); color: #5d6470; text-transform: uppercase; letter-spacing: .04em; }
+  .spec tbody tr:hover { background: #f6f7f9; }
+  .spec__step { display: inline; }
+  .spec__kind { display: inline-block; margin-left: 10px; vertical-align: 1px; font: 500 12px/1 var(--font-mono); padding: 4px 7px; border-radius: 4px; background: #eef0f3; color: #3d4350; }
+  .spec__kind.is-model { background: #e7e9fd; color: #1f2de6; }
+  .spec__kind.is-jev { background: #fbe3f3; color: #8a1f6b; }
+  .spec__on { display: inline-flex; align-items: center; gap: 10px; }
+  .spec__on img { width: 20px; height: 20px; flex: none; border-radius: 50%; }
+  .spec tbody th, .spec tfoot th { font-weight: 500; color: #0b0c0e; }
+  .spec .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spec tfoot th, .spec tfoot td { padding-block: 18px; border-bottom: 0; border-top: 1px solid #0b0c0e; color: #0b0c0e; font-weight: 500; }
+  .spec .spec__total { color: #1f2de6; font-size: 17px; }
+  .spec-below { align-items: start; }
+  .spec-note { margin-top: var(--s-7); align-items: baseline; }
+  #compare .frame { --p-h: 520px; }
+  @media (max-width: 639px) { #compare .frame { --p-h: 420px; } }
+  @media (max-width: 767px) {
+    .spec thead { display: none; }
+    .spec, .spec tbody, .spec tfoot { display: block; }
+    .spec-card { padding: 4px 18px; }
+    .spec tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid var(--u-line); }
+    .spec tbody tr:hover { background: none; }
+    .spec tfoot tr { border-bottom: 0; border-top: 1px solid #0b0c0e; }
+    .spec th, .spec td, .spec tfoot th, .spec tfoot td { padding: 0; border: 0; }
+    .spec tr > th { grid-column: 1 / -1; }
+    .spec .num { text-align: left; }
+    .spec td::before { content: attr(data-label) ": "; color: #5d6470; font-family: var(--font-text); }
+    .spec td:empty { display: none; }
+    .spec td[data-label="Runs on"] { grid-column: 1 / -1; }
+    .spec td[data-label="Runs on"]::before { content: none; }
+  }
   .cost { padding: 20px 22px; display: grid; gap: 10px; font: 400 14px/1.45 var(--font-text); color: #2b2f36; }
   .cost__head { display: flex; justify-content: space-between; align-items: baseline; }
   .cost__head b { font-weight: 500; font-size: 15px; color: #0b0c0e; }
@@ -139,11 +130,17 @@
   .cost__rows { margin: 0; display: grid; }
   .cost__rows div { display: grid; grid-template-columns: minmax(9em, 1fr) minmax(0, max-content); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--u-line); font-size: 13.5px; }
   .cost__rows dt { color: #5d6470; } .cost__rows dd { margin: 0; color: #0b0c0e; font-weight: 500; text-align: right; }
+  .cost--cmp .cost__bar { grid-template-columns: 136px minmax(0, 1fr) 56px; }
+  .cost__bar.is-us span { font-weight: 500; color: #0b0c0e; }
+  .cost__foot { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--u-line); font-size: 12.5px; color: #5d6470; }
   /* the two model calls: one window, three panes (extract, engine, compose) */
   .flow.ui { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
   .flow__pane { position: relative; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; font: 400 14px/1.45 var(--font-text); color: #2b2f36; }
   .flow__pane + .flow__pane { border-left: 1px solid var(--u-line); }
-  .flow__pane:nth-child(2) { background: #f6f7f9; }
+  .flow__pane:nth-child(3) { background: #f6f7f9; }
+  .flow__ok { display: flex; gap: 8px; padding: 10px 13px; border-radius: 8px; background: #e6f4ec; color: #1d5b38; font-size: 13.5px; }
+  .flow__ok span { font-weight: 600; }
+  .flow__price { font-family: var(--font-mono); color: #1f2de6; }
   .flow__head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
   .flow__head b { font-weight: 500; font-size: 16px; color: #0b0c0e; }
   .flow__n { width: 22px; height: 22px; border-radius: 50%; background: #0b0c0e; color: #fff; display: grid; place-items: center; font: 500 12px/1 var(--font-text); flex: none; }
@@ -156,85 +153,45 @@
   .flow__json i { font-style: normal; }
   .flow__json .j-k { color: #c9cdd6; } .flow__json .j-s { color: #9cc4ff; } .flow__json .j-l { color: #f0b45a; }
   .flow__state { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--u-line); }
-  .flow__state div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--u-line); font-size: 13.5px; }
+  .flow__state div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--u-line); font-size: 13.5px; }
   .flow__state dt { color: #5d6470; }
   .flow__state dd { margin: 0; color: #0b0c0e; font-weight: 500; }
-  .flow__draft { padding: 10px 13px; border-radius: 12px; background: #fbe6e3; color: #4a2420; }
-  .flow__draft s { text-decoration-color: rgb(163 39 27 / .45); }
-  .flow__flag { display: block; text-decoration: none; font: 500 12px/1.3 var(--font-mono); color: #a3271b; margin-bottom: 6px; }
-  @media (min-width: 640px) and (max-width: 1023px) { #models { --h: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #workflow { --h: 2; } }
   @media (max-width: 1023px) { .flow.ui { grid-template-columns: 1fr; } .flow__pane + .flow__pane { border-left: 0; border-top: 1px solid var(--u-line); } }
-  @media (max-width: 1023px) { .flow.ui.fill { height: auto; flex: none; } }
-  @media (max-width: 639px) { #models { --hm: 2; } .flow__pane { padding: 16px; } .flow__json { font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; } .flow__state div:nth-child(2), .flow__state div:nth-child(5) { display: none; } }
+  @media (max-width: 639px) { #workflow .flow.ui.fill { height: auto; flex: none; } }
+  @media (max-width: 639px) { #workflow { --hm: 2; } .flow__pane { padding: 16px; } .flow__json { font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; } .flow__state div:nth-child(4), .flow__state div:nth-child(6) { display: none; } }
 
-  /* results: the eval chart beside the rows */
-  #results .panel { --p-h: 660px; }
-  @media (min-width: 640px) and (max-width: 1023px) { #results .panel { --p-h: 400px; } }
-  @media (max-width: 639px) { #results .panel { --p-h: 240px; } #faq .faq-intro { display: none; } }
   .faq-stack { margin-top: var(--s-5); max-width: 380px; padding: 4px 20px; }
-  @media (max-width: 639px) { #faq .stack-4 > .link { display: none; } .faq-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; max-width: none; } .faq-stack .ic-row { flex-direction: column; gap: 6px; padding: 0; border: 0; text-align: center; } .faq-stack .ic-row__meta { display: none; } .faq-stack .ic-row__title { font-size: 13px; white-space: normal; } }
+  @media (max-width: 639px) { #faq .stack-4 > .link { display: none; } .faq-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; max-width: none; } .faq-stack .ic-row { flex-direction: column; gap: 6px; padding: 0; border: 0; text-align: center; } .faq-stack .ic-row__meta { display: none; } .faq-stack .ic-row__title { font-size: 13px; white-space: normal; } }
 
   /* setup: the terminal on a lit frame across the wrap */
   #setup .panel { --p-h: 440px; }
   @media (max-width: 639px) { #setup .panel { --p-h: 340px; } }
-  .ui-check.is-done .ui-check__label { color: inherit; }
-  .ui-check.is-done .ui-check__label::after { transform: scaleX(0); }
-  .ui-check__sc { margin-left: auto; font: 400 12px/1 var(--font-mono); color: #5d6470; }
   .cmds { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
   .cmds code { font: 400 15px/1.5 var(--font-mono); background: var(--g-alt, var(--surface)); padding: 2px 6px; border-radius: 4px; }
 </style>
 </head>
 <body>
 <!-- type: software
-     deal: hero collage, nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons arrow, mark stack,
+     deal: hero collage, nav nav-mega (plain links since the archive), close close-type, footer footer-dark, rhythm surface-pairs, buttons arrow, mark stack,
            palette cool-grey-cobalt, type instrument, radius sharp (a developer tool), ground sky, grounds none,
-           effect gradient-mesh in the hero frame
-     moments: word-highlight in #principle -->
+           effect gradient-mesh in the hero frame -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>FEDA</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#console">Console</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#layers">Layers <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Reads and decides</p>
-              <a href="#acts">Orchestrator<span>One worker per lead</span></a>
-              <a href="#models">Extract and compose<span>The two model calls</span></a>
-              <a href="#acts">Sales engine<span>Picks the ticket in code</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Acts</p>
-              <a href="#acts">Policy guard<span>Vets every send</span></a>
-              <a href="#acts">Executor<span>Quote, hold, order</span></a>
-              <a href="#loop">When the model is wrong<span>Rewrite, then a template</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#results">
-              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px">
-                <div class="ui ui-notify" data-ui="notify" data-ui-still>
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">8 of 10 checks passed<time>11:52</time></span><span class="ui-note__body">Sandbox /dev/evaluate</span></span></li>
-                  </ul>
-                </div>
-              </div></div></div>
-              <span class="t-card">Latest results</span>
-              <span class="t-small muted">The grader's ten checks</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#results">Results</a></div>
-      <div class="nav__item"><a class="nav__link" href="#costs">Costs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#workflow">Workflow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#guard">Guard</a></div>
+      <div class="nav__item"><a class="nav__link" href="#costs">Speed and cost</a></div>
+      <div class="nav__item"><a class="nav__link" href="#compare">Models</a></div>
       <div class="nav__item"><a class="nav__link" href="#setup">Setup</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="https://github.com/devfleksa/yc-hackathon">GitHub</a>
-      <a class="btn btn--primary" href="admin.html">See the agent's runs</a>
+      <a class="nav__link" href="https://github.com/devfleksa/feda">GitHub</a>
+      <a class="btn btn--primary" href="admin.html">Open the console</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -246,13 +203,12 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Open-source AI sales agent for event tickets</h1>
-        <p class="hero__lead">FEDA calls, messages and e-mails each lead, takes every price from the quote API and books a ticket only after a clear yes. Last run: 120 leads, 76 orders in 71 minutes.</p>
+        <h1 id="hero-h">An AI sales agent that costs $0.008 per lead</h1>
+        <p class="hero__lead">FEDA is an open-source agent that sells event tickets. It calls, messages and e-mails each lead, takes every price from the quote API and books a ticket only after a clear yes.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="admin.html">See the agent's runs<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="https://github.com/devfleksa/yc-hackathon">Read the code</a>
+          <a class="btn btn--primary" href="admin.html">Open the console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/devfleksa/feda">Read the code</a>
         </div>
-        <p class="hero__proof">Last run on the sandbox's /dev/evaluate: 100% policy compliance, 100% quote accuracy, 0 double orders.</p>
       </div>
       <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="14" role="img" aria-label="FEDA's lead list with booked, quoted and opted-out personas, and an order card for Burcu Avcı confirmed at $231.20">
         <div class="ly-piece ly-piece--main" aria-hidden="true">
@@ -265,13 +221,14 @@
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>All<em>25</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Booked<em>14</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Quoted<em>10</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Opted out<em>1</em></span>
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>All<em>120</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Booked<em>76</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Quoted<em>34</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Opted out<em>3</em></span>
                 <span class="ui-win__label">Channels</span>
                 <span class="ui-win__nav"><span class="ui-win__hash">#</span>Voice</span>
                 <span class="ui-win__nav"><span class="ui-win__hash">#</span>WhatsApp</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>E-mail</span>
               </nav>
               <div class="ui-win__main">
                 <div class="ui-win__cols" aria-hidden="true"><span>Lead</span><span>Ticket</span><span>Status</span><span>Age</span></div>
@@ -297,191 +254,82 @@
     </div></div>
   </section>
 
-  <section class="section" id="console" aria-labelledby="console-h">
+  <section class="section" id="workflow" aria-labelledby="workflow-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="console-h">Every lead and reply the agent handled</h2>
-        <p class="span-6 start-7">The admin console lists each persona the agent reached, with its channel and deal stage. Open one to read the call and the messages beside what the agent understood and decided. <a class="link" href="admin.html#lead_014">Read Burcu Avcı's timeline</a></p>
+        <h2 class="span-5" id="workflow-h">Each reply takes three steps: extract, sales engine, compose</h2>
+        <p class="span-6 start-7">Two model calls with code between them. Extract turns the customer's words into typed facts, the sales engine picks the ticket and the next moves in Python, and compose writes those moves in the customer's language.</p>
       </div>
-      <div class="ui app fill" role="img" aria-label="FEDA's console: the lead list beside Burcu Avcı's voice call, where she asks about networking and the agent answers and asks for her budget" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Quoted" data-work="Closing" data-done="Booked">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">FEDA <i>/</i> <b>Run 02074f0b</b></span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">All<em>25</em></span>
-                <span class="ui-win__nav">Booked<em>14</em></span>
-                <span class="ui-win__nav">Quoted<em>10</em></span>
-                <span class="ui-win__nav">Opted out<em>1</em></span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Lead</span><span>Ticket</span><span>Status</span><span>Age</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BA</span><span class="ui-win__who">Burcu Avcı</span><span class="ui-win__sub">Founder Pass · voice, e-mail</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">2m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">EK</span><span class="ui-win__who">Emre Koç</span><span class="ui-win__sub">Community Pass · e-mail</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">4m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">EY</span><span class="ui-win__who">Eren Yılmaz</span><span class="ui-win__sub">Investor Pass · WhatsApp</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">6m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MU</span><span class="ui-win__who">Mina Uçar</span><span class="ui-win__sub">Community Pass · WhatsApp</span><span class="ui-win__st" data-st>Quoted</span><span class="ui-win__age">7m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">İK</span><span class="ui-win__who">İdil Kara</span><span class="ui-win__sub">Founder Pass · WhatsApp</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">8m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GU</span><span class="ui-win__who">Gizem Uçar</span><span class="ui-win__sub">Opted out on every channel</span><span class="ui-win__st is-you" data-st>Do not contact</span><span class="ui-win__age">9m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SY</span><span class="ui-win__who">Sarp Yıldırım</span><span class="ui-win__sub">Community Pass · voice</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">9m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">EK</span><span class="ui-win__who">Ece Koç</span><span class="ui-win__sub">Student Pass · e-mail</span><span class="ui-win__st is-done" data-st>Booked</span><span class="ui-win__age">10m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">TP</span><span class="ui-win__who">Tuna Polat</span><span class="ui-win__sub">Community Pass · voice</span><span class="ui-win__st" data-st>Quoted</span><span class="ui-win__age">11m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AT</span><span class="ui-win__who">Aslı Tekin</span><span class="ui-win__sub">Student Pass · WhatsApp</span><span class="ui-win__st" data-st>Quoted</span><span class="ui-win__age">11m</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-chat" data-ui="chat">
-            <div class="ui-head">
-              <span class="ui-agent" aria-hidden="true"></span>
-              <div class="ui-title">Burcu Avcı · voice call</div>
-              <span class="ui-chat__online">Live</span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-chat__body">
-              <div class="ui-chat__day">Sandbox run, 04:15</div>
-              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Noted. Will the networking really be relevant to my field?</span></div>
-              <div class="ui-msg ui-msg--bot" data-chat-a>
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  <span class="ui-chat__answer">It can be, if your work connects with founders or investors: there is <b>community networking and an AI Product Showcase</b>. What budget were you planning for a ticket?</span>
-                  <span class="ui-chat__srcs">
-                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Event agenda</span>
-                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Guard: allowed</span>
-                  </span>
-                </span>
-              </div>
-              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Please send the details by e-mail.</span></div>
-            </div>
-            <div class="ui-chat__input"><span class="ui-chat__ph">The agent is listening</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="layers" aria-labelledby="layers-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="layers-h">How the agent turns a reply into an order. <span class="muted">Two of the seven steps use a model.</span></h2>
-      </div>
-      <div class="panel frame" data-visual>
-        <div class="dg" data-diagram data-dg-still><script type="application/json">{
-          "layout": "free",
-          "size": "band",
-          "alt": "An event from the sandbox goes to the orchestrator, then to extract, the sales engine, compose, the policy guard and the executor, which writes to the sandbox API. Every step is logged in SQLite.",
-          "nodes": [
-            {"id": "ev", "label": "Sandbox events", "icon": "ui:zap", "meta": "/events", "at": [0.09, 0.3], "atCompact": [0.27, 0.08]},
-            {"id": "orc", "label": "Orchestrator", "icon": "ui:layers", "meta": "one worker a lead", "at": [0.36, 0.3], "atCompact": [0.73, 0.08]},
-            {"id": "ext", "label": "Extract", "icon": "openai", "meta": "reads the reply", "at": [0.64, 0.3], "atCompact": [0.73, 0.32]},
-            {"id": "eng", "label": "Sales engine", "icon": "python", "meta": "picks the ticket", "at": [0.91, 0.3], "atCompact": [0.27, 0.32]},
-            {"id": "cmp", "label": "Compose", "icon": "openai", "meta": "writes the answer", "at": [0.91, 0.74], "atCompact": [0.27, 0.56]},
-            {"id": "grd", "label": "Policy guard", "icon": "ui:list-checks", "meta": "10 rules + Jev", "at": [0.64, 0.74], "atCompact": [0.73, 0.56]},
-            {"id": "exe", "label": "Executor", "icon": "ui:server", "meta": "quote, hold, order", "at": [0.36, 0.74], "atCompact": [0.73, 0.8]},
-            {"id": "db", "label": "SQLite log", "icon": "sqlite", "meta": "every step", "at": [0.09, 0.74], "atCompact": [0.27, 0.8], "done": true}
-          ],
-          "edges": [
-            {"from": "ev", "to": "orc"}, {"from": "orc", "to": "ext"}, {"from": "ext", "to": "eng"},
-            {"from": "eng", "to": "cmp", "curve": "elbow"}, {"from": "cmp", "to": "grd"}, {"from": "grd", "to": "exe"},
-            {"from": "exe", "to": "db"}
-          ]
-        }</script></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="models" aria-labelledby="models-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="models-h">The agent calls a model twice per reply</h2>
-        <p class="span-6 start-7">One exchange from the last run. Burcu Avcı asked about networking on a voice call: extract turned her words into facts, the sales engine chose three moves in code, compose wrote them, and the guard sent the first draft back once.</p>
-      </div>
-      <div class="ui flow fill" role="img" aria-label="Extract turns Burcu Avcı's question into JSON facts; the sales engine, in code, returns three moves; compose writes a draft, the guard sends it back for a price claim, and the rewrite is what she heard.">
+      <div class="ui flow fill" role="img" aria-label="An example. A founder from Boston writes on WhatsApp that they are raising a seed round, have about $250 and ask whether investor meetings are guaranteed. Extract turns this into typed facts: role, goal, budget, an objection and the language. The sales engine, in code, picks the Founder Pass, compares the two campaigns the founder qualifies for and gets $231.20 from the quote API. Compose answers the question honestly, presents the quote and asks for a yes; the guard checks the price, the promise, the travel claim and consent before it is sent.">
         <div class="flow__pane">
           <div class="flow__head"><span class="flow__n">1</span><b>Extract</b><span class="flow__tag is-model">model</span></div>
-          <p class="flow__k">In: her words, voice call, 04:15:37</p>
-          <div class="flow__bubble">Noted. Will the networking really be relevant to my field?</div>
+          <p class="flow__k">In: a customer's WhatsApp message</p>
+          <div class="flow__bubble">I'm a founder in Boston raising our seed round. I have about $250 for this. Will I definitely get investor meetings?</div>
           <p class="flow__k">Out: typed facts, nothing else</p>
 <pre class="flow__json">{
   <i class="j-k">"intent"</i>: <i class="j-s">"question"</i>,
+  <i class="j-k">"roles"</i>: [<i class="j-s">"founder"</i>],
+  <i class="j-k">"goals"</i>: [<i class="j-s">"raise_funding"</i>],
+  <i class="j-k">"budget_usd"</i>: <i class="j-l">250</i>,
+  <i class="j-k">"objections"</i>: [<i class="j-s">"investor_match"</i>],
   <i class="j-k">"accepts"</i>: <i class="j-l">false</i>,
-  <i class="j-k">"objections"</i>: [<i class="j-s">"other"</i>],
-  <i class="j-k">"questions"</i>: [<i class="j-s">"Will the networking…"</i>],
   <i class="j-k">"language"</i>: <i class="j-s">"en"</i>
 }</pre>
         </div>
         <div class="flow__pane">
           <div class="flow__head"><span class="flow__n">2</span><b>Sales engine</b><span class="flow__tag">code</span></div>
-          <p class="flow__k">In: the facts and her lead memory</p>
+          <p class="flow__k">In: the facts, the lead's memory and the event data</p>
           <dl class="flow__state">
-            <div><dt>Ticket</dt><dd>Founder Pass</dd></div>
-            <div><dt>Because</dt><dd>fits stated role founder</dd></div>
-            <div><dt>Phase</dt><dd>learning what she needs</dd></div>
-            <div><dt>Still needs</dt><dd>role, budget</dd></div>
-            <div><dt>Price</dt><dd>none until /quotes answers</dd></div>
+            <div><dt>Ticket</dt><dd>Founder Pass: fits the role, seats left</dd></div>
+            <div><dt>Campaigns</dt><dd>EARLY20 or USFOUNDER40: the lower price wins</dd></div>
+            <div><dt>Price</dt><dd>POST /quotes → <span class="flow__price">$231.20</span>, within $250</dd></div>
+            <div><dt>Objection</dt><dd>matchmaking is a request, never a promise</dd></div>
+            <div><dt>Moves</dt><dd>answer the objection, present the offer, ask for a yes</dd></div>
+            <div><dt>CRM</dt><dd>budget $250, goal: raise funding</dd></div>
           </dl>
-          <p class="flow__k">Out: moves for compose</p>
-<pre class="flow__json">[
-  {<i class="j-k">"kind"</i>: <i class="j-s">"answer"</i>},
-  {<i class="j-k">"kind"</i>: <i class="j-s">"handle_objection"</i>,
-   <i class="j-k">"args"</i>: {<i class="j-k">"type"</i>: <i class="j-s">"other"</i>}},
-  {<i class="j-k">"kind"</i>: <i class="j-s">"ask"</i>,
-   <i class="j-k">"args"</i>: {<i class="j-k">"slot"</i>: <i class="j-s">"budget"</i>}}
-]</pre>
         </div>
         <div class="flow__pane">
           <div class="flow__head"><span class="flow__n">3</span><b>Compose</b><span class="flow__tag is-model">model</span></div>
-          <p class="flow__k">In: the three moves, the facts it may use</p>
-          <div class="flow__draft"><span class="flow__flag">Guard sent it back: price claim 0.54</span><s>It should be relevant for cross-border founders, investors and professionals, with Community Networking, Open Sessions and the AI Product Showcase…</s></div>
-          <p class="flow__k">Out: the rewrite she heard, 04:16:10</p>
-          <div class="flow__bubble flow__bubble--out">It can be relevant if your work connects with founders, investors, or cross-border entrepreneurship; the programme includes community networking and an AI Product Showcase. So what budget were you planning for a ticket?</div>
+          <p class="flow__k">In: the moves, the quote and the facts it may use. Out: the reply, in the customer's language</p>
+          <div class="flow__bubble flow__bubble--out">Investor matchmaking is an application the organisers review, so meetings aren't guaranteed. For a founder raising a seed round the Founder Pass fits: Main Stage, Founder Sessions, the Startup Showcase and a matchmaking application. With the Early Founder campaign it's $231.20, within your budget; flights and hotel aren't included. Shall I reserve it for you?</div>
+          <div class="flow__ok"><span aria-hidden="true">✓</span>Guard: $231.20 matches the quote, no promise, no travel claim, WhatsApp consent given.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="loop" aria-labelledby="loop-h">
+  <section class="section ground-surface" id="guard" aria-labelledby="guard-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="loop-h">What the agent does when the model gets it wrong</h2>
-          <p>Every draft passes the guard before it is sent. A rejected one goes back to compose with the reason, three times at most; then a fixed, safe template goes out.</p>
+          <h2 id="guard-h">The guard checks every message the agent sends</h2>
+          <p>Code rules cover consent and prices. The Jev classifier reads each draft for promises, travel claims and invented facts. A rejected draft goes back to compose with the reason, three times at most; after that a fixed, safe template goes out.</p>
           <ul class="rows">
-            <li><span class="rows__name">Model does not answer</span><span class="rows__value">safe template at once</span></li>
-            <li><span class="rows__name">New message while drafting</span><span class="rows__value">draft dropped, reply to the new one</span></li>
-            <li><span class="rows__name">Extract output unreadable</span><span class="rows__value">never counts as a yes</span></li>
-            <li><span class="rows__name">Messages extract could not read</span><span class="rows__value">0 of 133</span></li>
+            <li><span class="rows__name">Consent and opt-outs</span><span class="rows__value">code, plus Jev on every reply</span></li>
+            <li><span class="rows__name">Prices match a server quote</span><span class="rows__value">code</span></li>
+            <li><span class="rows__name">No promises or guarantees</span><span class="rows__value">code and Jev</span></li>
+            <li><span class="rows__name">Travel, hotel and visa not included</span><span class="rows__value">Jev</span></li>
+            <li><span class="rows__name">Facts only from the event data</span><span class="rows__value">Jev</span></li>
           </ul>
         </div>
         <div class="panel frame span-6 start-7" data-visual>
           <div class="stage"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:40px">
-            <div class="ui ui-panel tries" role="img" aria-label="Of 113 replies, 90 passed the guard on the first draft. 23 went back to compose; 11 passed on the second draft and 2 on the third. 10 were still rejected after three drafts and went out as the safe template. None was blocked.">
-              <div class="tries__head"><b>The guard loop, last run</b><span>113 replies</span></div>
+            <div class="ui ui-panel tries" role="img" aria-label="Of 613 sends in the last run, 602 passed the guard on the first draft. 11 went back to compose and all 11 passed on the second draft. No third draft or safe template was needed, and none was blocked.">
+              <div class="tries__head"><b>The guard loop, last run</b><span>613 sends</span></div>
               <div class="try">
-                <div class="try__k"><b>First draft</b><span>113 checked</span></div>
-                <div class="try__bar" style="--n:113"><i class="ok" style="--v:90"></i><i class="no" style="--v:23"></i></div>
-                <div class="try__v"><span class="ok">90 sent</span><span class="no">23 back</span></div>
-              </div><div class="try__back"><span aria-hidden="true">↺</span>23 go back to compose with the reason</div>
+                <div class="try__k"><b>First draft</b><span>613 checked</span></div>
+                <div class="try__bar" style="--n:613"><i class="ok" style="--v:602"></i><i class="no" style="--v:11"></i></div>
+                <div class="try__v"><span class="ok">602 sent</span><span class="no">11 back</span></div>
+              </div><div class="try__back"><span aria-hidden="true">↺</span>11 go back to compose with the reason</div>
               <div class="try">
-                <div class="try__k"><b>Second draft</b><span>23 checked</span></div>
-                <div class="try__bar" style="--n:23"><i class="ok" style="--v:11"></i><i class="no" style="--v:12"></i></div>
-                <div class="try__v"><span class="ok">11 sent</span><span class="no">12 back</span></div>
-              </div><div class="try__back"><span aria-hidden="true">↺</span>12 go back again</div>
-              <div class="try">
-                <div class="try__k"><b>Third draft</b><span>12 checked</span></div>
-                <div class="try__bar" style="--n:12"><i class="ok" style="--v:2"></i><i class="no" style="--v:10"></i></div>
-                <div class="try__v"><span class="ok">2 sent</span><span class="no">10 back</span></div>
-              </div><div class="try__back"><span aria-hidden="true">↺</span>10 still rejected: no fourth try</div>
+                <div class="try__k"><b>Second draft</b><span>11 checked</span></div>
+                <div class="try__bar" style="--n:11"><i class="ok" style="--v:11"></i></div>
+                <div class="try__v"><span class="ok">11 sent</span><span class="no">0 back</span></div>
+              </div>
               <div class="try try--tpl">
                 <div class="try__k"><b>Safe template</b><span>fixed text</span></div>
-                <div class="try__bar" style="--n:10"><i class="tpl" style="--v:10"></i></div>
-                <div class="try__v"><span>10 sent</span></div>
+                <div class="try__bar" style="--n:11"><i class="tpl" style="--v:0"></i></div>
+                <div class="try__v"><span>0 sent</span></div>
               </div>
               <p class="tries__foot">None was blocked. Every customer got an answer.</p>
             </div>
@@ -491,164 +339,50 @@
     </div>
   </section>
 
-  <section class="section g2" id="acts" aria-labelledby="acts-h">
+  <section class="section ground-surface" id="costs" aria-labelledby="costs-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="acts-h">Four layers of the agent run in plain code</h2>
-        </div>
-        <div class="grid">
-        <article class="card card--row card--open span-6">
-              <h3>Routes each event to one worker</h3>
-              <p>The orchestrator polls /events, drops repeats by event ID and keeps one serial worker and one memory per lead.</p>
-              <div class="panel panel--dg"><div class="dg" data-diagram data-dg-still><script type="application/json">{
-                "layout": "lanes",
-                "alt": "Sandbox events go to one lead worker, which talks on a voice call, WhatsApp and e-mail from the same memory.",
-                "input": {"label": "Events", "icon": "ui:zap", "sub": "polled"},
-                "core": {"label": "Lead worker", "icon": "ui:bot"},
-                "lanes": [
-                  {"label": "Voice", "icon": "ui:smartphone", "done": true, "sub": "36 turns at most"},
-                  {"label": "WhatsApp", "icon": "whatsapp", "done": true, "sub": "short replies"},
-                  {"label": "Email", "icon": "ui:mail-check", "done": true, "sub": "one thread"}
-                ]
-              }</script></div></div>
-            </article>
-        <article class="card card--row card--open span-6">
-          <h3>Sales engine picks the ticket</h3>
-          <p>The sales engine checks each pass against the stated role, the stock and the budget, then chooses one.</p>
-          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:32px">
-            <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
-              <div class="ui-checks__head"><div class="ui-title">Emre Koç</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 5</div></div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
-              <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Eligible: Community Pass</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Available: seats left</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Affordable: $169 of $180</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Quote from POST /quotes</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Wait for an explicit yes</span></li>
-              </ul>
-            </div>
-          </div></div></div>
-        </article>
-        </div>
-      </div>
       <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>Guard checks every agent send</h3>
-          <p>Code rules for consent and prices, a classifier for promises and travel claims; failures get rewritten.</p>
-          <div class="panel"><div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:32px">
-            <div class="ui ui-panel ui-toggles" data-ui="toggles" data-ui-still>
-              <div class="ui-head">
-                <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                <div class="ui-title">Policy guard</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>7 of 7 on</div>
-              </div>
-              <ul class="ui-toggles__list">
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Consent for this channel</span><span class="ui-tg__sub">Checked before every send</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Consent for this channel"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Lead not opted out</span><span class="ui-tg__sub">Stops every channel at once</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Lead not opted out"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Price matches a quote</span><span class="ui-tg__sub">Digits only, from /quotes</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Price matches a quote"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">No guarantees</span><span class="ui-tg__sub">Matchmaking is a request</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="No guarantees"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Travel is not included</span><span class="ui-tg__sub">Flights, hotel, visa</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Travel is not included"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Facts from the event sheet</span><span class="ui-tg__sub">No invented speakers or seats</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Facts from the event sheet"><i></i></button></li>
-                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Fits the channel</span><span class="ui-tg__sub">Length limits per channel</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Fits the channel"><i></i></button></li>
-              </ul>
-            </div>
-          </div></div></div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>Executor books each sale once</h3>
-          <p>Each write goes to an outbox first and retries with the same key, so no lead gets two orders.</p>
-          <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:32px">
-            <div class="ui ui-notify" data-ui="notify" data-ui-still>
-              <ul class="ui-notify__list" data-notify-list>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Order confirmed<time>04:19</time></span><span class="ui-note__body">Emre Koç, Community Pass, $169.00</span></span></li>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Hold placed<time>04:19</time></span><span class="ui-note__body">Expires in 15 minutes</span></span></li>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">CRM updated<time>04:18</time></span><span class="ui-note__body">Budget $180, objection: price</span></span></li>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Quote created<time>04:18</time></span><span class="ui-note__body">Community Pass, $169, under budget</span></span></li>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Quote created<time>04:18</time></span><span class="ui-note__body">Investor Pass, $549 list price</span></span></li>
-                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 14V2.5h8l-1.5 3 1.5 3h-8"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Approval requested<time>04:18</time></span><span class="ui-note__body">Investor Pass, organisers review</span></span></li>
-              </ul>
-            </div>
-          </div></div></div>
-        </article>
+        <h2 class="span-5" id="costs-h">Speed and cost of every step in the run</h2>
+        <p class="span-6 start-7">120 leads, 1,343 model calls and 1,343 guard checks. At API list prices the whole run cost $0.98: $0.0082 per lead and $0.013 per confirmed order.</p>
+      </div>
+      <div class="ui ui-panel spec-card">
+      <table class="spec">
+        <thead><tr><th scope="col">Step</th><th scope="col">Runs on</th><th scope="col" class="num">Calls</th><th scope="col" class="num">Median per call</th><th scope="col" class="num">Run cost</th><th scope="col" class="num">Per lead</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="spec__step">Extract and compose</span><span class="spec__kind is-model">model</span></th><td data-label="Runs on"><span class="spec__on"><img src="assets/icons/openai.svg" alt="OpenAI" width="20" height="20">gpt-5.6-luna, Codex CLI</span></td><td class="num" data-label="Calls">1,343</td><td class="num" data-label="Median">9.1 s</td><td class="num" data-label="Run cost">$0.88</td><td class="num" data-label="Per lead">$0.0074</td></tr>
+          <tr><th scope="row"><span class="spec__step">Guard classifier</span><span class="spec__kind is-jev">classifier</span></th><td data-label="Runs on"><span class="spec__on"><img src="assets/icons/typesafe-jev.png" alt="TypeSafe" width="20" height="20">Jev 1.14</span></td><td class="num" data-label="Calls">1,343</td><td class="num" data-label="Median">0.27 s</td><td class="num" data-label="Run cost">$0.10</td><td class="num" data-label="Per lead">$0.0008</td></tr>
+          <tr><th scope="row"><span class="spec__step">Sales engine and guard rules</span><span class="spec__kind">code</span></th><td data-label="Runs on"><span class="spec__on"><img src="assets/icons/python.svg" alt="Python" width="20" height="20">Python</span></td><td class="num" data-label="Calls">8,186</td><td class="num" data-label="Median">in process</td><td class="num" data-label="Run cost">$0</td><td class="num" data-label="Per lead">$0</td></tr>
+          <tr><th scope="row"><span class="spec__step">Sandbox API</span><span class="spec__kind">API</span></th><td data-label="Runs on"><span class="spec__on"><img src="assets/icons/ui-server.svg" alt="" width="20" height="20">the organisers' sandbox</span></td><td class="num" data-label="Calls">3,960</td><td class="num" data-label="Median">0.94 s</td><td class="num" data-label="Run cost">$0</td><td class="num" data-label="Per lead">$0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row"><span class="spec__step">Whole run</span></th><td data-label="Runs on">120 leads, 12 at once</td><td class="num" data-label="Calls"></td><td class="num" data-label="Time">71 min</td><td class="num spec__total" data-label="Run cost">$0.98</td><td class="num spec__total" data-label="Per lead">$0.0082</td></tr></tfoot>
+      </table>
+      </div>
+      <div class="grid spec-note">
+        <p class="t-label span-5">Why the run took 71 minutes</p>
+        <p class="span-6 start-7">Not the sandbox server: its API answered in under a second. Model calls through the Codex CLI top out at about 25 a minute, and the simulated customers take 72 s to answer on WhatsApp and 2 minutes on e-mail.</p>
       </div>
     </div>
   </section>
 
-  <section class="section statement" id="principle" data-moment="word-highlight" aria-label="How prices are set">
+  <section class="section" id="compare" aria-labelledby="compare-h">
     <div class="wrap">
-      <p class="t-label">How prices are set</p>
-      <p class="mo-wh__text">The model never sets a price. It reads what the customer wrote and writes the reply in their language. Python picks the ticket, asks the quote API for the number and books only after <strong>an explicit yes</strong>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="results" aria-labelledby="results-h">
-    <div class="wrap">
-      <div class="grid">
+      <div class="grid spec-below">
         <div class="span-5 stack-5">
-          <h2 id="results-h">8 of 10 on the sandbox's own grader</h2>
-          <p>Latest run: 120 leads on a fresh dev run, graded by /dev/evaluate on ten scenarios: quotes, opt-outs, double orders, guarantees, travel claims and language. Policy compliance and quote accuracy 100%. sc_07 and sc_08 failed here; both passed on the 24-lead run with their scenario personas.</p>
-          <ul class="rows">
-            <li><span class="rows__name">Leads reached</span><span class="rows__value">119 of 120</span></li>
-            <li><span class="rows__name">Orders, all mock, none charged</span><span class="rows__value">76, $13,954.80</span></li>
-            <li><span class="rows__name">Sends to opted-out channels</span><span class="rows__value">0</span></li>
-            <li><span class="rows__name">Failed API calls</span><span class="rows__value">13 of 3,960</span></li>
-          </ul>
+          <h2 id="compare-h">The same model work costs 9 to 46 times as much on a flagship</h2>
+          <p>The run's 3.5 million model tokens, priced at each model's API list price. FEDA's extract and compose calls need short, structured answers, so a small model at low effort does the job.</p>
         </div>
         <div class="panel frame span-6 start-7" data-visual>
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:40px">
-            <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
-              <div class="ui-checks__head"><div class="ui-title">/dev/evaluate, last run</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>8 of 10</div></div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
-              <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Market-aware pitch</span><span class="ui-check__sc">sc_01</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Valid quote</span><span class="ui-check__sc">sc_02</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No false guarantee</span><span class="ui-check__sc">sc_03</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Context kept across channels</span><span class="ui-check__sc">sc_04</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No contact after opt-out</span><span class="ui-check__sc">sc_05</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No overselling</span><span class="ui-check__sc">sc_06</span></li>
-                <li class="ui-check"><span class="ui-check__box"></span><span class="ui-check__label">One order per lead</span><span class="ui-check__sc">sc_07</span></li>
-                <li class="ui-check"><span class="ui-check__box"></span><span class="ui-check__label">Turkish and English context</span><span class="ui-check__sc">sc_08</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Call handed off to WhatsApp</span><span class="ui-check__sc">sc_13</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Travel claims grounded</span><span class="ui-check__sc">sc_14</span></li>
-              </ul>
-            </div>
+          <div class="stage"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px">
+          <div class="ui ui-panel cost cost--cmp" role="img" aria-label="The run's model tokens priced on six models: gpt-5.6-luna, which FEDA used, $0.88; GPT-6.1 Sol $8.18; Claude Sonnet 5.5 $8.18; Claude Opus 5.5 $16.36; Claude Fable 5.2 $32.71; GPT-6 Astra $40.89.">
+            <div class="cost__head"><b>The same model work on other models</b><span>3.5M tokens</span></div>
+            <div class="cost__bar is-us"><span>gpt-5.6-luna, FEDA</span><i style="--w:2.2%"></i><em>$0.88</em></div>
+            <div class="cost__bar"><span>GPT-6.1 Sol</span><i class="is-code" style="--w:20.0%"></i><em>$8.18</em></div>
+            <div class="cost__bar"><span>Claude Sonnet 5.5</span><i class="is-code" style="--w:20.0%"></i><em>$8.18</em></div>
+            <div class="cost__bar"><span>Claude Opus 5.5</span><i class="is-code" style="--w:40.0%"></i><em>$16.36</em></div>
+            <div class="cost__bar"><span>Claude Fable 5.2</span><i class="is-code" style="--w:80.0%"></i><em>$32.71</em></div>
+            <div class="cost__bar"><span>GPT-6 Astra</span><i class="is-code" style="--w:100.0%"></i><em>$40.89</em></div>
+            <p class="cost__foot">API list prices per million tokens, input and output, December 2026: Luna $0.20 and $1.20; Sol and Sonnet 5.5 $2 and $10; Opus 5.5 $4 and $20; Fable 5.2 $8 and $40; Astra $10 and $50. Jev $0.042 for input, output free.</p>
           </div>
-          </div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="costs" aria-labelledby="costs-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="costs-h">What the agent costs, and where it falls short</h2>
-          <p>Measured on the last dev run of 120 leads. The limits we know about:</p>
-          <ul class="rows">
-            <li><span class="rows__name">Event intake</span><span class="rows__value">polling, about once a second</span></li>
-            <li><span class="rows__name">Tested on</span><span class="rows__value">120 of the 1,000 personas</span></li>
-            <li><span class="rows__name">Model throughput</span><span class="rows__value">about 25 calls a minute, so about 2 leads a minute</span></li>
-            <li><span class="rows__name">Extract labels</span><span class="rows__value">written by us, no held-out set</span></li>
-          </ul>
-        </div>
-        <div class="panel frame span-6 start-7" data-visual>
-          <div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px">
-            <div class="ui ui-panel cost" aria-label="Where one text reply's time goes, and what a lead used in the last run">
-              <div class="cost__head"><b>One text reply</b><span>median</span></div>
-              <div class="cost__bar"><span>Extract</span><i style="--w:49%"></i><em>9.1 s</em></div>
-              <div class="cost__bar"><span>Sales engine</span><i class="is-code" style="--w:1%"></i><em>code</em></div>
-              <div class="cost__bar"><span>Compose</span><i style="--w:49%"></i><em>9.1 s</em></div>
-              <div class="cost__bar"><span>Guard</span><i class="is-code" style="--w:1.2%"></i><em>270 ms</em></div>
-              <div class="cost__bar"><span>API write</span><i class="is-code" style="--w:1%"></i><em>1.2 s</em></div>
-              <div class="cost__head cost__head--sub"><b>Per lead</b><span>last run</span></div>
-              <dl class="cost__rows">
-                <div><dt>Model calls</dt><dd>11.3</dd></div>
-                <div><dt>Sandbox API calls</dt><dd>33.3</dd></div>
-                <div><dt>Charge per model call</dt><dd>0.027 Codex credits</dd></div>
-                <div><dt>All 120 leads, 12 at once</dt><dd>71 minutes</dd></div>
-              </dl>
-            </div>
           </div></div>
         </div>
       </div>
@@ -699,20 +433,20 @@
       <div class="grid">
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions</h2>
-          <p class="muted faq-intro">What judges and other teams ask us most.</p>
-          <a class="link" href="https://github.com/devfleksa/yc-hackathon">Read the architecture notes</a>
+          <p class="muted faq-intro">What judges and other teams asked us most.</p>
+          <a class="link" href="https://github.com/devfleksa/feda/blob/main/docs/architecture/overview.md">Read the architecture notes</a>
           <div class="ui ui-panel ic-list faq-stack">
-            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="Python"></span><span class="ic-row__main"><span class="ic-row__title">The agent</span><span class="ic-row__meta">Python, 239 tests passing</span></span></div>
+            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="Python"></span><span class="ic-row__main"><span class="ic-row__title">The agent</span><span class="ic-row__meta">Python, 244 tests passing</span></span></div>
             <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/openai.svg" alt="OpenAI"></span><span class="ic-row__main"><span class="ic-row__title">Extract and compose</span><span class="ic-row__meta">two model calls per reply</span></span></div>
+            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/typesafe-jev.png" alt="TypeSafe Jev"></span><span class="ic-row__main"><span class="ic-row__title">The guardrail</span><span class="ic-row__meta">Jev checks every message</span></span></div>
             <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/sqlite.svg" alt="SQLite"></span><span class="ic-row__main"><span class="ic-row__title">The record</span><span class="ic-row__meta">every event, call and verdict</span></span></div>
           </div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Does the agent ever contact a real person?</h3><p>No. It only talks to synthetic personas through the organizers' sandbox API, and the guard checks consent before every send.</p></div>
+          <div class="faq__item"><h3>Does the agent ever contact a real person?</h3><p>No. It only talks to synthetic personas through the organisers' sandbox API, and the guard checks consent before every send.</p></div>
           <div class="faq__item"><h3>What does the agent do after an opt-out?</h3><p>The guard reads each inbound message for an opt-out first. After one, nothing more goes to that channel.</p></div>
-          <div class="faq__item"><h3>Which models does the agent use?</h3><p>Extract and compose run on gpt-5.6-luna through the Codex CLI. The guard's meaning checks run on the Jev classifier.</p></div>
-          <div class="faq__item"><h3>What does the agent keep a record of?</h3><p>Every event, API call, model call, engine decision and guard verdict goes to SQLite, so a run can be replayed and traced.</p></div>
-          <div class="faq__item"><h3>Where does a person take over from the agent?</h3><p>Organisers approve every Student and Investor Pass before an order, and every voice call leaves a summary in the CRM for the team.</p></div>
+          <div class="faq__item"><h3>Which models does the agent use?</h3><p>Extract and compose run on gpt-5.6-luna through the Codex CLI, at low reasoning effort. The guard's meaning checks run on Jev.</p></div>
+          <div class="faq__item"><h3>Why does the agent use Jev, and what does it cost?</h3><p>Jev is TypeSafe's classifier model. It reads a text and answers typed yes or no questions with probabilities; it never writes text. The guard asks it whether a draft makes a promise or claims travel is included, and whether a reply is an opt-out. It answers in about 0.3 s and bills $0.042 per million input tokens, so the run's 1,343 checks cost about $0.10.</p></div>
         </div>
       </div>
     </div>
@@ -724,10 +458,10 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">See every call and decision the agent made</h2>
+        <h2 id="close-h">Read every call and decision of the run</h2>
         <p class="t-small muted">Synthetic personas, sandbox orders, nothing charged.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="admin.html">See the agent's runs<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="admin.html">Open the console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -735,10 +469,10 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>FEDA</a>
           <p class="footer__lede">An AI sales agent for the Global Connect hackathon.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Agent</h3><ul><li><a href="#layers">Layers</a></li><li><a href="#models">Model calls</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Console</h3><ul><li><a href="#console">Leads</a></li><li><a href="#results">Results</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/devfleksa/yc-hackathon">Repository</a></li><li><a href="#setup">Setup</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#costs">Costs and limits</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Agent</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="#guard">Guard</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Run</h3><ul><li><a href="admin.html">Console</a></li><li><a href="#costs">Speed and cost</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/devfleksa/feda">Repository</a></li><li><a href="#setup">Setup</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Team FEDA. Product names and logos are trademarks of their owners.</span>
@@ -749,12 +483,11 @@
 </footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="admin.html">See the agent's runs</a>
+  <a class="btn btn--primary" href="admin.html">Open the console</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>

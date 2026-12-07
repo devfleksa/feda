@@ -1,6 +1,6 @@
 /* FEDA console. Reads data/run.json and data/leads/<id>.json (written by scripts/export_dashboard.py)
    and renders one page per sidebar item. Routes: #overview, #leads, #lead/<id>, #orders, #activity,
-   #consent, #guard, #grader. run.json is re-read every 30 s, so a re-export shows up without a reload.
+   #consent, #guard, #reliability, #grader. The page reads one exported run; reload after a re-export.
    Engine and guard codes are translated into plain words here; the raw code stays visible in a pill. */
 (() => {
   'use strict';
@@ -19,6 +19,10 @@
   const av = (l, lg) => `<span class="av${lg ? ' av--lg' : ''}" style="--av:${tone(l.id)}" aria-hidden="true">${esc(initials(l.name))}</span>`;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+  const num = (v) => (v == null ? '–' : Number(v).toLocaleString('en-US'));
+  const usd4 = (v) => (v == null ? '–' : `$${Number(v).toFixed(4)}`);   // small amounts: $0.0074
+  const sec = (v) => (v == null ? '–' : dur(Math.round(v)));
+  const model = (m) => String(m || '').split(':').pop();
 
   /* ---------- the words ---------- */
   const STATUS = { booked: 'Booked', quoted: 'Quoted', talking: 'In conversation', contacted: 'Contacted', opted_out: 'Opted out', not_reached: 'Not reached', booked_before: 'Booked before the run' };
@@ -93,7 +97,6 @@
     const ev = RUN.eval?.results || [];
     const counts = { leads: RUN.leads.length, orders: (RUN.orders || []).length, rewrites: (RUN.rewrites || []).length, grader: ev.length ? `${ev.filter((r) => r.pass).length}/${ev.length}` : '' };
     document.querySelectorAll('[data-count]').forEach((b) => { b.textContent = counts[b.dataset.count] ?? ''; });
-    $('#bar-right').textContent = `Snapshot ${(RUN.exported_at || '').slice(11, 16)} UTC · refreshes every 30 s`;
   }
 
   const crumbs = (parts) => {
@@ -129,7 +132,7 @@
     const orders = (RUN.orders || []).slice(-5).reverse();
     main.innerHTML = `
       ${head(`Run ${esc(RUN.run_id.slice(0, 8))}`, `Sandbox dev run, agent ${esc(RUN.agent_version || '')}, ${esc((w.start || '').slice(0, 10))} ${hm(w.start)}–${hm(w.end)} UTC`)}
-      <p class="lede">In <b>${mins} minutes</b> the agent talked to <b>${t.reached} leads</b> on voice, WhatsApp and e-mail and booked <b>${t.booked} orders</b> worth <b>${usd(t.revenue_usd)}</b> (mock, nothing charged). It sent <b>${t.sends_after_revoke === 0 ? 'nothing' : t.sends_after_revoke + ' messages'}</b> on a channel after consent was withdrawn, and every price it stated came from the quote API.</p>
+      <p class="lede">The sandbox simulated ${num(t.personas)} personas; this run worked ${t.leads} of them. In <b>${mins} minutes</b> the agent talked to <b>${t.reached} leads</b> on voice, WhatsApp and e-mail and booked <b>${t.booked} orders</b> worth <b>${usd(t.revenue_usd)}</b> (mock, nothing charged). It sent <b>${t.sends_after_revoke === 0 ? 'nothing' : t.sends_after_revoke + ' messages'}</b> on a channel after consent was withdrawn, and every price it stated came from the quote API.</p>
 
       <section class="card" aria-labelledby="pipe-h">
         <div class="card__head"><h2 id="pipe-h">Where every lead ended up</h2><a href="#leads">See all leads</a></div>
@@ -142,16 +145,8 @@
         </div>
       </section>
 
-      <section class="card mt" aria-labelledby="how-h">
-        <div class="card__head"><h2 id="how-h">What happens to every customer message</h2><a href="index.html#layers">Read the architecture</a></div>
-        <ol class="how">
-          <li><b>Listen</b><p>Polls /events, drops repeats and hands the lead to its own worker, so channels share one memory.</p><span class="tag">code</span></li>
-          <li><b>Understand</b><p>A model reads the reply and turns it into facts: role, budget, objection, a yes.</p><span class="tag ai">model</span></li>
-          <li><b>Decide</b><p>The sales engine picks the ticket and the next move. It never invents a price.</p><span class="tag">code</span></li>
-          <li><b>Check</b><p>The guard checks consent, prices and promises before anything is sent.</p><span class="tag">code + classifier</span></li>
-          <li><b>Act</b><p>Quote, hold, order or reply, each with an idempotency key so retries never double.</p><span class="tag">code</span></li>
-        </ol>
-      </section>
+      ${speedCost()}
+
 
       <div class="grid g-21 mt">
         <section class="card" aria-labelledby="ord-h">
@@ -182,13 +177,43 @@
           ${history()}</section>
       </div>
 
-      <section class="card mt"><div class="card__head"><h2>Model and API</h2><p>This run</p></div>
+      <section class="card mt" aria-labelledby="how-h">
+        <div class="card__head"><h2 id="how-h">What happens to every customer message</h2><a href="index.html#workflow">Read the architecture</a></div>
+        <ol class="how">
+          <li><b>Listen</b><p>Polls /events, drops repeats and hands the lead to its own worker, so channels share one memory.</p><span class="tag">code</span></li>
+          <li><b>Understand</b><p>A model reads the reply and turns it into facts: role, budget, objection, a yes.</p><span class="tag ai">model</span></li>
+          <li><b>Decide</b><p>The sales engine picks the ticket and the next move. It never invents a price.</p><span class="tag">code</span></li>
+          <li><b>Check</b><p>The guard checks consent, prices and promises before anything is sent.</p><span class="tag">code + classifier</span></li>
+          <li><b>Act</b><p>Quote, hold, order or reply, each with an idempotency key so retries never double.</p><span class="tag">code</span></li>
+        </ol>
+      </section>`;
+  }
+
+  function speedCost() {
+    const t = RUN.totals, w = RUN.window || {}, llm = RUN.llm || {}, c = llm.cost, sp = RUN.speed || {};
+    const mins = w.start && w.end ? Math.round(secs(w.start, w.end) / 60) : null;
+    const models = Object.entries(llm.models || {}).sort((a, b) => b[1] - a[1]);
+    const main = models[0] ? model(models[0][0]) : '–';
+    const others = models.slice(1).map(([m, n]) => `${num(n)} on ${model(m)}`).join(', ');
+    const ch = sp.by_channel || {};
+    const jev = RUN.guard?.jev;
+    const total = (c?.usd || 0) + (jev?.usd || 0);
+    return `
+      <section class="card mt" aria-labelledby="sc-h"><div class="card__head"><h2 id="sc-h">Speed and cost</h2><a href="index.html#costs">Compare with other models</a></div>
         <div class="grid g-4">
-          ${stat('Model calls', RUN.llm?.calls, Object.keys(RUN.llm?.models || {}).join(', '))}
-          ${stat('Model latency', RUN.llm?.p50_s != null ? `${RUN.llm.p50_s} s` : '–', `median; 90th percentile ${RUN.llm?.p90_s} s`)}
-          ${stat('Sandbox API calls', RUN.api?.calls, `${RUN.api?.errors} returned an error`)}
-          ${stat('Engine decisions', t.decisions, `${t.observations} customer messages read`)}
-        </div></section>`;
+          ${stat('Total cost', c ? usd(Number(total.toFixed(2))) : '–', c ? `${usd4(total / t.leads)} per lead, ${usd4(total / t.booked)} per order` : 'not in this export', true)}
+          ${stat('Model cost', c ? usd(Number(c.usd.toFixed(2))) : '–', `${main}, ${num(models[0]?.[1])} calls through the Codex CLI${others ? `; ${others}` : ''}; ${usd4(c?.per_lead_usd)} per lead`)}
+          ${stat('Guard cost', jev ? usd(Number(jev.usd.toFixed(2))) : '–', jev ? `Jev classifier, ${num(jev.calls)} checks at ${(jev.p50_ms / 1000).toFixed(2)} s median; ${usd4(jev.per_lead_usd)} per lead` : '')}
+          ${stat('Whole run', mins != null ? `${mins} min` : '–', `${t.leads} leads, ${RUN.reliability?.limits?.max_parallel_leads ?? '–'} at once`)}
+        </div>
+        <div class="grid g-4 mt">
+          ${stat('Reply time', sec(sp.median_s), `median; voice ${sec(ch.voice)}, WhatsApp ${sec(ch.whatsapp)}, e-mail ${sec(ch.email)}`)}
+          ${stat('From yes to order', sec(sp.yes_to_order_s), 'median: quote, hold, confirm')}
+          ${stat('Model call', llm.p50_s != null ? `${llm.p50_s} s` : '–', `median; 90th percentile ${llm.p90_s} s`)}
+          ${stat('Sandbox API call', RUN.reliability?.api?.p50_ms != null ? `${(RUN.reliability.api.p50_ms / 1000).toFixed(1)} s` : '–', `median; ${num(RUN.api?.calls)} calls`)}
+        </div>
+        ${c ? `<p class="muted mt" style="font-size:13px">Costs are estimates at API list prices (${esc(c.prices_as_of)}). The run went through a ChatGPT plan, which reports no usage, so model tokens (${num(c.input_tokens)} in, ${num(c.output_tokens)} out) are counted from the logged prompts, and Jev's (${num(jev?.input_tokens)} in at $${jev?.price_in_per_m} per million, output free) from rebuilt request bodies.</p>` : ''}
+      </section>`;
   }
 
   /* ---------- leads ---------- */
@@ -201,7 +226,7 @@
     const counts = { all: RUN.leads.length };
     RUN.leads.forEach((l) => { counts[l.status] = (counts[l.status] || 0) + 1; });
     const keys = ['all', 'booked', 'quoted', 'talking', 'contacted', 'opted_out'].filter((k) => counts[k]);
-    main.innerHTML = `${head('Leads', 'Every persona in the run. Open one to read the conversation on all three channels and see why the agent did what it did.')}
+    main.innerHTML = `${head('Leads', `The ${RUN.leads.length} personas this run worked. Open one to read the conversation on all three channels and see why the agent did what it did.`)}
       <div class="tablewrap">
         <div class="tools">
           <label class="search">${I.search}<input id="lq" type="search" placeholder="Search by name, city or lead ID" value="${esc(ui.leadQuery)}" aria-label="Search leads"></label>
@@ -680,5 +705,4 @@
   });
 
   load(true);
-  setInterval(() => load(false), 30000);
 })();

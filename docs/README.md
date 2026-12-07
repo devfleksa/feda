@@ -10,7 +10,6 @@ This is everything we know and everything we decided. If it isn't written here, 
 | [`architecture/`](architecture/) | [overview](architecture/overview.md) (living) + [decisions/](architecture/decisions/) (ADRs) | Overview: anyone. ADRs: author, then immutable |
 | [`experiments/`](experiments/) | One file per measured change (eval-track evidence) | Author |
 | [`worklog/`](worklog/) | One file per person: what I did, what's next, blockers | Only its owner |
-| [`submission/`](submission/) | One-pager, known limitations, demo script, deliverables checklist | Shared, near the end |
 
 ## Rules of the doc system
 

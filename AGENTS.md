@@ -56,7 +56,7 @@ uv run python scripts/trace_report.py   # Markdown trace of the latest run → e
 uv run python scripts/replay_extract.py # re-run logged extract inputs on the current prompt; diff then vs now
 uv run python scripts/guard_cases.py --since <iso> --tag vNN --leads-json <GET /leads dump> --out evals/guard/cases-vNN.jsonl  # logged guard decisions → eval cases
 uv run python scripts/guard_eval.py --tag <name> evals/guard/cases-v06.jsonl evals/guard/synthetic.jsonl  # Jev guard precision/recall (EXP-003)
-uv run python scripts/export_dashboard.py  # latest run → web/data/ for the admin console (web/README.md)
+uv run --with tiktoken python scripts/export_dashboard.py  # latest run → web/data/ for the admin console (web/README.md)
 uv run pytest                    # tests
 uv run ruff check . && uv run ruff format .
 uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
@@ -71,7 +71,6 @@ uv run gc-agent                  # run the agent (entrypoint: gc_agent.main)
   |---|---|
   | `api/`, `store/`, `orchestrator/`, `policy/` (reliability / technical depth) | TBD |
   | `engine/`, `brain/`, `prompts/`, `evals/` (AI quality / eval track) | TBD |
-  | `docs/submission/`, demo | shared |
 
 - **Docs system** (details in `docs/README.md`):
   - A decision gets a new ADR in `docs/architecture/decisions/`.

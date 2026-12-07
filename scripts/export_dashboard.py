@@ -71,6 +71,142 @@ TIMELINE_ACTIONS = {
 }
 
 
+# API list prices in USD per 1M tokens (input, output), checked 2026-12-01. The run used the
+# Codex CLI on a ChatGPT plan, which reports no usage, so the cost is estimated: tokens counted
+# from the logged prompts and outputs, priced at the model's API list price with no cache
+# discount. Hidden reasoning tokens (the run used low effort) are not in the logs.
+PRICES_AS_OF = "2026-12-01"
+RUN_PRICES = {
+    "gpt-5.6-luna": (0.20, 1.20),
+    "gpt-5.6-terra": (2.00, 12.00),
+}
+# The same token volume priced on other leading models, for comparison.
+COMPARE_PRICES = [
+    ("GPT-6.1 Sol", "OpenAI", 2.00, 10.00),
+    ("Claude Sonnet 5.5", "Anthropic", 2.00, 10.00),
+    ("Claude Opus 5.5", "Anthropic", 4.00, 20.00),
+    ("Claude Fable 5.2", "Anthropic", 8.00, 40.00),
+    ("GPT-6 Astra", "OpenAI", 10.00, 50.00),
+]
+
+
+# Jev (TypeSafe's classifier, the guard's Layer 2) bills input tokens only: $0.042 per 1M, output
+# free. The run did not log Jev's usage, so each call is priced at the mean request size measured
+# by rebuilding the guard's own request bodies for evals/guard/cases-v06.jsonl (tiktoken o200k_base).
+JEV_PRICE_IN = 0.042
+JEV_TOKENS_PER_CALL = {"inbound": 1368, "outbound": 2212}
+
+
+def jev_cost(guards: list, n_leads: int) -> dict:
+    calls = Counter(
+        "inbound" if g["decision"] == "inbound" else "outbound"
+        for g in guards
+        if g["classifier"] == "jev"
+    )
+    tokens = sum(n * JEV_TOKENS_PER_CALL[d] for d, n in calls.items())
+    usd = round(tokens * JEV_PRICE_IN / 1e6, 4)
+    lat = sorted(g["latency_ms"] for g in guards if g["classifier"] == "jev" and g["latency_ms"])
+    return {
+        "calls": sum(calls.values()),
+        "by_direction": dict(calls),
+        "input_tokens": tokens,
+        "usd": usd,
+        "per_lead_usd": round(usd / n_leads, 5) if n_leads else None,
+        "p50_ms": round(lat[len(lat) // 2]) if lat else None,
+        "price_in_per_m": JEV_PRICE_IN,
+        "method": "mean request size rebuilt from evals/guard/cases-v06.jsonl",
+    }
+
+
+def token_counter():
+    """tiktoken's o200k_base when installed (`uv run --with tiktoken ...`), else ~3.8 chars a token."""
+    try:
+        import tiktoken
+
+        enc = tiktoken.get_encoding("o200k_base")
+        return (lambda s: len(enc.encode(s))), "tiktoken o200k_base"
+    except Exception:  # noqa: BLE001
+        return (lambda s: round(len(s) / 3.8)), "characters / 3.8"
+
+
+def llm_cost(llm: list, n_leads: int, n_orders: int, revenue: float) -> dict:
+    count, method = token_counter()
+    by_model: dict[str, dict] = {}
+    for r in llm:
+        name = (r["model"] or "").split(":")[-1]
+        m = by_model.setdefault(name, {"calls": 0, "input_tokens": 0, "output_tokens": 0})
+        m["calls"] += 1
+        m["input_tokens"] += r["prompt_tokens"] or count(f"{r['system'] or ''}\n{r['user'] or ''}")
+        m["output_tokens"] += r["completion_tokens"] or count(r["output"] or "")
+    tin = sum(m["input_tokens"] for m in by_model.values())
+    tout = sum(m["output_tokens"] for m in by_model.values())
+    for name, m in by_model.items():
+        pin, pout = RUN_PRICES.get(name, (0.0, 0.0))
+        m["usd"] = round((m["input_tokens"] * pin + m["output_tokens"] * pout) / 1e6, 4)
+    usd = round(sum(m["usd"] for m in by_model.values()), 4)
+    return {
+        "usd": usd,
+        "input_tokens": tin,
+        "output_tokens": tout,
+        "per_lead_usd": round(usd / n_leads, 5) if n_leads else None,
+        "per_order_usd": round(usd / n_orders, 5) if n_orders else None,
+        "revenue_per_usd": round(revenue / usd) if usd else None,
+        "by_model": by_model,
+        "compare": [
+            {
+                "model": name,
+                "provider": prov,
+                "in": pin,
+                "out": pout,
+                "usd": round((tin * pin + tout * pout) / 1e6, 2),
+            }
+            for name, prov, pin, pout in COMPARE_PRICES
+        ],
+        "method": method,
+        "prices_as_of": PRICES_AS_OF,
+    }
+
+
+def reply_speed(timelines: dict[str, list[dict]]) -> dict:
+    """Seconds from a customer message to the agent's next message on the same channel."""
+    from statistics import median
+
+    gaps: dict[str, list[float]] = defaultdict(list)
+    for items in timelines.values():
+        msgs = [x for x in items if x["type"] == "message"]
+        for i, x in enumerate(msgs):
+            if x["dir"] != "inbound":
+                continue
+            nxt = next((y for y in msgs[i + 1 :] if y["dir"] == "outbound"), None)
+            if not nxt or nxt["channel"] != x["channel"]:
+                continue
+            g = (iso(nxt["t"]) - iso(x["t"])).total_seconds()
+            if 0 <= g < 600:  # a longer gap is a follow-up, not a reply
+                gaps[x["channel"]].append(g)
+    every = [g for v in gaps.values() for g in v]
+    return {
+        "replies": len(every),
+        "median_s": round(median(every), 1) if every else None,
+        "by_channel": {ch: round(median(v), 1) for ch, v in sorted(gaps.items())},
+    }
+
+
+def yes_to_order(orders: list[dict]) -> float | None:
+    """Median seconds from the customer's yes to the confirmed order."""
+    from statistics import median
+
+    gaps = [
+        (iso(o["ordered_at"]) - iso(o["yes_at"])).total_seconds()
+        for o in orders
+        if o.get("yes_at") and o.get("ordered_at")
+    ]
+    return round(median(gaps), 1) if gaps else None
+
+
+def iso(t: str) -> datetime:
+    return datetime.fromisoformat(t.replace("Z", "+00:00"))
+
+
 def j(s: str | None):
     if not s:
         return None
@@ -351,7 +487,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
     )
     llm = rows(
         db,
-        "SELECT at, model, ok, latency_s, prompt_tokens, completion_tokens, output "
+        "SELECT at, model, ok, latency_s, prompt_tokens, completion_tokens, system, user, output "
         "FROM llm_calls WHERE run_id=? AND at>=? ORDER BY at",
         run,
         since,
@@ -516,6 +652,9 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
     leads = []
     out_leads = out / "leads"
     out_leads.mkdir(parents=True, exist_ok=True)
+    for stale in out_leads.glob("*.json"):
+        stale.unlink()
+    timelines: dict[str, list[dict]] = {}
     for lid in lead_ids:
         items = sorted(timeline.get(lid, []), key=lambda x: x["t"] or "")
         msgs = [x for x in items if x["type"] == "message"]
@@ -672,6 +811,9 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             status = "contacted"
         if eng.get("crm_booked_without_order") and status in ("not_reached", "contacted"):
             status = "booked_before"
+        if status == "not_reached":
+            # The sandbox holds 1,000 personas; only the leads this run worked are exported.
+            continue
         summary = {
             "id": lid,
             "name": p.get("name") or lid,
@@ -715,6 +857,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "need": decs[-1]["need"] if decs else [],
         }
         leads.append(summary)
+        timelines[lid] = items
         (out_leads / f"{lid}.json").write_text(
             json.dumps({"lead": summary, "timeline": items}, ensure_ascii=False, indent=0)
         )
@@ -957,6 +1100,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
         "exported_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window": {"start": min(times) if times else None, "end": max(times) if times else None},
         "totals": {
+            "personas": len(lead_ids),
             "leads": len(leads),
             "reached": len(reached),
             "replied": len(replied),
@@ -991,6 +1135,7 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "by_decision": dict(gdec),
             "rules": dict(rules.most_common(8)),
             "degraded": sum(1 for g in guards if g["degraded"]),
+            "jev": jev_cost(guards, len(leads)),
         },
         "llm": {
             "calls": len(llm),
@@ -998,6 +1143,16 @@ def export(db_path: Path, out: Path, run: str | None) -> dict:
             "failed": sum(1 for r in llm if not r["ok"]),
             "p50_s": round(lat[len(lat) // 2], 2) if lat else None,
             "p90_s": round(lat[int(len(lat) * 0.9)], 2) if lat else None,
+            "cost": llm_cost(
+                llm,
+                len(leads),
+                len(orders_all),
+                round(sum(o["price"] or 0 for o in orders_all), 2),
+            ),
+        },
+        "speed": {
+            **reply_speed(timelines),
+            "yes_to_order_s": yes_to_order(orders_table),
         },
         "api": {"calls": len(api), "errors": api_err},
         "eval": ev,
