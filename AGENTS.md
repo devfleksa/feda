@@ -4,7 +4,7 @@ Codex reads this file directly; `CLAUDE.md` imports it. Keep it short and true. 
 
 ## What we are building
 
-An outbound AI sales agent for the **Global Connect** hackathon (Girişimciler Company, 28–29 Nov 2026). It sells tickets for a *fictional* Istanbul event (Girişimciler Global Connect 2027) to *synthetic* diaspora personas. It works through the sandbox API at `https://hackathon.girisimciler.co/api/v1` on three channels: AI↔AI voice (`/simulations`), virtual WhatsApp and virtual e-mail (`/messages`).
+An outbound AI sales agent for the **Global Connect** challenge at **YC Ayı Hackathonu** (Eventstanbul by Girişimciler, Istanbul, 28–29 Nov 2026). It sells tickets for a *fictional* Istanbul event (Girişimciler Global Connect 2027) to *synthetic* diaspora personas. It works through the sandbox API at `https://hackathon.girisimciler.co/api/v1` on three channels: AI↔AI voice (`/simulations`), virtual WhatsApp and virtual e-mail (`/messages`).
 
 We win on **verifiable commercial outcomes in sandbox state**, not on chat quality. Read `docs/challenge/brief.md` and the event knowledge base in `docs/challenge/knowledge/` (event, tickets, campaigns, agenda, policies, FAQ, leads) before you change agent behaviour.
 

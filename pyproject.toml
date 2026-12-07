@@ -1,7 +1,7 @@
 [project]
 name = "gc-agent"
 version = "0.1.0"
-description = "Global Connect hackathon: outbound AI sales agent for the sandbox API"
+description = "FEDA: outbound AI sales agent for the Global Connect challenge at YC Ayı Hackathonu (sandbox API)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

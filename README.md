@@ -19,7 +19,7 @@ Voice calls, WhatsApp and e-mail · every price from the quote API · books only
 
 </div>
 
-> **Archive.** This repo is Team FEDA's entry for the **Global Connect · Diaspora AI Sales Challenge** at the Girişimciler Company YC-month hackathon (Istanbul, 28–29 Nov 2026). It is kept as it was at the end of the event. The event, tickets and customers are all fictional: FEDA only ever talked to synthetic personas through the organizers' sandbox API.
+> **Archive.** This repo is Team FEDA's entry for the **Global Connect · Diaspora AI Sales Challenge** at [**YC Ayı Hackathonu**](https://girisimciler.co/eventstanbul/yc-hackathon) (Eventstanbul by Girişimciler, QNBEYOND, Istanbul, 28–29 Nov 2026). It is kept as it was at the end of the event. The event, tickets and customers are all fictional: FEDA only ever talked to synthetic personas through the organizers' sandbox API.
 
 ## What it is
 
@@ -230,7 +230,7 @@ FEDA is our team name, and we kept it for the agent.
 
 ## Acknowledgements
 
-- [Girişimciler Company](https://girisimciler.co/eventstanbul/yc-hackathon) for the challenge, the sandbox and the synthetic personas.
+- [Girişimciler](https://girisimciler.co/eventstanbul/yc-hackathon) for YC Ayı Hackathonu, the Global Connect challenge, the sandbox and the synthetic personas.
 - [typesafe.ai](https://typesafe.ai) for Jev, the classifier in our policy guard.
 
 ## License
